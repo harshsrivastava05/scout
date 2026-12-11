@@ -2,6 +2,19 @@
 
 Goal: build a LangGraph agent that turns a hiring request ("Engineer, Texas") into a market brief backed by real job postings. It pauses to ask the user questions when it needs them, and the UI is small but animated. There are 3 days. A working core comes first and the extras come second; if time runs short, use the cut line in §9.
 
+## Status (end of 2026-12-12)
+
+| Phase | State |
+|---|---|
+| 1. Foundation and data access | Done |
+| 2. Graph core and both pauses | Done |
+| 3. Analysis engine | Done |
+| 4. Brief, memory and hardening | Nearly done: the brief, memory, FX and both sample runs are done and committed. Left: the §8 edge-case runs (they need Adzuna quota) and a hand check of a few brief figures |
+| 5. API and UI | Not started; next. Visual design decided (§6) |
+| 6. Ship | Not started. Waiting on the GitHub repo link from the user |
+
+Adzuna quota: 11 of the 25 test calls are used. Tests: 27 passing (run in Docker; see Phase 1 notes in the git log).
+
 ---
 
 ## 0. Decisions so far
@@ -11,12 +24,14 @@ Goal: build a LangGraph agent that turns a hiring request ("Engineer, Texas") in
 | Language | Python 3.12, managed with `uv` | The spec prefers Python, and uv gives fast installs with a lock file. |
 | Agent | LangGraph `StateGraph` plus LangChain | Required by the spec. |
 | LLM | DeepSeek through `init_chat_model`: `deepseek:deepseek-v4-pro` for reasoning nodes, `deepseek:deepseek-flash` for bulk extraction and screening | About 3–6 cents per run. Model names live in `.env`, so switching to Claude, GPT or Gemini means editing that file, not the code. |
-| Jobs data | Adzuna API, free key | Recommended by the spec. Covers 19 countries and includes salary fields. |
+| Jobs data | Adzuna API | Recommended by the spec. Covers 19 countries and includes salary fields. New apps get only 25 test calls; the API Access plan (5,000 a month, 500 a day) is needed before deploying and for the interview. Local runs save responses in `.cache/adzuna`, so reruns cost less. |
 | API | FastAPI, streaming graph events to the UI over SSE (server-sent events) | Streaming lets the UI animate each step as it happens. |
 | UI | Vite + React + TypeScript + Tailwind + shadcn/ui + `motion`, plus a few 21st.dev components | 21st.dev components install through the shadcn CLI, so they fit this stack. |
+| Visual design | Minimal premium SaaS: off-cream background, red accent, yellow outlines; Instrument Serif and Caveat, plus Inter for UI text; loader from 21st.dev (starc007) | Decided 2026-12-12. Details in §6. |
 | Persistence | `MemorySaver` checkpointer and `InMemoryStore` | MemorySaver is what the spec accepts. Moving to SQLite or Postgres later is a one-line change. |
 | Deploy | Render free web service, built from one Dockerfile | It deploys automatically on every push to GitHub. One URL serves both the UI and the API. |
 | Repo root | this folder (`joveo/`) | `.gitignore` excludes `*.pdf`, so the assessment PDF never gets committed. |
+| GitHub | The user creates the public repo and shares the link; it is then added as `origin` and every local commit is pushed | Decided 2026-12-12. Until then, commits stay local. |
 
 ---
 
@@ -169,9 +184,40 @@ Three screens with `AnimatePresence` transitions between them. `MotionConfig red
 1. **Request.** A centred card with role, location, an optional details section (seniority, work mode, currency) and a "Review search plan" toggle. On submit the card shrinks into a header chip using a shared `layoutId`.
 2. **Run.** A vertical timeline of the graph steps (Understand → Clarify → Plan → Review → Fetch (attempt k/3) → Screen → Analyse (batch i/n) → Brief). Each step animates from pending to active (shimmer text) to done (the checkmark pops in). The fetch step shows a counter that rolls up as postings arrive.
    - **Pause cards** slide in under the paused step. `ClarifyCard` shows each question with suggested-answer chips and a free-text field. `PlanReviewCard` shows editable chips for title variants and location, a days slider, and Approve.
-3. **Brief.** Sections appear one after another: outlook badge (green, amber or red), summary, four KPI tiles (relevant postings, median pay, % disclosing pay, % posted in the last 7 days), a CSS bar showing the salary range (p25, median, p75), skill bars, top employers, insight cards with confidence badges and "n postings" (click to see the source postings), recommendations, a run-notes accordion, Download JSON and Markdown buttons, and New search.
+3. **Brief.** Sections appear one after another: outlook badge (palette colours; see Visual design), summary, four KPI tiles (relevant postings, median pay, % disclosing pay, % posted in the last 7 days), a CSS bar showing the salary range (p25, median, p75), skill bars, top employers, insight cards with confidence badges and "n postings" (click to see the source postings), recommendations, a run-notes accordion, Download JSON and Markdown buttons, and New search.
 
-Components: shadcn (Card, Button, Input, Select, Switch, Badge, Accordion, Tooltip, Sonner) plus at most 5 from 21st.dev or Magic UI: an animated stepper or timeline, shimmer text, a number ticker, an animated input, and maybe animated tabs. They are added with `npx shadcn@latest add <url>` and chosen on Day 3. Charts are plain CSS bars, so there is no chart library.
+### Visual design (decided 2026-12-12)
+
+Minimal premium SaaS: lots of whitespace, few elements, three colours.
+
+| Token | Colour | Used for |
+|---|---|---|
+| `--paper` | off-cream `#FAF6EE` | Page background. Cards are a shade lighter (`#FFFDF8`). |
+| `--ink` | warm near-black `#1F1A17` | Text (16:1 on paper). |
+| `--accent` | red `#B3261E` | Primary buttons, links, focus rings, form borders on focus, the active timeline step, the loader (6.1:1 on paper; cream text on red is also 6.1:1). |
+| `--line` | yellow `#E8B931` | Outlines of cards and chips, dividers, highlight marks behind key numbers. |
+
+Yellow on cream is only 1.7:1, so yellow is decoration only. Anything a user must see to use the page (text, input borders, focus rings) is red or ink. If a yellow element ever has to carry text, use dark mustard `#8A6A00` (4.7:1).
+
+**Fonts** (Google Fonts, self-hosted through Fontsource):
+- **Instrument Serif** (serif, display): the page headline, the brief title, section headings, the big KPI numbers and the outlook word.
+- **Caveat** (cursive, handwritten): small human touches only. The "Scout" wordmark, the agent's asides ("one quick question before I search"), notes pinned next to numbers ("only 10% show pay"), the "approved" stamp on the plan. Never for data, buttons, form labels or anything longer than one line.
+- **Inter** (sans, recommended third font): body text, form fields, buttons, tables and timeline labels, with tabular figures. A display serif and a cursive both read poorly at 14px in a table. To keep strictly two fonts, use the serif for body text instead.
+
+**Motion** (`motion`; only transform and opacity are animated, so it stays at 60fps):
+- Screen changes: `AnimatePresence mode="wait"` with a fade, an 8px rise and a 4px→0 blur, about 350ms, ease-out.
+- Request → Run: the form card morphs into the header chip through a shared `layoutId` (spring: stiffness 300, damping 30).
+- Timeline: steps stagger in; the active step shows the loader and shimmer text; finished steps draw their check mark (SVG `pathLength` 0→1).
+- Pause cards expand with a layout animation while a yellow outline traces around the card (SVG stroke-dashoffset). This is the signature touch.
+- Brief: sections stagger in 60ms apart; KPI numbers count up; the salary bar grows from p25 to p75; skill bars grow left to right.
+- Micro-interactions: buttons lift 1px on hover and scale to 0.98 on press; chips get a yellow outline on hover.
+- `MotionConfig reducedMotion="user"`: with reduced motion on, everything becomes a plain fade.
+
+**Loader:** [Loader by starc007](https://21st.dev/@starc007/components/loader) (beUi, MIT). It is one component with 17 variants (spinner, dots, bars, dot-matrix, comet, helix and more), sized by one prop, depends only on `motion`, and supports reduced motion. Use one variant, in red, for the active timeline step and the wait while the brief is written. Pick the variant from the live preview when building Phase 5 (dot-matrix suits "scanning the market"). Install with `npx shadcn@latest add "https://21st.dev/r/starc007/loader?api_key=$API_KEY_21ST"` (a free key from https://21st.dev/mcp, with a limited number of free installs a day), or copy the source from the page.
+
+**Badges** use the palette, not traffic-light colours. Outlook: Favourable = ink on yellow, Competitive = red outline, Hard to fill = solid red. Confidence: High = solid red, Medium = red outline, Low = dashed yellow outline.
+
+Components: shadcn (Card, Button, Input, Select, Switch, Badge, Accordion, Tooltip, Sonner) plus at most 5 from 21st.dev or Magic UI: an animated stepper or timeline, shimmer text, a number ticker, an animated input, and maybe animated tabs. The loader is chosen (see Visual design); the rest are chosen while building Phase 5. They are added with `npx shadcn@latest add <url>`. Charts are plain CSS bars, so there is no chart library.
 
 TypeScript types are copied by hand from the Pydantic schemas into `web/src/lib/types.ts`. That's fine at this size; generate them from OpenAPI if the schemas grow.
 
@@ -236,48 +282,52 @@ Each phase ends in a working state that gets its own commit. Phases 1–2 are Da
 | 6 | Ship | Deployed app, documents, demo | 3 PM |
 
 ### Phase 1: Foundation and data access
-- [ ] `uv init` and dependencies: `langgraph langchain langchain-deepseek httpx pydantic-settings fastapi uvicorn` (dev: `pytest ruff`)
-- [ ] `.gitignore` (**`*.pdf`**, `.env`, `.venv/`, `node_modules/`, `web/dist/`), `.env.example`, Dropbox-ignore on `.venv`
-- [ ] `git init`, `gh repo create --public`, first commit
-- [ ] `config.py`, the core of `schemas.py` (`HiringRequest`, `SearchPlan`, `Posting`), and `llm.py` (pro and flash models plus `structured()` with retry and fallback)
-- [ ] `adzuna.py`: client with a 10s timeout, backoff on 429/5xx, a cache, and errors returned as a text summary, plus the `search_jobs` `@tool` (content_and_artifact)
-- [ ] `tests/test_adzuna.py` using MockTransport: a 429 followed by success; a 500 every time returns an error summary
+- [x] `uv init` and dependencies: `langgraph langchain langchain-deepseek httpx pydantic-settings` (dev: `pytest ruff`); `fastapi uvicorn` are added in Phase 5
+- [x] `.gitignore` (**`*.pdf`**, `.env`, `.venv/`, `node_modules/`, `web/dist/`), `.env.example`, Dropbox-ignore on `.venv`
+- [x] `git init` and first commit (the user creates the GitHub repo; pushing is in Phase 6)
+- [x] `config.py`, the core of `schemas.py` (`HiringRequest`, `SearchPlan`, `Posting`), and `llm.py` (pro and flash models plus `structured()` with retry and fallback)
+- [x] `adzuna.py`: client with a 10s timeout, backoff on 429/5xx, a cache, and errors returned as a text summary, plus the `search_jobs` `@tool` (content_and_artifact)
+- [x] `tests/test_adzuna.py` using MockTransport: a 429 followed by success; a 500 every time returns an error summary
 - **Done when:** both DeepSeek models return valid structured output; flash makes a `search_jobs` call and real postings come back; the tests pass; the Adzuna limits are confirmed.
 
 ### Phase 2: Graph core and both pauses
-- [ ] `state.py` (`ScoutState` and reducers) and `prompts.py` (intake, plan, fetch, screen, broaden)
-- [ ] Nodes: `intake`, `clarify` (interrupt), `plan_search`, `review_plan` (interrupt), `fetch` (tool loop, limits, dedupe), `screen`, `broaden`
-- [ ] `graph.py`: wiring, `route_after_intake`, `route_after_plan`, `route_after_screen` and `MemorySaver`, with the analysis replaced by a placeholder for now
-- [ ] `cli.py`: streams the run, notices `__interrupt__`, asks for input, and resumes with `Command(resume=...)` on the same `thread_id`
-- [ ] `tests/test_routing.py`: the routers tested as pure functions, including the round and retry limits
+- [x] `state.py` (`ScoutState` and reducers) and `prompts.py` (intake, plan, fetch, screen, broaden)
+- [x] Nodes: `intake`, `clarify` (interrupt), `plan_search`, `review_plan` (interrupt), `fetch` (tool loop, limits, dedupe), `screen`, `broaden`
+- [x] `graph.py`: wiring, `route_after_intake`, `route_after_plan`, `route_after_screen` and `MemorySaver`, with the analysis replaced by a placeholder for now
+- [x] `cli.py`: streams the run, notices `__interrupt__`, asks for input, and resumes with `Command(resume=...)` on the same `thread_id`
+- [x] `tests/test_routing.py`: the routers tested as pure functions, including the round and retry limits
 - **Done when:** "Data Analyst, Bangalore" runs without pausing; "Engineer, Texas" pauses and resumes; a vague answer gets one more round and then an assumption; edits to the plan are used; a niche role broadens at most twice and then continues.
 
 ### Phase 3: Analysis engine
-- [ ] Schemas: `PostingExtraction` and `MarketStats`
-- [ ] `analyse_batch` node: `Send` fan-out in batches of 40, results collected through the `extractions` reducer
-- [ ] `stats.py`: salary normalisation (predicted salaries excluded, pay-period guess), quartiles, disclosure share, skill name merging with once-per-posting counts, recency, top employers, `confidence()`
-- [ ] `compute_stats` node, which must work with 0 postings
-- [ ] `tests/test_stats.py`
+- [x] Schemas: `PostingExtraction` and `MarketStats`
+- [x] `analyse_batch` node: `Send` fan-out in batches of 40, results collected through the `extractions` reducer
+- [x] `stats.py`: salary normalisation (predicted salaries excluded, pay-period guess), quartiles, disclosure share, skill name merging with once-per-posting counts, recency, top employers, `confidence()`
+- [x] `compute_stats` node, which must work with 0 postings
+- [x] `tests/test_stats.py`
 - **Done when:** the tests pass; the Bangalore stats match a hand check against 5 raw postings; "Software Engineer, London" (more than 200 postings) runs its batches in parallel.
 
 ### Phase 4: Brief, memory and hardening
 - [x] `BriefDraft` (written by the LLM), `MarketBrief` (assembled in Python) and `brief.render_markdown()`
 - [x] `write_brief`: format the stats as display strings → LLM → number check (retry once, then drop any insight that still fails) → Python fills in confidence, counts, salary band, run notes and sources
 - [x] Long-term memory: a Store with a preferences namespace per `user_id`; intake reads the saved currency and saves it when the user gives one; `fx.py` converts and the rate goes in the run notes
-- [ ] Run every case in §8 and fix what breaks
+- [x] Live runs against Adzuna and DeepSeek; both samples saved in `samples/` (fixed on the way: plan approval looped, skill extraction was too generic, recency was reported as a finding)
+- [ ] Run the cases in §8 and fix what breaks. Each live case costs about 4 Adzuna calls and about 14 are left, so upgrade the Adzuna plan first or run only the 3 most telling cases (Sommelier, Bangalore; Analyst, Reykjavik; Registered Nurse, Ohio)
+- [ ] Hand-check a few figures in the Bangalore brief against the raw postings in `.cache/adzuna`
 - [x] `cli.py --save` writes `samples/<run>/brief.json`, `brief.md` and `transcript.md`
 - **Done when:** both sample folders exist and read well; every number in `brief.md` can be found in the stats; a second run remembers the currency; no case in §8 crashes.
 
 ### Phase 5: API and UI
-- [ ] `api.py`: start, resume and state endpoints, a health check, SSE events (`node`, `progress`, `interrupt`, `brief`, `error`), static file serving, Pydantic input checks, optional `ACCESS_CODE`
+- [ ] `api.py`: start, resume and state endpoints, a health check, SSE events (`node`, `progress`, `interrupt`, `brief`, `error`), static file serving, Pydantic input checks, optional `ACCESS_CODE`. Plan approval must resume with `{"plan": null}`, never `{}`: LangGraph reads `{}` as an empty map of interrupt ids and the run stays paused
 - [ ] `get_stream_writer()` progress events in `fetch` and `analyse_batch`
 - [ ] `web/` set up with Vite, TypeScript, Tailwind, shadcn and motion; `lib/api.ts` (SSE parsing) and `lib/types.ts`
+- [ ] Visual design from §6: palette tokens in the Tailwind theme, the three fonts through Fontsource, palette badges, the starc007 loader
 - [ ] Screens: `RequestForm` → `RunTimeline` with `ClarifyCard` and `PlanReviewCard` → `BriefView`; `AnimatePresence` and a shared `layoutId`; reduced motion respected
-- [ ] Up to 5 components from 21st.dev or Magic UI (stepper, shimmer text, number ticker, …)
+- [ ] Up to 4 more components from 21st.dev or Magic UI (stepper, shimmer text, number ticker, …), restyled to the palette
 - **Done when:** both sample flows work end to end in the browser; refreshing during a pause brings the pause card back; an API error shows a toast message, not a blank screen.
 
 ### Phase 6: Ship
 - [ ] Multi-stage `Dockerfile`, `.dockerignore`, Render service with environment variables and health check
+- [ ] Add the user's GitHub repo as `origin` and push every local commit
 - [ ] `.github/workflows/ci.yml` running ruff and pytest
 - [ ] `README.md`: what it does, the graph diagram from `draw_mermaid()`, setup, how to run the CLI and web app, design decisions, confidence thresholds, limitations, why DeepSeek
 - [ ] `WRITEUP.md` (one page) and the 2–3 minute demo recording
