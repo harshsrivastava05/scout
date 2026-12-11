@@ -21,6 +21,7 @@ MIN_RELEVANT_POSTINGS = 30  # fewer than this triggers a broadened search
 MAX_FETCH_TURNS = 3  # model turns inside one fetch step
 MAX_CALLS_PER_FETCH = 6  # Adzuna calls per fetch step; free tier is roughly 25/min
 SCREEN_CHUNK = 150  # posting titles per relevance-screening call
+ANALYSIS_BATCH = 40  # postings per parallel extraction call; keeps each prompt small
 
 
 class Settings(BaseSettings):

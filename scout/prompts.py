@@ -149,6 +149,30 @@ def screen(request: HiringRequest, postings: Sequence[Posting]):
     return [SystemMessage(SCREEN_SYSTEM), HumanMessage(body)]
 
 
+EXTRACT_SYSTEM = """\
+You read job postings for a market analysis of one role. For every numbered posting, \
+return its line number and:
+- skills: hard skills, tools, technologies, certifications and domain knowledge the \
+posting asks for, most important first, at most 12. Use canonical names ("PostgreSQL" \
+not "postgres", "Excel" not "MS Excel"). Skip generic soft skills. Only list skills the \
+text mentions; never infer them from the title alone. Return [] if none are mentioned.
+- seniority: only when the title or text makes it clear. intern; junior (0-2 years); \
+mid (2-5 years); senior (5+ years or "Senior"); lead (lead, staff, principal, or \
+managing a team); executive (director and above).
+- work_mode: remote, hybrid or onsite, only when stated.
+Return one entry for every line."""
+
+
+def extract(role: str, postings: Sequence[Posting]):
+    lines = "\n".join(
+        f"{i}. {p.title} | {p.company or 'unknown employer'} | {p.location or ''}\n"
+        f"   {p.description or '(no description)'}"
+        for i, p in enumerate(postings)
+    )
+    body = f"Role: {role}\n\n<postings>\n{lines}\n</postings>"
+    return [SystemMessage(EXTRACT_SYSTEM), HumanMessage(body)]
+
+
 BROADEN_SYSTEM = """\
 A job search found too few relevant postings for a reliable market analysis. Return a \
 broader search plan, changing what most likely limits the results:

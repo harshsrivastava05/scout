@@ -76,6 +76,11 @@ def describe(node: str, change: dict[str, Any] | None) -> str:
         return f"{len(calls)} searches, {sum(c.new for c in calls)} new unique postings"
     if node == "screen":
         return f"{len(change['relevant_ids'])} relevant postings"
+    if node == "analyse_batch":
+        return f"{len(change.get('extractions', []))} postings analysed"
+    if node == "compute_stats":
+        s = change["stats"]
+        return f"{s.relevant} relevant, {s.salary.disclosed} with disclosed pay"
     return "done"
 
 
@@ -114,15 +119,12 @@ def main(argv: list[str] | None = None) -> None:
 
 
 def report(values: dict[str, Any]) -> None:
-    postings, relevant = values.get("postings", {}), values.get("relevant_ids", [])
-    print(f"\nPostings: {len(postings)} unique, {len(relevant)} relevant")
     for qa in values.get("clarifications", []):
         print(f"  Q: {qa.question}  A: {qa.answer}")
     for line in values.get("assumptions", []) + values.get("notes", []):
         print(f"  - {line}")
-    for posting_id in relevant[:5]:
-        p = postings[posting_id]
-        print(f"  * {p.title} | {p.company} | {p.location}")
+    if stats := values.get("stats"):
+        print("\n" + stats.model_dump_json(indent=2, exclude={"salary": {"evidence_ids"}}))
 
 
 if __name__ == "__main__":

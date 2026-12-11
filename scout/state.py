@@ -8,7 +8,16 @@ overwritten by the last node that returns it.
 import operator
 from typing import Annotated, TypedDict
 
-from scout.schemas import QA, ClarifyingQuestion, HiringRequest, Posting, SearchCall, SearchPlan
+from scout.schemas import (
+    QA,
+    ClarifyingQuestion,
+    HiringRequest,
+    MarketStats,
+    Posting,
+    PostingFeatures,
+    SearchCall,
+    SearchPlan,
+)
 
 
 def merge_postings(current: dict[str, Posting], new: dict[str, Posting]) -> dict[str, Posting]:
@@ -33,5 +42,16 @@ class ScoutState(TypedDict, total=False):
     relevant_ids: list[str]  # postings that are the requested role (drives "enough?")
     broadens: int  # broadened searches so far; capped at MAX_BROADENS
 
+    # Analysis
+    extractions: Annotated[list[PostingFeatures], operator.add]  # from parallel batches
+    stats: MarketStats  # every number the brief may quote
+
     # Run notes
     notes: Annotated[list[str], operator.add]  # warnings and decisions for the brief's run notes
+
+
+class BatchTask(TypedDict):
+    """Input of one parallel analyse_batch run, sent by the router with Send."""
+
+    role: str
+    batch: list[Posting]

@@ -203,3 +203,79 @@ class Screening(BaseModel):
     relevant: list[int] = Field(
         description="Line numbers of the postings that are the requested role."
     )
+
+
+# --- Analysis --------------------------------------------------------------------------
+
+
+class PostingExtraction(BaseModel):
+    """What the LLM reads out of one posting in a batch."""
+
+    line: int = Field(description="Line number of the posting in the batch.")
+    skills: list[str] = Field(
+        default_factory=list,
+        description="Hard skills, tools, technologies, certifications and domain knowledge "
+        "the posting asks for, as canonical names ('PostgreSQL', 'Power BI', 'Python'). "
+        "At most 12. Skip generic soft skills like 'communication'.",
+    )
+    seniority: Seniority | None = Field(None, description="Only if the posting makes it clear.")
+    work_mode: WorkMode | None = Field(None, description="Only if the posting states it.")
+
+    @field_validator("skills")
+    @classmethod
+    def _cap_skills(cls, v: list[str]) -> list[str]:
+        return _unique_texts(v, 12)
+
+
+class BatchExtraction(BaseModel):
+    postings: list[PostingExtraction] = Field(description="One entry per posting line.")
+
+
+class PostingFeatures(BaseModel):
+    """A PostingExtraction tied back to its posting id; what the graph state stores."""
+
+    posting_id: str
+    skills: list[str] = Field(default_factory=list)
+    seniority: Seniority | None = None
+    work_mode: WorkMode | None = None
+
+
+class Count(BaseModel):
+    name: str
+    count: int
+    share: float  # count / the denominator named on the parent field
+
+
+class SalaryStats(BaseModel):
+    currency: str
+    period: Literal["year"] = "year"
+    disclosed: int  # postings whose employer published pay (Adzuna estimates excluded)
+    disclosure_share: float  # disclosed / relevant postings
+    predicted_excluded: int  # postings with only an Adzuna salary estimate
+    converted_hourly: int  # disclosed figures read as hourly and annualised
+    converted_monthly: int  # disclosed figures read as monthly and annualised
+    p25: float | None = None
+    median: float | None = None
+    p75: float | None = None
+    minimum: float | None = None
+    maximum: float | None = None
+    evidence_ids: list[str] = Field(default_factory=list)  # postings behind the figures
+
+
+class MarketStats(BaseModel):
+    """Every number the brief may quote. Computed in plain Python, never by the LLM."""
+
+    market: str  # Adzuna market code
+    fetched: int  # unique postings fetched
+    relevant: int  # postings screened as the requested role
+    analysed: int  # relevant postings with skill extraction (denominator for skills/mixes)
+    median_age_days: float | None = None
+    posted_last_7_days: int = 0
+    posted_last_30_days: int = 0
+    distinct_employers: int = 0
+    top_employers: list[Count] = Field(default_factory=list)  # share of relevant
+    salary: SalaryStats
+    skills: list[Count] = Field(default_factory=list)  # share of analysed
+    seniority_mix: list[Count] = Field(default_factory=list)  # share of analysed
+    work_mode_mix: list[Count] = Field(default_factory=list)  # share of analysed
+    contract_mix: list[Count] = Field(default_factory=list)  # share of relevant

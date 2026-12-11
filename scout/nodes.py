@@ -5,6 +5,7 @@ LangGraph re-runs a node from the top when it resumes.
 """
 
 import logging
+from datetime import UTC, datetime
 from itertools import batched
 
 from langchain_core.messages import ToolCall, ToolMessage
@@ -22,16 +23,20 @@ from scout.config import (
 )
 from scout.llm import chat_model, structured
 from scout.schemas import (
+    MARKETS,
     QA,
+    BatchExtraction,
     ClarifyAnswers,
     IntakeResult,
     PlanReview,
     Posting,
+    PostingFeatures,
     Screening,
     SearchCall,
     SearchPlan,
 )
-from scout.state import ScoutState
+from scout.state import BatchTask, ScoutState
+from scout.stats import market_stats
 
 logger = logging.getLogger(__name__)
 
@@ -241,3 +246,41 @@ def _widen(plan: SearchPlan) -> SearchPlan:
     if plan.max_days_old < 90:
         return plan.model_copy(update={"max_days_old": min(90, plan.max_days_old * 2)})
     return plan.model_copy(update={"where": ""})
+
+
+# --- Analysis ------------------------------------------------------------------------
+
+
+def analyse_batch(task: BatchTask) -> dict:
+    """Read skills, seniority and work mode out of one batch (runs in parallel via Send)."""
+    batch = task["batch"]
+    try:
+        result = structured(BatchExtraction, fast=True).invoke(prompts.extract(task["role"], batch))
+    except Exception:
+        logger.exception("Extraction failed for a batch of %d postings", len(batch))
+        note = (
+            f"Skill extraction failed for {len(batch)} postings; they are left out of skill counts."
+        )
+        return {"notes": [note]}
+
+    by_line = {e.line: e for e in result.postings if 0 <= e.line < len(batch)}  # last one wins
+    features = [
+        PostingFeatures(posting_id=batch[line].id, **e.model_dump(exclude={"line"}))
+        for line, e in sorted(by_line.items())
+    ]
+    return {"extractions": features}
+
+
+def compute_stats(state: ScoutState) -> dict:
+    """Aggregate the market numbers in plain Python; the fan-in point after the batches."""
+    plan, postings = state["plan"], state.get("postings", {})
+    relevant = [postings[i] for i in state.get("relevant_ids", [])]
+    stats = market_stats(
+        relevant,
+        state.get("extractions", []),
+        market=plan.country,
+        currency=MARKETS[plan.country][1],
+        fetched=len(postings),
+        now=datetime.now(UTC),
+    )
+    return {"stats": stats}

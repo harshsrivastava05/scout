@@ -1,4 +1,5 @@
-"""A whole run with the LLM and Adzuna faked: pause, bad reply, resume, plan edit, broaden cap."""
+"""A whole run with the LLM and Adzuna faked: pause, bad reply, resume, plan edit,
+broaden cap, parallel batch analysis and stats."""
 
 import httpx
 import pytest
@@ -8,13 +9,16 @@ from langgraph.types import Command
 from pydantic import ValidationError
 
 from scout import adzuna, nodes
+from scout import graph as graph_module
 from scout.config import MAX_BROADENS
 from scout.graph import build_graph
 from scout.schemas import (
     QA,
+    BatchExtraction,
     ClarifyingQuestion,
     HiringRequest,
     IntakeResult,
+    PostingExtraction,
     Screening,
     SearchPlan,
 )
@@ -37,6 +41,11 @@ def fake_llm_output(schema, *, fast=False):
             return PLAN
         if schema is Screening:
             return Screening(relevant=list(range(200)))  # out-of-range indices are ignored
+        if schema is BatchExtraction:  # skills repeat within a posting; counted once
+            skills = ["Python", "python", "AWS"]
+            return BatchExtraction(
+                postings=[PostingExtraction(line=i, skills=skills) for i in range(50)]
+            )
         raise AssertionError(f"unexpected schema {schema}")
 
     return RunnableLambda(respond)
@@ -76,6 +85,7 @@ def graph(monkeypatch):
     monkeypatch.setattr(adzuna, "get_client", lambda: client)
     monkeypatch.setattr(nodes, "structured", fake_llm_output)
     monkeypatch.setattr(nodes, "chat_model", lambda fast=False: FakeSearchModel())
+    monkeypatch.setattr(graph_module, "ANALYSIS_BATCH", 2)  # 5 postings -> 3 parallel batches
     return build_graph()
 
 
@@ -110,6 +120,16 @@ def test_ambiguous_request_pauses_resumes_and_respects_limits(graph):
     assert all(p.created.year == 2026 for p in values["postings"].values())
     assert any("edited the search plan" in n for n in values["notes"])
     assert sum("broadened the search" in n for n in values["notes"]) == MAX_BROADENS
+
+    # Three parallel batches merged: every relevant posting analysed exactly once.
+    assert sorted(f.posting_id for f in values["extractions"]) == sorted(values["postings"])
+    stats = values["stats"]
+    assert (stats.relevant, stats.analysed, stats.market) == (5, 5, "us")
+    assert [(c.name, c.count, c.share) for c in stats.skills] == [
+        ("Python", 5, 1.0),
+        ("AWS", 5, 1.0),
+    ]
+    assert stats.salary.currency == "USD"
 
 
 def test_clear_request_runs_without_pausing(graph):
