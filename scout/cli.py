@@ -69,7 +69,9 @@ def answer_pause(pause: dict[str, Any]) -> dict[str, Any]:
     while True:
         edited = ask("Enter to approve, or paste an edited plan as one line of JSON:\n> ").strip()
         if not edited:
-            return {}
+            # Not {}: LangGraph reads an empty dict as an empty map of interrupt ids,
+            # which answers nothing and leaves the run paused.
+            return {"plan": None}
         try:
             return {"plan": json.loads(edited)}
         except json.JSONDecodeError as exc:

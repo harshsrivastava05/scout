@@ -321,7 +321,7 @@ def compute_stats(state: ScoutState) -> dict:
 def write_brief(state: ScoutState) -> dict:
     """LLM writes the words from a FACTS block; Python checks figures and fills the rest."""
     stats, now = state["stats"], datetime.now(UTC)
-    facts = brief.facts_block(stats, state["request"], now.date())
+    facts = brief.facts_block(stats, state["request"], now.date(), state["plan"].max_days_old)
     draft, notes = None, []
     if not stats.relevant:
         notes.append("No relevant postings were found, so the brief reports that instead.")

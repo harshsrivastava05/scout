@@ -152,10 +152,13 @@ def screen(request: HiringRequest, postings: Sequence[Posting]):
 EXTRACT_SYSTEM = """\
 You read job postings for a market analysis of one role. For every numbered posting, \
 return its line number and:
-- skills: hard skills, tools, technologies, certifications and domain knowledge the \
-posting asks for, most important first, at most 12. Use canonical names ("PostgreSQL" \
-not "postgres", "Excel" not "MS Excel"). Skip generic soft skills. Only list skills the \
-text mentions; never infer them from the title alone. Return [] if none are mentioned.
+- skills: specific tools, technologies, techniques, certifications and domain \
+knowledge the posting asks of the candidate, most important first, at most 12. Use \
+canonical names ("PostgreSQL" not "postgres", "Excel" not "MS Excel"). Do not list the \
+role's own function or a restatement of the title ("Data Analysis" for a Data Analyst, \
+"Software Development" for a Software Engineer), the employer's industry, or generic \
+soft skills. Only list skills the text mentions; never infer them from the title \
+alone. Return [] if none are mentioned.
 - seniority: only when the title or text makes it clear. intern; junior (0-2 years); \
 mid (2-5 years); senior (5+ years or "Senior"); lead (lead, staff, principal, or \
 managing a team); executive (director and above).

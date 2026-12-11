@@ -1,0 +1,1472 @@
+{
+  "role": "Software Engineer",
+  "location": "Texas, United States",
+  "market": "us",
+  "generated_at": "2026-12-11T21:24:39.360799Z",
+  "summary": "Texas demand for Software Engineers is active: 134 relevant postings in the last 30 days from 79 distinct employers, with 69 postings (51%) in the last 7 days and a median posting age of 6.8 days. Pay disclosure is limited at 30 of 134 postings (22%); among disclosed salaries the median is USD 138,000, with the middle 50% from USD 120,000 to USD 169,000. Demand is generalist and fragmented: Java appears in 10 postings (8%), C++ in 8 (6%), Python in 7 (5%) and .NET in 7 (5%).",
+  "outlook": {
+    "rating": "Competitive",
+    "reason": "134 relevant postings from 79 distinct employers, with 69 (51%) posted in the last 7 days and a median posting age of 6.8 days, point to an active and competitive hiring market."
+  },
+  "insights": [
+    {
+      "statement": "Demand is fresh: 69 of the 134 relevant postings (51%) were posted in the last 7 days, and the median posting age is 6.8 days.",
+      "basis": "recency",
+      "postings": 134,
+      "confidence": "High"
+    },
+    {
+      "statement": "Hiring is spread across many employers: 79 distinct employers are present, and the largest single employer, Housecall Pro, accounts for only 6 postings (4%), with Revature and Amazon at 5 postings (4%) each.",
+      "basis": "employers",
+      "postings": 134,
+      "confidence": "High"
+    },
+    {
+      "statement": "Pay disclosure is low: only 30 of 134 postings (22%) disclose pay, while 104 postings carry only an Adzuna salary estimate.",
+      "basis": "pay_disclosure",
+      "postings": 134,
+      "confidence": "High"
+    },
+    {
+      "statement": "Among disclosed salaries, pay benchmarks at a median of USD 138,000, with the middle 50% between USD 120,000 and USD 169,000; the full disclosed range runs from USD 17,000 to USD 230,000.",
+      "basis": "salary",
+      "postings": 30,
+      "confidence": "High"
+    },
+    {
+      "statement": "Skills are fragmented: Java appears in 10 of 134 postings (8%), C++ in 8 (6%), Python in 7 (5%) and .NET in 7 (5%); no skill exceeds 8%.",
+      "basis": "skills",
+      "postings": 134,
+      "confidence": "High"
+    },
+    {
+      "statement": "Seniority skews toward experienced hires: senior roles appear in 29 postings (22%) and lead roles in 22 (16%), compared with junior at 8 (6%) and intern at 1 (1%).",
+      "basis": "seniority",
+      "postings": 134,
+      "confidence": "High"
+    },
+    {
+      "statement": "Work mode is most often onsite where stated: onsite appears in 18 postings (13%), hybrid in 10 (8%) and remote in 8 (6%).",
+      "basis": "work_mode",
+      "postings": 134,
+      "confidence": "High"
+    }
+  ],
+  "recommendations": {
+    "job_title": "Software Engineer",
+    "salary_band": {
+      "currency": "USD",
+      "period": "year",
+      "low": 119600.0,
+      "median": 137500.0,
+      "high": 169050.0,
+      "postings": 30,
+      "confidence": "High"
+    },
+    "lead_skills": [
+      "Java",
+      "C++",
+      "Python",
+      ".NET",
+      "Linux",
+      "AWS"
+    ]
+  },
+  "stats": {
+    "market": "us",
+    "fetched": 157,
+    "relevant": 134,
+    "analysed": 134,
+    "median_age_days": 6.8,
+    "posted_last_7_days": 69,
+    "posted_last_30_days": 131,
+    "distinct_employers": 79,
+    "top_employers": [
+      {
+        "name": "Housecall Pro",
+        "count": 6,
+        "share": 0.045
+      },
+      {
+        "name": "Revature",
+        "count": 5,
+        "share": 0.037
+      },
+      {
+        "name": "Amazon",
+        "count": 5,
+        "share": 0.037
+      },
+      {
+        "name": "IBM",
+        "count": 4,
+        "share": 0.03
+      },
+      {
+        "name": "Jobot",
+        "count": 4,
+        "share": 0.03
+      },
+      {
+        "name": "Judge Group, Inc.",
+        "count": 4,
+        "share": 0.03
+      },
+      {
+        "name": "dbt Labs",
+        "count": 4,
+        "share": 0.03
+      },
+      {
+        "name": "Apex Systems",
+        "count": 4,
+        "share": 0.03
+      },
+      {
+        "name": "GM Financial",
+        "count": 4,
+        "share": 0.03
+      },
+      {
+        "name": "CVS Health",
+        "count": 4,
+        "share": 0.03
+      }
+    ],
+    "top_titles": [
+      {
+        "name": "Software Developer",
+        "count": 12,
+        "share": 0.09
+      },
+      {
+        "name": "Software Engineer",
+        "count": 7,
+        "share": 0.052
+      },
+      {
+        "name": "Entry Level Software Developer",
+        "count": 5,
+        "share": 0.037
+      },
+      {
+        "name": "Architect Software Engineer",
+        "count": 3,
+        "share": 0.022
+      },
+      {
+        "name": "Staff Software Engineer",
+        "count": 3,
+        "share": 0.022
+      },
+      {
+        "name": "Senior Software Engineer",
+        "count": 3,
+        "share": 0.022
+      },
+      {
+        "name": "Senior Staff Software Engineer",
+        "count": 3,
+        "share": 0.022
+      },
+      {
+        "name": "Wireless Software Engineer",
+        "count": 3,
+        "share": 0.022
+      },
+      {
+        "name": "Senior Software Developer",
+        "count": 3,
+        "share": 0.022
+      },
+      {
+        "name": "Confluent - Staff Software Engineer - Infrastructure",
+        "count": 2,
+        "share": 0.015
+      }
+    ],
+    "salary": {
+      "currency": "USD",
+      "period": "year",
+      "disclosed": 30,
+      "disclosure_share": 0.224,
+      "predicted_excluded": 104,
+      "converted_hourly": 0,
+      "converted_monthly": 0,
+      "p25": 119600.0,
+      "median": 137500.0,
+      "p75": 169050.0,
+      "minimum": 16640.0,
+      "maximum": 230000.0,
+      "evidence_ids": [
+        "5996272986",
+        "5996272974",
+        "5996272946",
+        "5996272924",
+        "6000037917",
+        "5975947797",
+        "5994422570",
+        "5966700113",
+        "6000047892",
+        "5973883054",
+        "5971189319",
+        "5966800299",
+        "5984485639",
+        "5998796980",
+        "5998796990",
+        "5997949172",
+        "5986008626",
+        "5971557628",
+        "5979967308",
+        "5987531375",
+        "5992220861",
+        "5973565856",
+        "5997464678",
+        "5992068209",
+        "5995877229",
+        "5994068618",
+        "5965337364",
+        "5968641815",
+        "5990771190",
+        "5997581444"
+      ],
+      "converted_from": null,
+      "fx_rate": null,
+      "fx_date": null
+    },
+    "skills": [
+      {
+        "name": "Java",
+        "count": 10,
+        "share": 0.075
+      },
+      {
+        "name": "C++",
+        "count": 8,
+        "share": 0.06
+      },
+      {
+        "name": "Python",
+        "count": 7,
+        "share": 0.052
+      },
+      {
+        "name": ".NET",
+        "count": 7,
+        "share": 0.052
+      },
+      {
+        "name": "Linux",
+        "count": 6,
+        "share": 0.045
+      },
+      {
+        "name": "C",
+        "count": 5,
+        "share": 0.037
+      },
+      {
+        "name": "Debugging",
+        "count": 5,
+        "share": 0.037
+      },
+      {
+        "name": "Software testing",
+        "count": 5,
+        "share": 0.037
+      },
+      {
+        "name": "Test automation",
+        "count": 5,
+        "share": 0.037
+      },
+      {
+        "name": "AWS",
+        "count": 5,
+        "share": 0.037
+      },
+      {
+        "name": "Embedded software",
+        "count": 4,
+        "share": 0.03
+      },
+      {
+        "name": "REST APIs",
+        "count": 4,
+        "share": 0.03
+      },
+      {
+        "name": "CI/CD",
+        "count": 4,
+        "share": 0.03
+      },
+      {
+        "name": "APIs",
+        "count": 4,
+        "share": 0.03
+      },
+      {
+        "name": "Full-stack development",
+        "count": 4,
+        "share": 0.03
+      }
+    ],
+    "seniority_mix": [
+      {
+        "name": "senior",
+        "count": 29,
+        "share": 0.216
+      },
+      {
+        "name": "lead",
+        "count": 22,
+        "share": 0.164
+      },
+      {
+        "name": "mid",
+        "count": 9,
+        "share": 0.067
+      },
+      {
+        "name": "junior",
+        "count": 8,
+        "share": 0.06
+      },
+      {
+        "name": "intern",
+        "count": 1,
+        "share": 0.007
+      }
+    ],
+    "work_mode_mix": [
+      {
+        "name": "onsite",
+        "count": 18,
+        "share": 0.134
+      },
+      {
+        "name": "hybrid",
+        "count": 10,
+        "share": 0.075
+      },
+      {
+        "name": "remote",
+        "count": 8,
+        "share": 0.06
+      }
+    ],
+    "contract_mix": [
+      {
+        "name": "full_time",
+        "count": 48,
+        "share": 0.358
+      }
+    ]
+  },
+  "run_notes": {
+    "questions_and_answers": [
+      {
+        "question": "Which type of engineer should I research?",
+        "answer": "Software Engineer"
+      },
+      {
+        "question": "Should I research the whole state of Texas or focus on one metro area?",
+        "answer": "Whole state"
+      }
+    ],
+    "assumptions": [
+      "Seniority was not stated, so the market will be researched across all seniority levels.",
+      "Work mode (on-site/hybrid/remote) was not stated, so it will not be used to filter postings.",
+      "No currency was requested."
+    ],
+    "searches": [
+      "'Software Engineer' in Texas (us), page 1: 50 returned, 48 new",
+      "'Software Developer' in Texas (us), page 1: 50 returned, 48 new",
+      "'Software Development Engineer' in Texas (us), page 1: 50 returned, 39 new",
+      "'Programmer Analyst' in Texas (us), page 1: 22 returned, 22 new"
+    ],
+    "broadened_searches": 0,
+    "postings_fetched": 157,
+    "postings_relevant": 134,
+    "postings_analysed": 134,
+    "notes": [
+      "104 postings had only an Adzuna salary estimate and were left out of pay figures.",
+      "Skills are read from short posting snippets (about 500 characters), so skill shares are lower bounds.",
+      "Job postings measure employer demand only; without candidate-supply data the hiring outlook is a demand-side estimate."
+    ]
+  },
+  "sources": [
+    {
+      "id": "6000047892",
+      "title": "Software Engineer, Off-Site Manufacturing",
+      "company": "Dynamic Systems",
+      "location": "Buda, Hays County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/6000047892?se=kO_eDqn18RGSCe0hnxOY1A&v=8D4A24EC63495C8EA35080D8C24B81EDAF122364"
+    },
+    {
+      "id": "6000038062",
+      "title": "Senior Software Engineer",
+      "company": "Swanktek Inc",
+      "location": "Plano, Collin County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/6000038062?se=kO_eDqn18RGSCe0hnxOY1A&v=4513442B36EA56CD16F52A384CDA54BC6D56D34B"
+    },
+    {
+      "id": "6000037917",
+      "title": "Software Engineer",
+      "company": "Dynamic Systems",
+      "location": "Buda, Hays County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/6000037917?se=kO_eDqn18RGSCe0hnxOY1A&v=69F5900B8DB5FC65EC4E8F72BDEC3FA8AF70A27C"
+    },
+    {
+      "id": "5999838768",
+      "title": "Entry Level Software Developer",
+      "company": "Revature",
+      "location": "Coppell, Dallas",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999838768?se=BnwIEKn18RGj6o5JssM-ew&v=84E4CF00DD3D7F2691E10751F1DAEFC995C7DEF2"
+    },
+    {
+      "id": "5999838270",
+      "title": "Entry Level Software Developer",
+      "company": "Revature",
+      "location": "Addison, Dallas",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999838270?se=BnwIEKn18RGj6o5JssM-ew&v=8F88E4A04FD325D33AF94502C20A86AA5F99CCBD"
+    },
+    {
+      "id": "5999837494",
+      "title": "Entry Level Software Developer",
+      "company": "Revature",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999837494?se=BnwIEKn18RGj6o5JssM-ew&v=BF6DDF639A4C7AB67D3EE3B60F98846A9C6FF1AB"
+    },
+    {
+      "id": "5999837476",
+      "title": "Entry Level Software Developer",
+      "company": "Revature",
+      "location": "Richardson, Dallas",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999837476?se=BnwIEKn18RGj6o5JssM-ew&v=61F49E26A7C31DD7720B634922C80BFB135951B8"
+    },
+    {
+      "id": "5999837475",
+      "title": "Entry Level Software Developer",
+      "company": "Revature",
+      "location": "Plano, Collin County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999837475?se=BnwIEKn18RGj6o5JssM-ew&v=0F29CD479B7CA1CDC0B2721BE67CBA16BE307E6E"
+    },
+    {
+      "id": "5999437455",
+      "title": "Programmer Analyst",
+      "company": "Tyler Junior College",
+      "location": "Tyler, Smith County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/details/5999437455"
+    },
+    {
+      "id": "5999248328",
+      "title": "Software Development Engineer- Product Reliability Engineering",
+      "company": "Visa",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/details/5999248328"
+    },
+    {
+      "id": "5998828794",
+      "title": "Software Engineer",
+      "company": "Judge Group, Inc.",
+      "location": "Fort Worth, Tarrant County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998828794?se=kO_eDqn18RGSCe0hnxOY1A&v=94C65FF69F609C78EC31D7B1F4F914E446DB4CCE"
+    },
+    {
+      "id": "5998828680",
+      "title": "Software Engineer",
+      "company": "Robert Half",
+      "location": "Fairview, Collin County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998828680?se=kO_eDqn18RGSCe0hnxOY1A&v=799627966D46E73F2C8FFE3963508FF72203FE4B"
+    },
+    {
+      "id": "5998796980",
+      "title": "Backend Software Developer",
+      "company": "Maximus",
+      "location": "Galena Park, Harris County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/details/5998796980"
+    },
+    {
+      "id": "5998796990",
+      "title": "Backend Software Developer",
+      "company": "Maximus",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/details/5998796990"
+    },
+    {
+      "id": "5998729150",
+      "title": "Senior VoIP Software Developer / Real-Time Communications Engineer",
+      "company": "Systems Integration Solutions, Inc.",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998729150?se=BnwIEKn18RGj6o5JssM-ew&v=EF1D208AB129F7FBEB8E7687B10BE8231D8E660B"
+    },
+    {
+      "id": "5998727977",
+      "title": "Senior Software Developer",
+      "company": "Oracle Corporation",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998727977?se=BnwIEKn18RGj6o5JssM-ew&v=D67CC8ED93A8DCA9F58AC234A2D9646715F638A7"
+    },
+    {
+      "id": "5998545427",
+      "title": "Software Developers",
+      "company": "RiseIT Solutions",
+      "location": "Addison, Dallas",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998545427?se=BnwIEKn18RGj6o5JssM-ew&v=63F51F3E046375CC79EE4D37BEF98AF8C906B725"
+    },
+    {
+      "id": "5998545403",
+      "title": "LabVIEW Software Engineer",
+      "company": "Apex Systems",
+      "location": "Fort Sam Houston, Bexar County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998545403?se=kO_eDqn18RGSCe0hnxOY1A&v=E5341E39E8171E5652932964F83A7D8E09AF485B"
+    },
+    {
+      "id": "5998542776",
+      "title": "Software Engineer",
+      "company": "Apex Systems",
+      "location": "Fort Worth, Tarrant County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998542776?se=kO_eDqn18RGSCe0hnxOY1A&v=365F9732C33AF72EE8075C593657269AE9B5D57E"
+    },
+    {
+      "id": "5998415936",
+      "title": "Lead Software Engineer",
+      "company": "Apex Systems",
+      "location": "Amarillo, Potter County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998415936?se=kO_eDqn18RGSCe0hnxOY1A&v=420B5F97BC4DF77DE678B94678257936BB0F8319"
+    },
+    {
+      "id": "5998405533",
+      "title": "Sr Software Engineer",
+      "company": "Apex Systems",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998405533?se=kO_eDqn18RGSCe0hnxOY1A&v=98A72480C8DA2333576451513422CCBBD3B5DF11"
+    },
+    {
+      "id": "5998078449",
+      "title": "Staff Software Development Engineer",
+      "company": "CVS Health",
+      "location": "Tarrytown, Travis County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/details/5998078449"
+    },
+    {
+      "id": "5998074904",
+      "title": "Senior Developer, SFMC and Software Development Engineering",
+      "company": "Charles Schwab",
+      "location": "South Lake, Tarrant County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/details/5998074904"
+    },
+    {
+      "id": "5998069947",
+      "title": "Backend Java Developer",
+      "company": "Citigroup",
+      "location": "Irving, Dallas",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/details/5998069947"
+    },
+    {
+      "id": "5998052256",
+      "title": "Platform Engineer - Software Developer - Hybrid in TX",
+      "company": "TrustMinds, Inc.",
+      "location": "Plano, Collin County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998052256?se=BnwIEKn18RGj6o5JssM-ew&v=486279D4508AE31770739A4EB09DAADEB2A13866"
+    },
+    {
+      "id": "5997949172",
+      "title": "Lead Software Development Engineer",
+      "company": "Thomson Reuters",
+      "location": "Frisco, Collin County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/details/5997949172"
+    },
+    {
+      "id": "5997581444",
+      "title": "Data Engineer",
+      "company": "McKesson",
+      "location": "Irving, Dallas",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/details/5997581444"
+    },
+    {
+      "id": "5997464678",
+      "title": "Principal Software Development Engineer (AI Architecture)",
+      "company": "CVS Health",
+      "location": "Richardson, Dallas",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/details/5997464678"
+    },
+    {
+      "id": "5997329325",
+      "title": "IBMi/PRMS Programmer Analyst",
+      "company": "Klein Tools",
+      "location": "Mansfield, Tarrant County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/details/5997329325"
+    },
+    {
+      "id": "5996877486",
+      "title": "Software Developer 2",
+      "company": "My3Tech",
+      "location": "Dessau, Travis County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/details/5996877486"
+    },
+    {
+      "id": "5996789173",
+      "title": "Flight Software Engineer",
+      "company": "Actalent",
+      "location": "Trammells, Harris County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5996789173?se=kO_eDqn18RGSCe0hnxOY1A&v=2168D3A594D76FCD532F13B6F7DDB2ED6DEE86BE"
+    },
+    {
+      "id": "5996664999",
+      "title": "Senior Snowflake Developer - Data Integration & Reporting",
+      "company": "Neos Consulting",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5996664999?se=yr1vEan18RGtX7yeciEipw&v=8D4A92FFD086130F45605B0388E8132F8238EBF6"
+    },
+    {
+      "id": "5996370825",
+      "title": "Software Developers",
+      "company": "4 Consulting Inc",
+      "location": "Cedar Park, Williamson County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5996370825?se=BnwIEKn18RGj6o5JssM-ew&v=DD73933FE6B3789CF9F7BB493B87DF6F8BBC6F27"
+    },
+    {
+      "id": "5996272986",
+      "title": "Confluent - Staff Software Engineer - Infrastructure",
+      "company": "IBM",
+      "location": "Dallas, Texas",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5996272986?se=kO_eDqn18RGSCe0hnxOY1A&v=D0751045F091DA8EF7357088E0270AE12E888FC6"
+    },
+    {
+      "id": "5996272974",
+      "title": "Confluent - Staff Software Engineer - Infrastructure",
+      "company": "IBM",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5996272974?se=kO_eDqn18RGSCe0hnxOY1A&v=96E9191A544DCEB7979027C4FDFF5A0AE27FFAC3"
+    },
+    {
+      "id": "5996272946",
+      "title": "Confluent Senior Software Engineer II, Secure Compute",
+      "company": "IBM",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5996272946?se=kO_eDqn18RGSCe0hnxOY1A&v=94B383DE8325A9C39CCF333A8B7EE119C0489865"
+    },
+    {
+      "id": "5996272924",
+      "title": "Confluent Senior Software Engineer II, Secure Compute",
+      "company": "IBM",
+      "location": "Dallas, Texas",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5996272924?se=kO_eDqn18RGSCe0hnxOY1A&v=A18AE50084588ED36079498DADB5866CC11AF90C"
+    },
+    {
+      "id": "5996257980",
+      "title": "Software Developer-Equipment",
+      "company": "ITW",
+      "location": "Cedar Hill, Dallas",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/details/5996257980"
+    },
+    {
+      "id": "5996249858",
+      "title": "Principal Software Development Engineer (AI Architecture)",
+      "company": "CVS Health",
+      "location": "Buckingham, Dallas",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/details/5996249858"
+    },
+    {
+      "id": "5996249821",
+      "title": "Junior Software Developer",
+      "company": "CTG",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/details/5996249821"
+    },
+    {
+      "id": "5996244663",
+      "title": "Senior Software Developer",
+      "company": "Sensiple Inc.",
+      "location": "Plano, Collin County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5996244663?se=BnwIEKn18RGj6o5JssM-ew&v=2807D9CD3EE9363860FAF3346D174906B06B5DB8"
+    },
+    {
+      "id": "5996234394",
+      "title": "Staff Software Engineer",
+      "company": "dbt Labs",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5996234394?se=kO_eDqn18RGSCe0hnxOY1A&v=24DC0CECC322AD6A8C6089A758A29CC0C62A3571"
+    },
+    {
+      "id": "5996234345",
+      "title": "Software Engineering Technical Lead",
+      "company": "Charles Schwab",
+      "location": "South Lake, Tarrant County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5996234345?se=kO_eDqn18RGSCe0hnxOY1A&v=C324D34B34AABCB9944B34EAD8F6326A466C3171"
+    },
+    {
+      "id": "5996234281",
+      "title": "Java Software Engineer",
+      "company": "Charles Schwab",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5996234281?se=kO_eDqn18RGSCe0hnxOY1A&v=6B23EBF7B3E6CA10ED4D4CC0117ACDF812452A3F"
+    },
+    {
+      "id": "5996233668",
+      "title": "Staff Software Engineer",
+      "company": "dbt Labs",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5996233668?se=kO_eDqn18RGSCe0hnxOY1A&v=3DEFFA7812012CFBA687245655CD15B220ED94EE"
+    },
+    {
+      "id": "5996233695",
+      "title": "Staff Software Engineer",
+      "company": "dbt Labs",
+      "location": "Trammells, Harris County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5996233695?se=kO_eDqn18RGSCe0hnxOY1A&v=12832A1BE2E0A10983669854E037E8375D21D6E0"
+    },
+    {
+      "id": "5995916875",
+      "title": "Software Developer 2",
+      "company": "Oracle Corporation",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5995916875?se=BnwIEKn18RGj6o5JssM-ew&v=F5BA122F2FE339401AA9DC9FD5CBFD7F68AF1F3B"
+    },
+    {
+      "id": "5995877229",
+      "title": "Software Development Engineer, AWS Vulnerability Management (AVM)",
+      "company": "Amazon",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5995877229?se=nubDEKn18RGSCe0hnxOY1A&v=171D40A7477722087F79A8178259239B27FD5B75"
+    },
+    {
+      "id": "5994889336",
+      "title": "Early Career NASA Spacecraft Data Services Web Software Developer",
+      "company": "CACI International, Inc.",
+      "location": "Trammells, Harris County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994889336?se=BnwIEKn18RGj6o5JssM-ew&v=F20A7AE156A6BCFA3CD3936E762AAE0759301D19"
+    },
+    {
+      "id": "5994772531",
+      "title": "Architect Software Engineer",
+      "company": "Housecall Pro",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994772531?se=kO_eDqn18RGSCe0hnxOY1A&v=1154D31C6BB683EB5C1BD2810D4DBBAD0F5B44F0"
+    },
+    {
+      "id": "5994772344",
+      "title": "Architect Software Engineer",
+      "company": "Housecall Pro",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994772344?se=kO_eDqn18RGSCe0hnxOY1A&v=C11A5FAE4B6AAFF39AF06DC56F21F5CA57700F16"
+    },
+    {
+      "id": "5994772122",
+      "title": "Senior Staff Software Engineer",
+      "company": "Housecall Pro",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994772122?se=kO_eDqn18RGSCe0hnxOY1A&v=8067AE7000ED22E1F99B961AA30ED77850BD9150"
+    },
+    {
+      "id": "5994772126",
+      "title": "Senior Staff Software Engineer",
+      "company": "Housecall Pro",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994772126?se=kO_eDqn18RGSCe0hnxOY1A&v=B14081EA222F3655A8E80195BA2BD0D1AD89608E"
+    },
+    {
+      "id": "5994772110",
+      "title": "Senior Staff Software Engineer",
+      "company": "Housecall Pro",
+      "location": "Trammells, Harris County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994772110?se=kO_eDqn18RGSCe0hnxOY1A&v=97887085BEC112416DB0D24549E99616FF4F57D8"
+    },
+    {
+      "id": "5994771972",
+      "title": "Architect Software Engineer",
+      "company": "Housecall Pro",
+      "location": "Trammells, Harris County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994771972?se=kO_eDqn18RGSCe0hnxOY1A&v=AF1B92C0B86A8918952F365EC136BD8EBE848533"
+    },
+    {
+      "id": "5994486032",
+      "title": "Software Developer 3",
+      "company": "Oracle Corporation",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994486032?se=BnwIEKn18RGj6o5JssM-ew&v=4841C03EB777F486F6210F4F722C91710913FD70"
+    },
+    {
+      "id": "5994422570",
+      "title": "Principal Software Engineer",
+      "company": "Jobot",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994422570?se=kO_eDqn18RGSCe0hnxOY1A&v=63B44792F286656440A774E891C2791392ECF23C"
+    },
+    {
+      "id": "5994240755",
+      "title": "Early Career NASA Spacecraft Flight Software Development Engineer",
+      "company": "CACI International, Inc.",
+      "location": "Trammells, Harris County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994240755?se=BnwIEKn18RGj6o5JssM-ew&v=99BEDD408105D346E8F9BEF50BD61EF757E6D2ED"
+    },
+    {
+      "id": "5994068618",
+      "title": "Developer/Programmer Analyst",
+      "company": "Radiant Digital Solutions Inc",
+      "location": "Texas, US",
+      "posted": "2026-12-07",
+      "url": "https://www.adzuna.com/details/5994068618"
+    },
+    {
+      "id": "5992874280",
+      "title": "Principal, Software Development Engineer",
+      "company": "Cotality",
+      "location": "Dallas, Texas",
+      "posted": "2026-12-06",
+      "url": "https://www.adzuna.com/details/5992874280"
+    },
+    {
+      "id": "5992672821",
+      "title": "3D Software Engineer",
+      "company": "Peterson Technology Partners",
+      "location": "Plano, Collin County",
+      "posted": "2026-12-06",
+      "url": "https://www.adzuna.com/land/ad/5992672821?se=kO_eDqn18RGSCe0hnxOY1A&v=BEC4434FE265580E2A254113D7D7FE687B2662B4"
+    },
+    {
+      "id": "5992220861",
+      "title": "Software Development Engineer II, System Health",
+      "company": "Amazon",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-06",
+      "url": "https://www.adzuna.com/land/ad/5992220861?se=nubDEKn18RGSCe0hnxOY1A&v=E40624D8F9D4C768A4C59FCEA94067A7F953E63B"
+    },
+    {
+      "id": "5992068209",
+      "title": "Software Development Engineer, Flex Offer Journey",
+      "company": "Amazon Flex",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-06",
+      "url": "https://www.adzuna.com/land/ad/5992068209?se=nubDEKn18RGSCe0hnxOY1A&v=479A7B697B39AAD1CE47C4644B2AFC7CE3F3C076"
+    },
+    {
+      "id": "5992009157",
+      "title": "Software Development Engineering in Test Associate",
+      "company": "DTCC",
+      "location": "Coppell, Dallas",
+      "posted": "2026-12-06",
+      "url": "https://www.adzuna.com/details/5992009157"
+    },
+    {
+      "id": "5991432659",
+      "title": "Specialist, Software Engineer",
+      "company": "Harris Corporation",
+      "location": "Greenville, Hunt County",
+      "posted": "2026-12-05",
+      "url": "https://www.adzuna.com/land/ad/5991432659?se=kO_eDqn18RGSCe0hnxOY1A&v=771CFC999002DF5B135616721FD5927EA0C513BF"
+    },
+    {
+      "id": "5991063149",
+      "title": "Software Development Engineering in Test Senior Associate",
+      "company": "DTCC",
+      "location": "Coppell, Dallas",
+      "posted": "2026-12-05",
+      "url": "https://www.adzuna.com/details/5991063149"
+    },
+    {
+      "id": "5990771190",
+      "title": "Geospatial Web Developer",
+      "company": "The Nature Conservancy",
+      "location": "Arlington, Tarrant County",
+      "posted": "2026-12-05",
+      "url": "https://www.adzuna.com/details/5990771190"
+    },
+    {
+      "id": "5990681091",
+      "title": "Software Development Engineer III",
+      "company": "GM Financial",
+      "location": "Arlington, Tarrant County",
+      "posted": "2026-12-05",
+      "url": "https://www.adzuna.com/details/5990681091"
+    },
+    {
+      "id": "5990582725",
+      "title": "Strategic Software Development Engineer",
+      "company": "York Spaces Systems",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-05",
+      "url": "https://www.adzuna.com/details/5990582725"
+    },
+    {
+      "id": "5990076231",
+      "title": "Salesforce Developer Analyst",
+      "company": "Neos Consulting",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/land/ad/5990076231?se=yr1vEan18RGtX7yeciEipw&v=17BA70D0A537B4BB38AD05D5701294D311FE3F2F"
+    },
+    {
+      "id": "5989981270",
+      "title": "Senior Software Development Engineer in Test (SDET)",
+      "company": "Value Technology Inc",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/land/ad/5989981270?se=BnwIEKn18RGj6o5JssM-ew&v=173D7D6C6270FB85BB86C06A8B1CC346AD6AD337"
+    },
+    {
+      "id": "5989978241",
+      "title": "Wireless Software Engineer",
+      "company": "Rapsys Technologies",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/land/ad/5989978241?se=kO_eDqn18RGSCe0hnxOY1A&v=C4BF270DDF0C38184876F591398B439EE3CED0D8"
+    },
+    {
+      "id": "5989975869",
+      "title": "Wireless Software Engineer",
+      "company": "Texnere Americas Inc",
+      "location": "Millheim, Austin County",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/land/ad/5989975869?se=kO_eDqn18RGSCe0hnxOY1A&v=27AA98ACAAB159369298DE443D9CBF69E9BB9C9E"
+    },
+    {
+      "id": "5989975507",
+      "title": "Wireless Software Engineer",
+      "company": "Congensys Corp.",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/land/ad/5989975507?se=kO_eDqn18RGSCe0hnxOY1A&v=91BA12CB8BF56908C76BBE14509DDDABC0A4688E"
+    },
+    {
+      "id": "5989973410",
+      "title": "Software Engineer III",
+      "company": "The Intersect Group",
+      "location": "Irving, Dallas",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/land/ad/5989973410?se=kO_eDqn18RGSCe0hnxOY1A&v=8221608DCD5385AC474BE04C196FDF87791101D8"
+    },
+    {
+      "id": "5989970167",
+      "title": "Software Engineer",
+      "company": "Judge Group, Inc.",
+      "location": "Irving, Dallas",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/land/ad/5989970167?se=kO_eDqn18RGSCe0hnxOY1A&v=10A2E6C3AB0F1E3E8474374F42EC187C74FE81EE"
+    },
+    {
+      "id": "5989969751",
+      "title": "Software Engineer",
+      "company": "Actalent",
+      "location": "Richardson, Dallas",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/land/ad/5989969751?se=kO_eDqn18RGSCe0hnxOY1A&v=7522CB0DBD7D6B07E2416DC50E9E22C7F7FDC0A0"
+    },
+    {
+      "id": "5989969575",
+      "title": "Senior Software Engineer",
+      "company": "Judge Group, Inc.",
+      "location": "South Lake, Tarrant County",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/land/ad/5989969575?se=kO_eDqn18RGSCe0hnxOY1A&v=C9F6B5B40B5632C983C4DE66198C664B9C53FC70"
+    },
+    {
+      "id": "5989969604",
+      "title": "Software Developer",
+      "company": "Robert Half",
+      "location": "Trammells, Harris County",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/land/ad/5989969604?se=BnwIEKn18RGj6o5JssM-ew&v=F2EC70CAAAFB512DED966A1B873285252494B58A"
+    },
+    {
+      "id": "5989598975",
+      "title": "Software Developer",
+      "company": "Craftbridge Digital",
+      "location": "Balcones, Travis County",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/details/5989598975"
+    },
+    {
+      "id": "5989059701",
+      "title": "Programmer Analyst IV",
+      "company": "Texas Tech University",
+      "location": "Odessa, Ector County",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/details/5989059701"
+    },
+    {
+      "id": "5988225894",
+      "title": "Senior Software Engineer, Orchestration",
+      "company": "dbt Labs",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-12-03",
+      "url": "https://www.adzuna.com/land/ad/5988225894?se=kO_eDqn18RGSCe0hnxOY1A&v=40AC158D593C42797A60AA3CA9BF05CACFA93097"
+    },
+    {
+      "id": "5987531375",
+      "title": "Senior Software Development Engineer in Test",
+      "company": "Creston",
+      "location": "Plano, Collin County",
+      "posted": "2026-12-03",
+      "url": "https://www.adzuna.com/details/5987531375"
+    },
+    {
+      "id": "5986464696",
+      "title": "Staff Software Development Engineer - Android",
+      "company": "CVS Health",
+      "location": "Tarrytown, Travis County",
+      "posted": "2026-12-02",
+      "url": "https://www.adzuna.com/details/5986464696"
+    },
+    {
+      "id": "5986008626",
+      "title": "Senior Systems and Software Development Engineer",
+      "company": "Edinburg CISD",
+      "location": "Edinburg, Hidalgo County",
+      "posted": "2026-12-02",
+      "url": "https://www.adzuna.com/details/5986008626"
+    },
+    {
+      "id": "5985995082",
+      "title": "Senior Software Developer",
+      "company": "Home Depot",
+      "location": "Houston, Harris County",
+      "posted": "2026-12-02",
+      "url": "https://www.adzuna.com/land/ad/5985995082?se=BnwIEKn18RGj6o5JssM-ew&v=DF30B45092811AD2BE98A552ECF5E3566B523818"
+    },
+    {
+      "id": "5984485639",
+      "title": "Software Developer",
+      "company": "TJ Consulting Group",
+      "location": "Terrell Hills, Bexar County",
+      "posted": "2026-12-01",
+      "url": "https://www.adzuna.com/details/5984485639"
+    },
+    {
+      "id": "5981044325",
+      "title": "IT - Programmer Analyst",
+      "company": "Standard Motor Products",
+      "location": "Lewisville, Denton County",
+      "posted": "2026-11-27",
+      "url": "https://www.adzuna.com/details/5981044325"
+    },
+    {
+      "id": "5981041986",
+      "title": "Software Developer",
+      "company": "Experis",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-27",
+      "url": "https://www.adzuna.com/details/5981041986"
+    },
+    {
+      "id": "5979967308",
+      "title": "Software Development Engineer in Test SDET",
+      "company": "Select Minds LLC",
+      "location": "Village, Dallas",
+      "posted": "2026-11-26",
+      "url": "https://www.adzuna.com/details/5979967308"
+    },
+    {
+      "id": "5978996928",
+      "title": "SDET- Software Developer Engineer Test - Mid-Level",
+      "company": "Judge Group, Inc.",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-11-25",
+      "url": "https://www.adzuna.com/land/ad/5978996928?se=BnwIEKn18RGj6o5JssM-ew&v=0CACCF685E3C3DAEDCA8AC0F1ED1638FC249CB21"
+    },
+    {
+      "id": "5978427967",
+      "title": "Software Developer-Equipment",
+      "company": "ITW",
+      "location": "Grand Prairie, Dallas",
+      "posted": "2026-11-25",
+      "url": "https://www.adzuna.com/details/5978427967"
+    },
+    {
+      "id": "5977571764",
+      "title": "Software Engineer Lead",
+      "company": "AGM Tech Solutions, LLC",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-11-24",
+      "url": "https://www.adzuna.com/land/ad/5977571764?se=kO_eDqn18RGSCe0hnxOY1A&v=D2862A589CEC93F582AC9ECCD7E63046DA7A9693"
+    },
+    {
+      "id": "5977493084",
+      "title": "Software Development Engineer in Test (SDET)",
+      "company": "TATA Consultancy Services Limited",
+      "location": "Plano, Collin County",
+      "posted": "2026-11-24",
+      "url": "https://www.adzuna.com/land/ad/5977493084?se=BnwIEKn18RGj6o5JssM-ew&v=46FE31CD3DF561F5AC6F27C13DC524D73C4BE8BB"
+    },
+    {
+      "id": "5976869078",
+      "title": "Software Developer",
+      "company": "Vaco LLC",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-11-24",
+      "url": "https://www.adzuna.com/details/5976869078"
+    },
+    {
+      "id": "5975947797",
+      "title": "Software Engineer",
+      "company": "Jobot",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-23",
+      "url": "https://www.adzuna.com/land/ad/5975947797?se=kO_eDqn18RGSCe0hnxOY1A&v=552896D87FD9D60CFF2150A35E2C623E5F495EBB"
+    },
+    {
+      "id": "5975255766",
+      "title": "Principal Software Development Engineer",
+      "company": "Lumen",
+      "location": "Tarrytown, Travis County",
+      "posted": "2026-11-22",
+      "url": "https://www.adzuna.com/details/5975255766"
+    },
+    {
+      "id": "5974910079",
+      "title": "Software Developer Engineer",
+      "company": "Samsung",
+      "location": "Plano, Collin County",
+      "posted": "2026-11-22",
+      "url": "https://www.adzuna.com/details/5974910079"
+    },
+    {
+      "id": "5974703648",
+      "title": "Software Developer",
+      "company": "Goodwill Industries of Central Texas",
+      "location": "Dessau, Travis County",
+      "posted": "2026-11-22",
+      "url": "https://www.adzuna.com/details/5974703648"
+    },
+    {
+      "id": "5974593087",
+      "title": "Software Developer",
+      "company": "Robert Half",
+      "location": "Northlake, Denton County",
+      "posted": "2026-11-21",
+      "url": "https://www.adzuna.com/land/ad/5974593087?se=BnwIEKn18RGj6o5JssM-ew&v=B9FFDF4376E7675DC33139C4DDE0ECBAF35B75ED"
+    },
+    {
+      "id": "5973883054",
+      "title": "Software Developer",
+      "company": "Jobot",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-11-21",
+      "url": "https://www.adzuna.com/land/ad/5973883054?se=BnwIEKn18RGj6o5JssM-ew&v=00C34BB5218F71C4F5C7505B621AC76D1ADA8C5D"
+    },
+    {
+      "id": "5973565856",
+      "title": "Software Development Engineer - Silicon Development Infrastructure",
+      "company": "Amazon",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-21",
+      "url": "https://www.adzuna.com/land/ad/5973565856?se=nubDEKn18RGSCe0hnxOY1A&v=E81871C1935CC00C387E1E0C6D2BA85B0C2523B5"
+    },
+    {
+      "id": "5973258212",
+      "title": "Principal Software Engineer",
+      "company": "Strategic Staffing Solutions",
+      "location": "Trammells, Harris County",
+      "posted": "2026-11-20",
+      "url": "https://www.adzuna.com/land/ad/5973258212?se=kO_eDqn18RGSCe0hnxOY1A&v=DBD7C8D24BB15C5B287B332F6911D2DB009B2900"
+    },
+    {
+      "id": "5972736168",
+      "title": "IT Software Development Engineer",
+      "company": "T1 Energy",
+      "location": "Dallas, Texas",
+      "posted": "2026-11-20",
+      "url": "https://www.adzuna.com/details/5972736168"
+    },
+    {
+      "id": "5972697790",
+      "title": "Software Development Engineer III - C# .NET",
+      "company": "GM Financial",
+      "location": "Irving, Dallas",
+      "posted": "2026-11-20",
+      "url": "https://www.adzuna.com/details/5972697790"
+    },
+    {
+      "id": "5972549815",
+      "title": "Software Development Engineer II - C# .NET",
+      "company": "GM Financial",
+      "location": "Irving, Dallas",
+      "posted": "2026-11-20",
+      "url": "https://www.adzuna.com/details/5972549815"
+    },
+    {
+      "id": "5972180668",
+      "title": "Software Engineer (Starship)",
+      "company": "SpaceX",
+      "location": "Bastrop, Bastrop County",
+      "posted": "2026-11-19",
+      "url": "https://www.adzuna.com/land/ad/5972180668?se=kO_eDqn18RGSCe0hnxOY1A&v=B42F14E86D703C3177B6772E50F011A5F7B451D5"
+    },
+    {
+      "id": "5971855095",
+      "title": "HCM Technical Programmer/Analyst",
+      "company": "Eliassen Group",
+      "location": "Tarrytown, Travis County",
+      "posted": "2026-11-19",
+      "url": "https://www.adzuna.com/details/5971855095"
+    },
+    {
+      "id": "5971557628",
+      "title": "Software Development Engineer, Workshop Studio",
+      "company": "Amazon",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-19",
+      "url": "https://www.adzuna.com/land/ad/5971557628?se=nubDEKn18RGSCe0hnxOY1A&v=D1322B8629CB5CBC2B8079CBE6DB116B0E21EC41"
+    },
+    {
+      "id": "5971405802",
+      "title": "Software Development Engineering in Test - Java",
+      "company": "DTCC",
+      "location": "Coppell, Dallas",
+      "posted": "2026-11-19",
+      "url": "https://www.adzuna.com/details/5971405802"
+    },
+    {
+      "id": "5971189319",
+      "title": "Software Developer",
+      "company": "CACI",
+      "location": "San Antonio, Bexar County",
+      "posted": "2026-11-19",
+      "url": "https://www.adzuna.com/land/ad/5971189319?se=BnwIEKn18RGj6o5JssM-ew&v=8EFC35525DBC8B4A11383B280AF23292FF6471AE"
+    },
+    {
+      "id": "5970617214",
+      "title": "Wireless Software Developer",
+      "company": "Cinntra Inc",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-11-18",
+      "url": "https://www.adzuna.com/land/ad/5970617214?se=BnwIEKn18RGj6o5JssM-ew&v=83D42A3AD8D2E51A35A14F478FB4EE23DFF084A0"
+    },
+    {
+      "id": "5970259495",
+      "title": "Java Developer for TxDOT, Austin",
+      "company": "Pedigo Staffing Services",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-18",
+      "url": "https://www.adzuna.com/details/5970259495"
+    },
+    {
+      "id": "5970074488",
+      "title": "Java Analyst/Programmer",
+      "company": "Raag Solutions",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-18",
+      "url": "https://www.adzuna.com/details/5970074488"
+    },
+    {
+      "id": "5969967401",
+      "title": "Intern - Software Development Engineer",
+      "company": "GM Financial",
+      "location": "Irving, Dallas",
+      "posted": "2026-11-18",
+      "url": "https://www.adzuna.com/details/5969967401"
+    },
+    {
+      "id": "5969246939",
+      "title": "Software Development Lead",
+      "company": "UWorld, LLC",
+      "location": "Irving, Dallas",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/details/5969246939"
+    },
+    {
+      "id": "5968641815",
+      "title": "Java Analyst / Programmer 3",
+      "company": "ZipStaff",
+      "location": "San Antonio, Bexar County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/details/5968641815"
+    },
+    {
+      "id": "5968379032",
+      "title": "Software Developer - Senior",
+      "company": "Randstad Digital",
+      "location": "South Lake, Tarrant County",
+      "posted": "2026-11-16",
+      "url": "https://www.adzuna.com/land/ad/5968379032?se=BnwIEKn18RGj6o5JssM-ew&v=9C026F618A3BBEE83E6B472939432DD959FB542E"
+    },
+    {
+      "id": "5968003958",
+      "title": "Software Development Engineer in Test",
+      "company": "Photon",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-11-16",
+      "url": "https://www.adzuna.com/land/ad/5968003958?se=BnwIEKn18RGj6o5JssM-ew&v=88D217BEA3F7DBF26A089C15CF9E7BFFA36B1661"
+    },
+    {
+      "id": "5966800299",
+      "title": "Software Developer",
+      "company": "Centurion Consulting Group",
+      "location": "San Antonio, Bexar County",
+      "posted": "2026-11-15",
+      "url": "https://www.adzuna.com/details/5966800299"
+    },
+    {
+      "id": "5966768755",
+      "title": "Sr. Software Development Engineer, AWS Transform",
+      "company": "Amazon",
+      "location": "Dallas, Texas",
+      "posted": "2026-11-15",
+      "url": "https://www.adzuna.com/details/5966768755"
+    },
+    {
+      "id": "5966766929",
+      "title": "NASA Embedded Sensor Software Development Engineer",
+      "company": "CACI International",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-15",
+      "url": "https://www.adzuna.com/details/5966766929"
+    },
+    {
+      "id": "5966700113",
+      "title": "Full-Stack Software Engineer",
+      "company": "Jobot",
+      "location": "Bedford, Tarrant County",
+      "posted": "2026-11-15",
+      "url": "https://www.adzuna.com/land/ad/5966700113?se=kO_eDqn18RGSCe0hnxOY1A&v=287B56398599311807C8BFD6BC8DEC3574DCC38E"
+    },
+    {
+      "id": "5965337364",
+      "title": "Developer/Programmer Analyst 3",
+      "company": "ZipStaff",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-14",
+      "url": "https://www.adzuna.com/details/5965337364"
+    },
+    {
+      "id": "5965060436",
+      "title": "Software Engineer in Test",
+      "company": "Eliassen Group",
+      "location": "Westlake, Denton County",
+      "posted": "2026-11-13",
+      "url": "https://www.adzuna.com/land/ad/5965060436?se=kO_eDqn18RGSCe0hnxOY1A&v=49D9DF474B79B427DC3BA50446E808B715903A16"
+    },
+    {
+      "id": "5965060417",
+      "title": "Senior Software Engineer",
+      "company": "Eliassen Group",
+      "location": "Westlake, Denton County",
+      "posted": "2026-11-13",
+      "url": "https://www.adzuna.com/land/ad/5965060417?se=kO_eDqn18RGSCe0hnxOY1A&v=44EBA5660CE8AE35BB0F458C3890888BABDB2F35"
+    },
+    {
+      "id": "5965013914",
+      "title": "Software Engineer (Starship)",
+      "company": "SpaceX",
+      "location": "Texas, US",
+      "posted": "2026-11-13",
+      "url": "https://www.adzuna.com/land/ad/5965013914?se=kO_eDqn18RGSCe0hnxOY1A&v=F6DAF363E47FA15C7D353E5A3D83E5306E3FF36A"
+    },
+    {
+      "id": "5964399405",
+      "title": "Software Developer",
+      "company": "Permian Resources",
+      "location": "Midland, Midland County",
+      "posted": "2026-11-13",
+      "url": "https://www.adzuna.com/details/5964399405"
+    },
+    {
+      "id": "5964021351",
+      "title": "Software Developer",
+      "company": "Citadel Aviation",
+      "location": "Village, Dallas",
+      "posted": "2026-11-12",
+      "url": "https://www.adzuna.com/details/5964021351"
+    },
+    {
+      "id": "5963742539",
+      "title": "Mid. Software Engineer",
+      "company": "Ledgent Technology",
+      "location": "Plano, Collin County",
+      "posted": "2026-11-12",
+      "url": "https://www.adzuna.com/land/ad/5963742539?se=kO_eDqn18RGSCe0hnxOY1A&v=B56BD36867E80343AAFF29117830B05B2A175148"
+    },
+    {
+      "id": "5963435039",
+      "title": "Applications Development Senior Programmer Analyst",
+      "company": "Citigroup",
+      "location": "Irving, Dallas",
+      "posted": "2026-11-12",
+      "url": "https://www.adzuna.com/details/5963435039"
+    },
+    {
+      "id": "5962297785",
+      "title": "Sr Software Engineer-",
+      "company": "Randstad Digital",
+      "location": "Texas, US",
+      "posted": "2026-11-11",
+      "url": "https://www.adzuna.com/land/ad/5962297785?se=kO_eDqn18RGSCe0hnxOY1A&v=71954DE1E0A3C07E2366BDA61C16AE22EF6CEEB0"
+    },
+    {
+      "id": "5962240754",
+      "title": "NASA Spacecraft Data Services Web Software Developer",
+      "company": "CACI International, Inc.",
+      "location": "Trammells, Harris County",
+      "posted": "2026-11-11",
+      "url": "https://www.adzuna.com/land/ad/5962240754?se=BnwIEKn18RGj6o5JssM-ew&v=840A76B451414AC2467F61A61F1A5EA49128B017"
+    },
+    {
+      "id": "5961513414",
+      "title": "Senior Software Engineer - Embedded",
+      "company": "Raytheon",
+      "location": "Mckinney, Collin County",
+      "posted": "2026-11-11",
+      "url": "https://www.adzuna.com/land/ad/5961513414?se=kO_eDqn18RGSCe0hnxOY1A&v=87FC65DAEDC87A8D319811C221BD26F48A390781"
+    }
+  ]
+}

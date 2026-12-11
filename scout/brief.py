@@ -44,10 +44,11 @@ def pct(part: float, whole: float = 1.0) -> str:
 
 
 def tally(items: list[Count], limit: int = 8) -> str:
-    return "; ".join(f"{c.name} {c.count} ({pct(c.share)})" for c in items[:limit]) or "none stated"
+    shown = [f"{c.name}: {c.count} ({pct(c.share)})" for c in items[:limit]]
+    return "; ".join(shown) or "none stated"
 
 
-def facts_block(stats: MarketStats, request: HiringRequest, today: date) -> str:
+def facts_block(stats: MarketStats, request: HiringRequest, today: date, window_days: int) -> str:
     """Every figure the brief writer may quote, in the exact form it must quote it."""
     s, pay = stats, stats.salary
     lines = [
@@ -57,12 +58,19 @@ def facts_block(stats: MarketStats, request: HiringRequest, today: date) -> str:
         f"{s.analysed} analysed for skills).",
     ]
     if s.median_age_days is not None:
-        lines.append(
-            f"RECENCY: median posting age {s.median_age_days:g} days; "
-            f"{s.posted_last_7_days} posted in the last 7 days "
-            f"({pct(s.posted_last_7_days, s.relevant)}); {s.posted_last_30_days} in the "
-            f"last 30 days ({pct(s.posted_last_30_days, s.relevant)})."
+        # Within the search window every posting is recent by construction; say so, so
+        # "100% posted in the last 30 days" is never reported as a finding.
+        recency = (
+            f"RECENCY (the search only covered the last {window_days} days): median "
+            f"posting age {s.median_age_days:g} days; {s.posted_last_7_days} posted in the "
+            f"last 7 days ({pct(s.posted_last_7_days, s.relevant)})"
         )
+        if window_days > 30:
+            recency += (
+                f"; {s.posted_last_30_days} in the last 30 days "
+                f"({pct(s.posted_last_30_days, s.relevant)})"
+            )
+        lines.append(recency + ".")
     lines.append(
         f"EMPLOYERS: {s.distinct_employers} distinct employers. Top: {tally(s.top_employers)}."
     )

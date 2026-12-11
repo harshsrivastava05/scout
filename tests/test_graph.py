@@ -8,7 +8,7 @@ from langchain_core.runnables import RunnableLambda
 from langgraph.types import Command
 from pydantic import ValidationError
 
-from scout import adzuna, fx, nodes
+from scout import adzuna, cli, fx, nodes
 from scout import graph as graph_module
 from scout.config import MAX_BROADENS
 from scout.graph import build_graph
@@ -167,6 +167,20 @@ def test_clear_request_runs_without_pausing(graph):
     )
     assert graph.get_state(config).interrupts == ()
     assert graph.get_state(config).next == ()
+
+
+def test_approving_the_plan_from_the_cli_continues_the_run(graph, monkeypatch):
+    monkeypatch.setattr("builtins.input", lambda prompt="": "")  # user presses Enter
+    config = {"configurable": {"thread_id": "t3"}}
+    request = HiringRequest(role="Software Engineer", location="Austin")
+    answered = [QA(question="q", answer="Software")]
+    graph.invoke({"request": request, "clarifications": answered, "review_plan": True}, config)
+
+    pause = graph.get_state(config).interrupts[0].value
+    graph.invoke(Command(resume=cli.answer_pause(pause)), config)
+
+    assert graph.get_state(config).next == ()
+    assert graph.get_state(config).values["plan"] == PLAN
 
 
 def test_currency_preference_is_remembered_across_runs(graph):

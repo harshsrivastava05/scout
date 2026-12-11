@@ -65,6 +65,27 @@ def test_identical_searches_hit_the_cache():
     assert len(calls) == 1
 
 
+def test_disk_cache_survives_a_new_client(tmp_path):
+    def offline(request):
+        raise AssertionError("should have been served from disk")
+
+    first = AdzunaClient(
+        "id",
+        "key",
+        cache_dir=tmp_path,
+        transport=httpx.MockTransport(
+            lambda request: httpx.Response(200, json={"count": 1, "results": [RAW]})
+        ),
+    )
+    second = AdzunaClient("id", "key", cache_dir=tmp_path, transport=httpx.MockTransport(offline))
+
+    first.search(country="in", what="Data Analyst", where="Bangalore")
+    again = second.search(country="in", what="data analyst", where="Bangalore")
+
+    assert [p.id for p in again.postings] == ["101"] and again.total == 1
+    assert "key" not in next(tmp_path.iterdir()).read_text()  # the API key is never saved
+
+
 def test_tool_returns_errors_instead_of_raising(monkeypatch):
     client, calls = client_with(lambda n: httpx.Response(503))
     monkeypatch.setattr(adzuna, "get_client", lambda: client)

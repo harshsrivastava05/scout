@@ -1,5 +1,6 @@
 # Secrets
 .env
+.cache/
 
 # Assessment brief: must never be committed
 *.pdf

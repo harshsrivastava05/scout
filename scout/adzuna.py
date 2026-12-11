@@ -5,12 +5,15 @@ histograms, top companies) are deliberately not used: every market statistic in
 the brief is computed by this project from individual postings.
 """
 
+import hashlib
 import html
+import json
 import logging
 import re
 import time
 from dataclasses import dataclass
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -47,6 +50,7 @@ class AdzunaClient:
         attempts: int = 3,
         backoff: float = 1.0,
         transport: httpx.BaseTransport | None = None,
+        cache_dir: Path | None = None,
     ) -> None:
         self._auth = {"app_id": app_id, "app_key": app_key}
         self._http = httpx.Client(base_url=BASE_URL, timeout=timeout, transport=transport)
@@ -55,6 +59,9 @@ class AdzunaClient:
         # ponytail: unbounded per-process cache that saves free-tier quota on reruns;
         # swap for a TTL cache if the server runs for days.
         self._cache: dict[tuple, SearchResult] = {}
+        # ponytail: optional disk copy of raw responses that never expires, so local
+        # reruns cost no quota; delete the folder for fresh postings.
+        self._cache_dir = cache_dir
 
     def search(
         self, *, country: str, what: str, where: str = "", page: int = 1, max_days_old: int = 30
@@ -72,7 +79,17 @@ class AdzunaClient:
         }
         if where.strip():
             params["where"] = where
-        body = self._get(f"/{country}/search/{page}", params)
+        saved = (
+            self._cache_dir
+            and self._cache_dir / f"{hashlib.sha1(repr(key).encode()).hexdigest()}.json"
+        )
+        if saved and saved.exists():
+            body = json.loads(saved.read_text(encoding="utf-8"))
+        else:
+            body = self._get(f"/{country}/search/{page}", params)
+            if saved:
+                saved.parent.mkdir(parents=True, exist_ok=True)
+                saved.write_text(json.dumps(body), encoding="utf-8")
 
         raw = body.get("results") or []
         postings = [p for p in map(parse_posting, raw) if p is not None]
@@ -141,7 +158,9 @@ def parse_posting(raw: dict[str, Any]) -> Posting | None:
 @lru_cache
 def get_client() -> AdzunaClient:
     settings = get_settings()
-    return AdzunaClient(settings.adzuna_app_id, settings.adzuna_app_key)
+    return AdzunaClient(
+        settings.adzuna_app_id, settings.adzuna_app_key, cache_dir=settings.adzuna_cache_dir
+    )
 
 
 class SearchJobsArgs(BaseModel):

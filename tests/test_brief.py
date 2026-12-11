@@ -56,7 +56,7 @@ def test_number_check_allows_only_figures_from_facts():
 
 def test_brief_keeps_verified_findings_and_fills_numbers_from_stats():
     state = make_state(40)
-    facts = facts_block(state["stats"], REQUEST, NOW.date())
+    facts = facts_block(state["stats"], REQUEST, NOW.date(), 30)
     draft = BriefDraft(
         summary="Demand is broad. Pay grew 4,321% last year.",
         insights=[
@@ -90,7 +90,7 @@ def test_brief_keeps_verified_findings_and_fills_numbers_from_stats():
 
 def test_no_postings_gives_an_honest_empty_brief():
     state = make_state(0)
-    facts = facts_block(state["stats"], REQUEST, NOW.date())
+    facts = facts_block(state["stats"], REQUEST, NOW.date(), 30)
 
     brief = build_brief(None, state, facts, NOW, extra_notes=["No relevant postings."])
     markdown = render_markdown(brief)
@@ -104,7 +104,7 @@ def test_no_postings_gives_an_honest_empty_brief():
 
 def test_markdown_has_every_section_for_a_normal_brief():
     state = make_state(12)
-    facts = facts_block(state["stats"], REQUEST, NOW.date())
+    facts = facts_block(state["stats"], REQUEST, NOW.date(), 30)
     markdown = render_markdown(build_brief(None, state, facts, NOW, extra_notes=[]))
 
     for heading in ("Hiring outlook", "## Summary", "## Key numbers", "## Insights",

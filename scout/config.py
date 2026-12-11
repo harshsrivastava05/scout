@@ -7,6 +7,7 @@ not deployment configuration.
 """
 
 from functools import lru_cache
+from pathlib import Path
 
 from dotenv import load_dotenv
 from pydantic import ValidationError
@@ -19,7 +20,7 @@ MAX_CLARIFY_ROUNDS = 2  # ask at most twice, then proceed on stated assumptions
 MAX_BROADENS = 2  # spec: broaden the search "at most twice"
 MIN_RELEVANT_POSTINGS = 30  # fewer than this triggers a broadened search
 MAX_FETCH_TURNS = 3  # model turns inside one fetch step
-MAX_CALLS_PER_FETCH = 6  # Adzuna calls per fetch step; free tier is roughly 25/min
+MAX_CALLS_PER_FETCH = 6  # Adzuna calls per fetch step; caps quota use per run
 SCREEN_CHUNK = 150  # posting titles per relevance-screening call
 ANALYSIS_BATCH = 40  # postings per parallel extraction call; keeps each prompt small
 
@@ -27,6 +28,7 @@ ANALYSIS_BATCH = 40  # postings per parallel extraction call; keeps each prompt 
 class Settings(BaseSettings):
     adzuna_app_id: str
     adzuna_app_key: str
+    adzuna_cache_dir: Path | None = None  # local development only
     llm_model: str = "deepseek:deepseek-v4-pro"  # intake, planning, broadening, brief
     llm_fast_model: str = "deepseek:deepseek-flash"  # tool calling, screening, extraction
 
