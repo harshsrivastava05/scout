@@ -1,0 +1,243 @@
+"""Graph nodes. Each takes the current state and returns only the fields it changes.
+
+Nodes that pause (`clarify`, `review_plan`) do nothing before `interrupt()`:
+LangGraph re-runs a node from the top when it resumes.
+"""
+
+import logging
+from itertools import batched
+
+from langchain_core.messages import ToolCall, ToolMessage
+from langgraph.types import interrupt
+
+from scout import prompts
+from scout.adzuna import search_jobs
+from scout.config import (
+    MAX_BROADENS,
+    MAX_CALLS_PER_FETCH,
+    MAX_CLARIFY_ROUNDS,
+    MAX_FETCH_TURNS,
+    MIN_RELEVANT_POSTINGS,
+    SCREEN_CHUNK,
+)
+from scout.llm import chat_model, structured
+from scout.schemas import (
+    QA,
+    ClarifyAnswers,
+    IntakeResult,
+    PlanReview,
+    Posting,
+    Screening,
+    SearchCall,
+    SearchPlan,
+)
+from scout.state import ScoutState
+
+logger = logging.getLogger(__name__)
+
+
+# --- Request and clarification -------------------------------------------------------
+
+
+def intake(state: ScoutState) -> dict:
+    """Normalise the request and list what is still ambiguous."""
+    final_round = state.get("clarify_rounds", 0) >= MAX_CLARIFY_ROUNDS
+    messages = prompts.intake(
+        state["request"], state.get("clarifications", []), final_round=final_round
+    )
+    result = structured(IntakeResult).invoke(messages)
+    return {
+        "request": result.request,
+        "open_questions": result.questions,
+        "assumptions": result.assumptions,
+    }
+
+
+def clarify(state: ScoutState) -> dict:
+    """Pause #1: show the questions, resume with the user's answers."""
+    questions = state["open_questions"]
+    reply: ClarifyAnswers = interrupt(
+        {"kind": "clarify", "questions": [q.model_dump() for q in questions]},
+        response_schema=ClarifyAnswers,
+    )
+    answers = reply.answers + [""] * len(questions)  # unanswered questions stay explicit
+    return {
+        "clarifications": [
+            QA(question=q.question, answer=a or "(no answer)")
+            for q, a in zip(questions, answers, strict=False)
+        ],
+        "clarify_rounds": state.get("clarify_rounds", 0) + 1,
+        "open_questions": [],
+    }
+
+
+# --- Search plan ---------------------------------------------------------------------
+
+
+def plan_search(state: ScoutState) -> dict:
+    messages = prompts.plan(
+        state["request"], state.get("clarifications", []), state.get("assumptions", [])
+    )
+    return {"plan": structured(SearchPlan).invoke(messages)}
+
+
+def review_plan(state: ScoutState) -> dict:
+    """Pause #2 (optional): the user approves the plan or sends an edited one."""
+    current = state["plan"]
+    reply: PlanReview = interrupt(
+        {"kind": "review_plan", "plan": current.model_dump()}, response_schema=PlanReview
+    )
+    if reply.plan is None or reply.plan == current:
+        return {}
+    change = describe_plan_change(current, reply.plan)
+    return {"plan": reply.plan, "notes": [f"User edited the search plan: {change}."]}
+
+
+def describe_plan_change(old: SearchPlan, new: SearchPlan) -> str:
+    changes = []
+    if new.country != old.country:
+        changes.append(f"market {old.country} -> {new.country}")
+    if new.where != old.where:
+        changes.append(
+            f"location '{old.where or 'whole country'}' -> '{new.where or 'whole country'}'"
+        )
+    if added := [t for t in new.title_variants if t not in old.title_variants]:
+        changes.append("added titles " + ", ".join(added))
+    if removed := [t for t in old.title_variants if t not in new.title_variants]:
+        changes.append("removed titles " + ", ".join(removed))
+    if new.max_days_old != old.max_days_old:
+        changes.append(f"posted within {old.max_days_old} -> {new.max_days_old} days")
+    if new.target_postings != old.target_postings:
+        changes.append(f"target {old.target_postings} -> {new.target_postings} postings")
+    return "; ".join(changes) or "no change"
+
+
+# --- Fetching and screening ----------------------------------------------------------
+
+
+def fetch(state: ScoutState) -> dict:
+    """Let the model drive search_jobs (queries, pages) within a fixed call budget.
+
+    The model only sees one-line summaries; postings go straight into state via the
+    tool's artifact, deduplicated by fingerprint against everything already held.
+    """
+    plan, known = state["plan"], state.get("postings", {})
+    seen = {p.fingerprint for p in known.values()}
+    found: dict[str, Posting] = {}
+    calls: list[SearchCall] = []
+    notes: list[str] = []
+
+    def run(call: ToolCall) -> ToolMessage:
+        args = call["args"]
+        query = (
+            f"'{args.get('what')}' in {args.get('where') or 'whole country'} "
+            f"({args.get('country')}), page {args.get('page', 1)}"
+        )
+        if len(calls) >= MAX_CALLS_PER_FETCH:
+            return ToolMessage(
+                "error: search budget for this step is used up", tool_call_id=call["id"]
+            )
+        try:
+            message = search_jobs.invoke({**call, "type": "tool_call"})
+        except Exception as exc:  # invalid arguments from the model
+            message = ToolMessage(f"error: {exc}", tool_call_id=call["id"], artifact=[])
+        new = 0
+        for posting in message.artifact or []:
+            if posting.fingerprint not in seen:
+                seen.add(posting.fingerprint)
+                found[posting.id] = posting
+                new += 1
+        error = message.content if str(message.content).startswith("error") else None
+        calls.append(
+            SearchCall(query=query, returned=len(message.artifact or []), new=new, error=error)
+        )
+        message.content = (
+            f"{message.content}; {new} new, {len(known) + len(found)} unique so far "
+            f"(target {plan.target_postings})"
+        )
+        return message
+
+    try:
+        model = chat_model(fast=True).bind_tools([search_jobs])
+        messages = prompts.fetch(plan, len(known), state.get("search_log", []))
+        for _ in range(MAX_FETCH_TURNS):
+            reply = model.invoke(messages)
+            messages.append(reply)
+            if not reply.tool_calls:
+                break
+            messages.extend(run(call) for call in reply.tool_calls)
+            if len(known) + len(found) >= plan.target_postings or len(calls) >= MAX_CALLS_PER_FETCH:
+                break
+    except Exception:
+        logger.exception("Search model failed")
+
+    if not calls:  # model failed or made no calls: run the plan's queries directly
+        notes.append("The search model made no tool calls; ran the plan's queries directly.")
+        for i, title in enumerate(plan.title_variants):
+            args = {
+                "what": title,
+                "where": plan.where,
+                "country": plan.country,
+                "max_days_old": plan.max_days_old,
+            }
+            run(ToolCall(name="search_jobs", args=args, id=f"plan-{i}"))
+
+    if calls and all(c.error for c in calls):
+        notes.append(f"Every job search in this round failed (last error: {calls[-1].error}).")
+    return {"postings": found, "search_log": calls, "notes": notes}
+
+
+def screen(state: ScoutState) -> dict:
+    """Keep postings that are actually the requested role (titles only, cheap model)."""
+    # ponytail: re-screens all postings after each broaden; cache verdicts by id if costly.
+    postings = list(state.get("postings", {}).values())
+    relevant: list[str] = []
+    notes: list[str] = []
+    for chunk in batched(postings, SCREEN_CHUNK):
+        try:
+            picked = structured(Screening, fast=True).invoke(
+                prompts.screen(state["request"], chunk)
+            )
+            relevant += [chunk[i].id for i in sorted(set(picked.relevant)) if 0 <= i < len(chunk)]
+        except Exception:
+            logger.exception("Relevance screening failed")
+            relevant += [p.id for p in chunk]
+            notes.append(
+                f"Relevance screening failed for {len(chunk)} postings; kept them unscreened."
+            )
+    return {"relevant_ids": relevant, "notes": notes}
+
+
+def broaden(state: ScoutState) -> dict:
+    """Widen location, titles or recency after too few relevant postings."""
+    current, attempt = state["plan"], state.get("broadens", 0) + 1
+    relevant = len(state.get("relevant_ids", []))
+    messages = prompts.broaden(
+        state["request"],
+        current,
+        relevant,
+        MIN_RELEVANT_POSTINGS,
+        state.get("search_log", []),
+        attempt,
+    )
+    try:
+        wider = (
+            structured(SearchPlan).invoke(messages).model_copy(update={"country": current.country})
+        )
+    except Exception:
+        logger.exception("Broadening model failed")
+        wider = current
+    if wider == current:  # model failed or changed nothing: widen deterministically
+        wider = _widen(current)
+    change = describe_plan_change(current, wider)
+    note = (
+        f"Only {relevant} relevant postings; "
+        f"broadened the search ({attempt}/{MAX_BROADENS}): {change}."
+    )
+    return {"plan": wider, "broadens": attempt, "notes": [note]}
+
+
+def _widen(plan: SearchPlan) -> SearchPlan:
+    if plan.max_days_old < 90:
+        return plan.model_copy(update={"max_days_old": min(90, plan.max_days_old * 2)})
+    return plan.model_copy(update={"where": ""})

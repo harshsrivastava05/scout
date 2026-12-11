@@ -1,0 +1,175 @@
+"""Every prompt the agent sends, in one place.
+
+Each function returns the message list for one node. User-supplied text is
+wrapped in tags so the model can tell data from instructions.
+"""
+
+from collections.abc import Sequence
+
+from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
+
+from scout.schemas import MARKETS, QA, HiringRequest, Posting, SearchCall, SearchPlan
+
+SUPPORTED_MARKETS = ", ".join(f"{name} ({code})" for code, (name, _) in MARKETS.items())
+
+
+def _request_block(request: HiringRequest) -> str:
+    fields = request.model_dump(exclude_none=True)
+    return "<request>\n" + "\n".join(f"{k}: {v}" for k, v in fields.items()) + "\n</request>"
+
+
+def _qa_block(clarifications: Sequence[QA]) -> str:
+    if not clarifications:
+        return "<clarifications>none yet</clarifications>"
+    pairs = "\n".join(f"Q: {qa.question}\nA: {qa.answer}" for qa in clarifications)
+    return f"<clarifications>\n{pairs}\n</clarifications>"
+
+
+def _searches_block(searches: Sequence[SearchCall]) -> str:
+    if not searches:
+        return "<searches>none yet</searches>"
+    lines = "\n".join(
+        f"- {s.query}: {s.returned} returned, {s.new} new" + (f", {s.error}" if s.error else "")
+        for s in searches
+    )
+    return f"<searches>\n{lines}\n</searches>"
+
+
+INTAKE_SYSTEM = f"""\
+You are the intake step of a talent-market research agent. Recruitment account \
+managers give you a hiring request; later steps search live job postings for it and \
+summarise the market (demand, pay, skills).
+
+Your job: restate the request precisely, and decide whether anything is ambiguous \
+enough that searching now would research the wrong market.
+
+Ask a clarifying question only when a reasonable reader could take the request in \
+materially different ways that change WHICH postings to search for or WHERE:
+- Ambiguous role family: "Engineer" (software, civil, mechanical, electrical...), \
+"Analyst" (data, business, financial...), "Consultant", "Designer", "Associate", or \
+"Manager" without a function.
+- Ambiguous location scope: a state, province or country where the user may mean one \
+city ("Texas": the whole state or one metro area?), or a place name shared by several \
+countries ("Cambridge", "Perth").
+- A location outside the supported markets: offer the closest supported markets.
+
+Do not ask about seniority, remote/on-site, salary or currency: record an assumption \
+instead. Never ask again about something already answered. If an answer was vague \
+("any", "not sure"), you may ask once more with more concrete options.
+
+Questions: at most 3, each answerable in a few words, each with 2-4 short options \
+(most likely first).
+
+Normalising the request:
+- role: the standard job title employers use in ads, e.g. "Data Analyst". Keep the \
+user's meaning; never narrow it on your own ("Engineer" stays "Engineer" until the user \
+says which kind).
+- location: place plus country, e.g. "Bangalore, India" or "Texas, United States".
+- seniority, work_mode, currency: only from what the user said.
+- assumptions: every interpretation you made that the user did not state.
+
+Supported markets: {SUPPORTED_MARKETS}."""
+
+FINAL_ROUND = """\
+This is the final round: you may not ask more questions. Return no questions, resolve \
+anything still ambiguous with the most common interpretation, and record each one under \
+assumptions."""
+
+
+def intake(request: HiringRequest, clarifications: Sequence[QA], *, final_round: bool):
+    parts = [_request_block(request), _qa_block(clarifications)]
+    if final_round:
+        parts.append(FINAL_ROUND)
+    return [SystemMessage(INTAKE_SYSTEM), HumanMessage("\n\n".join(parts))]
+
+
+PLAN_SYSTEM = f"""\
+You plan job searches on the Adzuna jobs API for a talent-market brief.
+
+- country: the Adzuna market code for the location.
+- where: the location as Adzuna understands it, a city ("Bangalore", "Austin") or a \
+region ("Texas", "Ontario"), without the country name. Use "" to search the whole country.
+- title_variants: 1-4 titles employers actually use in ads for this same job, most \
+common first, starting with the request's role. Only true synonyms (e.g. "Software \
+Engineer" -> "Software Developer"); no seniority words, no locations, no other occupations.
+- max_days_old: 30 normally; 60 for niche roles or small markets.
+- target_postings: about 150 for common roles in large markets; 60-100 for niche roles \
+or small places.
+
+Follow the user's answers and the recorded assumptions.
+Supported markets: {SUPPORTED_MARKETS}."""
+
+
+def plan(request: HiringRequest, clarifications: Sequence[QA], assumptions: Sequence[str]):
+    assumed = "\n".join(f"- {a}" for a in assumptions) or "none"
+    body = f"{_request_block(request)}\n\n{_qa_block(clarifications)}\n\n"
+    body += f"<assumptions>\n{assumed}\n</assumptions>"
+    return [SystemMessage(PLAN_SYSTEM), HumanMessage(body)]
+
+
+FETCH_SYSTEM = """\
+You collect job postings for a market analysis by calling the search_jobs tool.
+
+Use the plan's country, where and max_days_old exactly, and its title variants as `what`.
+1. First turn: call search_jobs for page 1 of every title variant, all at once.
+2. Next turns: while unique postings are below the target, request the next page of \
+queries whose last page was full (50 postings), the most productive first.
+3. Stop by replying with one short sentence and no tool calls when the target is \
+reached, results run out, or new pages are mostly duplicates.
+Searches already made are cached and return nothing new: do not repeat them. If a call \
+returns an error, retry it at most once."""
+
+
+def fetch(plan: SearchPlan, unique_so_far: int, searches: Sequence[SearchCall]):
+    body = (
+        f"<plan>\n{plan.model_dump_json(indent=2)}\n</plan>\n\n"
+        f"Unique postings collected so far: {unique_so_far} (target {plan.target_postings}).\n\n"
+        f"{_searches_block(searches)}"
+    )
+    return [SystemMessage(FETCH_SYSTEM), HumanMessage(body)]
+
+
+SCREEN_SYSTEM = """\
+You screen job postings for a market analysis of one role.
+
+A posting is relevant when the person hired would do this role's job, even if the \
+title wording, seniority or specialisation differs. It is not relevant when it is a \
+different occupation that merely shares a keyword. For example, for "Data Analyst": \
+"Junior Data Analyst" and "BI Analyst" are relevant; "Data Entry Operator" and \
+"Data Engineer" are not. Ignore seniority.
+
+Return the line numbers of the relevant postings."""
+
+
+def screen(request: HiringRequest, postings: Sequence[Posting]):
+    lines = "\n".join(
+        f"{i}. {p.title} | {p.company or 'unknown employer'}" for i, p in enumerate(postings)
+    )
+    body = f"Role: {request.role} ({request.location})\n\n<postings>\n{lines}\n</postings>"
+    return [SystemMessage(SCREEN_SYSTEM), HumanMessage(body)]
+
+
+BROADEN_SYSTEM = """\
+A job search found too few relevant postings for a reliable market analysis. Return a \
+broader search plan, changing what most likely limits the results:
+1. Location: one level wider (city -> metro area or state/region; region -> whole \
+country with where = "").
+2. Titles: add up to 2 adjacent titles employers use for essentially the same work.
+3. Recency: raise max_days_old (at most 90).
+Keep the same country and occupation. On the second attempt, widen more aggressively."""
+
+
+def broaden(
+    request: HiringRequest,
+    current: SearchPlan,
+    relevant: int,
+    needed: int,
+    searches: Sequence[SearchCall],
+    attempt: int,
+) -> list[BaseMessage]:
+    body = (
+        f"{_request_block(request)}\n\n<plan>\n{current.model_dump_json(indent=2)}\n</plan>\n\n"
+        f"Relevant postings found: {relevant} (need {needed}). Broadening attempt {attempt}.\n\n"
+        f"{_searches_block(searches)}"
+    )
+    return [SystemMessage(BROADEN_SYSTEM), HumanMessage(body)]

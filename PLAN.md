@@ -59,33 +59,25 @@ The two required decisions are conditional edges, and each router is a pure func
 
 ### State (`scout/state.py`): you need to be able to explain each field
 
-```python
-class ScoutState(TypedDict, total=False):
-    request: HiringRequest  # typed request, rewritten by intake after each clarification
-    open_questions: list[ClarifyingQuestion]  # questions waiting to be asked; empty means clear
-    clarifications: Annotated[
-        list[QA], operator.add
-    ]  # every question and answer, used in run notes
-    clarify_rounds: int  # caps the clarify loop at 2
-    plan: SearchPlan  # current plan; broaden replaces it
-    search_log: Annotated[
-        list[SearchCall], operator.add
-    ]  # every tool call: parameters, postings returned, new postings, error. Used by broaden and the run notes
-    postings: Annotated[
-        dict[str, Posting], merge
-    ]  # deduplicated by a fingerprint of title, company and location
-    relevant_ids: list[str]  # set by screen; drives the "enough postings?" decision
-    broadens: int  # 0..2, the retry budget
-    extractions: Annotated[
-        list[PostingExtraction], operator.add
-    ]  # collects results from the parallel batches
-    stats: MarketStats  # every number in the brief comes from here
-    brief: MarketBrief
-    brief_markdown: str
-    notes: Annotated[list[str], operator.add]  # assumptions and warnings, used in run notes
-```
+| Field | Type | Purpose |
+|---|---|---|
+| `request` | `HiringRequest` | What to research. Intake rewrites it as answers arrive |
+| `review_plan` | `bool` | Whether to pause for plan approval before fetching |
+| `open_questions` | `list[ClarifyingQuestion]` | Questions intake wants answered; an empty list means the request is clear |
+| `clarifications` | `list[QA]`, appended | Every question asked and the answer given, used in run notes |
+| `clarify_rounds` | `int` | How many times the run has paused for questions; at most 2 |
+| `assumptions` | `list[str]` | Interpretations intake made without the user stating them |
+| `plan` | `SearchPlan` | The current search plan; broaden replaces it |
+| `search_log` | `list[SearchCall]`, appended | Every `search_jobs` call made, used by broaden and the run notes |
+| `postings` | `dict[str, Posting]`, merged | Postings keyed by Adzuna id, with duplicates removed by fingerprint |
+| `relevant_ids` | `list[str]` | Postings that are the requested role; the "enough postings?" decision uses this |
+| `broadens` | `int` | How many times the search has been broadened; at most 2 |
+| `notes` | `list[str]`, appended | Warnings and decisions for the brief's run notes |
+| `extractions` | `list[PostingExtraction]`, appended | *(Phase 3)* Results collected from the parallel batches |
+| `stats` | `MarketStats` | *(Phase 3)* Every number in the brief comes from here |
+| `brief`, `brief_markdown` | `MarketBrief`, `str` | *(Phase 4)* The final output |
 
-Reducers (`operator.add`, `merge`) let parallel `Send` branches and repeated fetches add to state without overwriting each other.
+Fields marked "appended" or "merged" have reducers (`operator.add`, `merge_postings`), so repeated fetches and parallel `Send` branches add to them instead of overwriting each other.
 
 ---
 
