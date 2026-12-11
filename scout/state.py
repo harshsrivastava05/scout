@@ -6,12 +6,14 @@ overwritten by the last node that returns it.
 """
 
 import operator
+from dataclasses import dataclass
 from typing import Annotated, TypedDict
 
 from scout.schemas import (
     QA,
     ClarifyingQuestion,
     HiringRequest,
+    MarketBrief,
     MarketStats,
     Posting,
     PostingFeatures,
@@ -46,8 +48,19 @@ class ScoutState(TypedDict, total=False):
     extractions: Annotated[list[PostingFeatures], operator.add]  # from parallel batches
     stats: MarketStats  # every number the brief may quote
 
+    # Output
+    brief: MarketBrief  # the structured brief (also saved as JSON)
+    brief_markdown: str  # the same brief, rendered for people
+
     # Run notes
     notes: Annotated[list[str], operator.add]  # warnings and decisions for the brief's run notes
+
+
+@dataclass
+class RunContext:
+    """Run-scoped values passed with every invoke/stream call; never stored in state."""
+
+    user_id: str = "anonymous"  # whose long-term preferences (Store) to read and write
 
 
 class BatchTask(TypedDict):

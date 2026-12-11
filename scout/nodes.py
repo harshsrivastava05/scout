@@ -8,10 +8,12 @@ import logging
 from datetime import UTC, datetime
 from itertools import batched
 
+import httpx
 from langchain_core.messages import ToolCall, ToolMessage
+from langgraph.runtime import Runtime
 from langgraph.types import interrupt
 
-from scout import prompts
+from scout import brief, fx, prompts
 from scout.adzuna import search_jobs
 from scout.config import (
     MAX_BROADENS,
@@ -26,7 +28,9 @@ from scout.schemas import (
     MARKETS,
     QA,
     BatchExtraction,
+    BriefDraft,
     ClarifyAnswers,
+    HiringRequest,
     IntakeResult,
     PlanReview,
     Posting,
@@ -35,8 +39,8 @@ from scout.schemas import (
     SearchCall,
     SearchPlan,
 )
-from scout.state import BatchTask, ScoutState
-from scout.stats import market_stats
+from scout.state import BatchTask, RunContext, ScoutState
+from scout.stats import convert_salary, market_stats
 
 logger = logging.getLogger(__name__)
 
@@ -44,18 +48,36 @@ logger = logging.getLogger(__name__)
 # --- Request and clarification -------------------------------------------------------
 
 
-def intake(state: ScoutState) -> dict:
+def intake(state: ScoutState, runtime: Runtime[RunContext]) -> dict:
     """Normalise the request and list what is still ambiguous."""
     final_round = state.get("clarify_rounds", 0) >= MAX_CLARIFY_ROUNDS
     messages = prompts.intake(
         state["request"], state.get("clarifications", []), final_round=final_round
     )
     result = structured(IntakeResult).invoke(messages)
-    return {
-        "request": result.request,
-        "open_questions": result.questions,
-        "assumptions": result.assumptions,
-    }
+    assumptions = list(result.assumptions)
+    request = remember_currency(runtime, result.request, assumptions)
+    return {"request": request, "open_questions": result.questions, "assumptions": assumptions}
+
+
+def remember_currency(
+    runtime: Runtime[RunContext], request: HiringRequest, assumptions: list[str]
+) -> HiringRequest:
+    """Long-term memory: save a currency the user asks for; reuse it on later runs."""
+    if runtime.store is None:
+        return request
+    user_id = getattr(runtime.context, "user_id", None) or "anonymous"
+    namespace, key = ("users", user_id), "preferences"
+    saved = runtime.store.get(namespace, key)
+    preferences = dict(saved.value) if saved else {}
+    if request.currency:
+        if preferences.get("currency") != request.currency:
+            runtime.store.put(namespace, key, {**preferences, "currency": request.currency})
+        return request
+    if currency := preferences.get("currency"):
+        assumptions.append(f"Pay is shown in {currency}, your saved currency preference.")
+        return request.model_copy(update={"currency": currency})
+    return request
 
 
 def clarify(state: ScoutState) -> dict:
@@ -283,4 +305,35 @@ def compute_stats(state: ScoutState) -> dict:
         fetched=len(postings),
         now=datetime.now(UTC),
     )
-    return {"stats": stats}
+    notes = []
+    local, wanted = stats.salary.currency, state["request"].currency
+    if wanted and wanted != local and stats.salary.disclosed:
+        try:
+            rate = fx.get_rate(local, wanted)
+            salary = convert_salary(stats.salary, wanted, rate.rate, rate.date)
+            stats = stats.model_copy(update={"salary": salary})
+        except (httpx.HTTPError, KeyError, ValueError):
+            logger.exception("Currency conversion %s -> %s failed", local, wanted)
+            notes.append(f"Could not convert pay to {wanted}; figures are in {local}.")
+    return {"stats": stats, "notes": notes}
+
+
+def write_brief(state: ScoutState) -> dict:
+    """LLM writes the words from a FACTS block; Python checks figures and fills the rest."""
+    stats, now = state["stats"], datetime.now(UTC)
+    facts = brief.facts_block(stats, state["request"], now.date())
+    draft, notes = None, []
+    if not stats.relevant:
+        notes.append("No relevant postings were found, so the brief reports that instead.")
+    else:
+        try:
+            messages = prompts.write_brief(facts)
+            draft = structured(BriefDraft).invoke(messages)
+            if figures := brief.unverified_figures(draft, facts):
+                fix = prompts.fix_figures(draft.model_dump_json(), figures)
+                draft = structured(BriefDraft).invoke(messages + fix)
+        except Exception:
+            logger.exception("Brief writer failed")
+            notes.append("The brief writer failed; this brief was built from the statistics alone.")
+    result = brief.build_brief(draft, state, facts, now, notes)
+    return {"brief": result, "brief_markdown": brief.render_markdown(result)}

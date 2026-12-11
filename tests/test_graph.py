@@ -1,5 +1,5 @@
-"""A whole run with the LLM and Adzuna faked: pause, bad reply, resume, plan edit,
-broaden cap, parallel batch analysis and stats."""
+"""Whole runs with the LLM, Adzuna and FX faked: pause, bad reply, resume, plan edit,
+broaden cap, parallel batch analysis, stats, the brief and long-term memory."""
 
 import httpx
 import pytest
@@ -8,20 +8,23 @@ from langchain_core.runnables import RunnableLambda
 from langgraph.types import Command
 from pydantic import ValidationError
 
-from scout import adzuna, nodes
+from scout import adzuna, fx, nodes
 from scout import graph as graph_module
 from scout.config import MAX_BROADENS
 from scout.graph import build_graph
 from scout.schemas import (
     QA,
     BatchExtraction,
+    BriefDraft,
     ClarifyingQuestion,
     HiringRequest,
+    InsightDraft,
     IntakeResult,
     PostingExtraction,
     Screening,
     SearchPlan,
 )
+from scout.state import RunContext
 
 PLAN = SearchPlan(country="us", where="Texas", title_variants=["Software Engineer"])
 QUESTION = ClarifyingQuestion(question="Which kind of engineer?", options=["Software", "Civil"])
@@ -33,8 +36,11 @@ def fake_llm_output(schema, *, fast=False):
         if schema is IntakeResult:
             answered = "A: Software" in text
             role = "Software Engineer" if answered else "Engineer"
+            currency = "EUR" if "currency: EUR" in text else None  # keeps what user said
             return IntakeResult(
-                request=HiringRequest(role=role, location="Texas, United States"),
+                request=HiringRequest(
+                    role=role, location="Texas, United States", currency=currency
+                ),
                 questions=[] if answered else [QUESTION],
             )
         if schema is SearchPlan:
@@ -45,6 +51,18 @@ def fake_llm_output(schema, *, fast=False):
             skills = ["Python", "python", "AWS"]
             return BatchExtraction(
                 postings=[PostingExtraction(line=i, skills=skills) for i in range(50)]
+            )
+        if schema is BriefDraft:
+            return BriefDraft(
+                summary="Every posting asks for Python.",
+                insights=[
+                    InsightDraft(statement="Python appears in 100% of postings.", basis="skills"),
+                    InsightDraft(statement="Pay jumped 4,321% this year.", basis="salary"),
+                ],
+                recommended_title="Software Engineer",
+                lead_skills=["python"],
+                outlook="Competitive",
+                outlook_reason="All postings ask for Python and AWS.",
             )
         raise AssertionError(f"unexpected schema {schema}")
 
@@ -71,6 +89,7 @@ def five_postings(request: httpx.Request) -> httpx.Response:
             "title": "Software Engineer",
             "company": {"display_name": f"Co{i}"},
             "created": "2026-12-01T10:00:00Z",  # datetimes must survive checkpointing
+            "salary_min": 100_000 + 10_000 * i,
         }
         for i in range(5)
     ]
@@ -86,6 +105,7 @@ def graph(monkeypatch):
     monkeypatch.setattr(nodes, "structured", fake_llm_output)
     monkeypatch.setattr(nodes, "chat_model", lambda fast=False: FakeSearchModel())
     monkeypatch.setattr(graph_module, "ANALYSIS_BATCH", 2)  # 5 postings -> 3 parallel batches
+    monkeypatch.setattr(fx, "get_rate", lambda base, target: fx.FxRate(0.9, "2026-12-11"))
     return build_graph()
 
 
@@ -131,6 +151,13 @@ def test_ambiguous_request_pauses_resumes_and_respects_limits(graph):
     ]
     assert stats.salary.currency == "USD"
 
+    brief = values["brief"]
+    assert [i.statement for i in brief.insights] == ["Python appears in 100% of postings."]
+    assert any("Dropped a finding" in n for n in brief.run_notes.notes)  # made-up figure
+    assert brief.insights[0].postings == 5 and brief.insights[0].confidence == "Low"
+    assert brief.recommendations.lead_skills == ["Python", "AWS"]
+    assert "Hiring outlook: Competitive" in values["brief_markdown"]
+
 
 def test_clear_request_runs_without_pausing(graph):
     config = {"configurable": {"thread_id": "t2"}}
@@ -140,3 +167,22 @@ def test_clear_request_runs_without_pausing(graph):
     )
     assert graph.get_state(config).interrupts == ()
     assert graph.get_state(config).next == ()
+
+
+def test_currency_preference_is_remembered_across_runs(graph):
+    def run(thread: str, currency: str | None):
+        request = HiringRequest(role="Software Engineer", location="Texas", currency=currency)
+        answered = {"request": request, "clarifications": [QA(question="q", answer="Software")]}
+        config = {"configurable": {"thread_id": thread}}
+        graph.invoke(answered, config, context=RunContext(user_id="u1"))
+        return graph.get_state(config).values
+
+    first = run("first", "EUR")  # user asks for euros once
+    second = run("second", None)  # new run, no currency given
+
+    assert first["brief"].stats.salary.currency == "EUR"
+    assert second["request"].currency == "EUR"
+    assert any("saved currency preference" in a for a in second["assumptions"])
+    pay = second["brief"].stats.salary
+    assert (pay.currency, pay.converted_from, pay.fx_rate) == ("EUR", "USD", 0.9)
+    assert pay.median == round(120_000 * 0.9)  # USD median of 100k..140k, converted

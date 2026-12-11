@@ -12,14 +12,13 @@ from datetime import UTC, datetime
 from typing import Literal
 
 from scout.config import MIN_RELEVANT_POSTINGS
-from scout.schemas import Count, MarketStats, Posting, PostingFeatures, SalaryStats
+from scout.schemas import Confidence, Count, MarketStats, Posting, PostingFeatures, SalaryStats
 
 TOP_SKILLS = 15
 TOP_EMPLOYERS = 10
 
 # --- Confidence ------------------------------------------------------------------------
 
-Confidence = Literal["High", "Medium", "Low"]
 MEDIUM_MIN = 10  # below this, one posting moves a share by more than 10 points
 
 
@@ -59,10 +58,10 @@ PERIOD_LIMITS: dict[str, tuple[float, float]] = {
 }
 DEFAULT_LIMITS = (200, 10_000)
 
-Basis = Literal["annual", "monthly", "hourly"]
+PayPeriod = Literal["annual", "monthly", "hourly"]
 
 
-def annual_salary(posting: Posting, currency: str) -> tuple[float, Basis] | None:
+def annual_salary(posting: Posting, currency: str) -> tuple[float, PayPeriod] | None:
     """Employer-disclosed pay as an annual figure; None if there is none to use."""
     if posting.salary_is_predicted:  # Adzuna's estimate, not the employer's
         return None
@@ -112,6 +111,27 @@ def _quartiles(values: Sequence[float]) -> tuple[float, float, float] | None:
         return values[0], values[0], values[0]
     p25, median, p75 = statistics.quantiles(values, n=4, method="inclusive")
     return round(p25), round(median), round(p75)
+
+
+def convert_salary(salary: SalaryStats, currency: str, rate: float, rate_date: str) -> SalaryStats:
+    """Express the pay figures in another currency at a given reference rate."""
+
+    def convert(value: float | None) -> float | None:
+        return None if value is None else round(value * rate)
+
+    return salary.model_copy(
+        update={
+            "currency": currency,
+            "p25": convert(salary.p25),
+            "median": convert(salary.median),
+            "p75": convert(salary.p75),
+            "minimum": convert(salary.minimum),
+            "maximum": convert(salary.maximum),
+            "converted_from": salary.currency,
+            "fx_rate": rate,
+            "fx_date": rate_date,
+        }
+    )
 
 
 # --- Skills ----------------------------------------------------------------------------
@@ -210,6 +230,7 @@ def market_stats(
         posted_last_30_days=last_30,
         distinct_employers=len(employers),
         top_employers=employers[:TOP_EMPLOYERS],
+        top_titles=_tally((p.title for p in relevant), len(relevant), TOP_EMPLOYERS),
         salary=salary_stats(relevant, currency),
         skills=count_skills(features),
         seniority_mix=_tally((f.seniority for f in features), len(features)),

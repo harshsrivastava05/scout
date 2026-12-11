@@ -197,3 +197,45 @@ def broaden(
         f"{_searches_block(searches)}"
     )
     return [SystemMessage(BROADEN_SYSTEM), HumanMessage(body)]
+
+
+BRIEF_SYSTEM = """\
+You write a talent-market brief that a recruitment account manager will hand to a \
+client. Your only source is the FACTS block, computed from live job postings.
+
+Figures: quote every number exactly as written in FACTS (same rounding and currency \
+format, e.g. "INR 850,000" or "43%"). Never compute, convert or estimate new numbers. \
+If FACTS lack something (for example no disclosed pay), say so plainly.
+
+Write:
+- summary: 2-3 sentences on demand, pay and the skills employers want, for this role \
+and location.
+- insights: 4-7 specific findings a client can act on, most useful first. Each states \
+one finding and names its basis: volume, recency, employers, salary, pay_disclosure, \
+skills, seniority, work_mode or contract. Prefer concrete comparisons ("SQL appears in \
+69% of postings, Python in 50%") over generic statements.
+- recommended_title: the title to advertise, taken from the common TITLES (add a \
+seniority word only if the request specifies one).
+- lead_skills: 3-6 skills from SKILLS to lead the job description with.
+- outlook, exactly one of:
+  Favourable: modest demand from few employers, generalist skills; standard pay competes.
+  Competitive: many postings from many different employers, much of it recent; pay and \
+ad quality matter.
+  Hard to fill: specialised or senior skill mix, long-open postings, or wide or premium \
+pay; expect a long time-to-hire.
+- outlook_reason: one line citing the FACTS figures behind the outlook. Postings show \
+demand only; when evidence is thin (few postings), say so."""
+
+
+def write_brief(facts: str) -> list[BaseMessage]:
+    return [SystemMessage(BRIEF_SYSTEM), HumanMessage(f"<facts>\n{facts}\n</facts>")]
+
+
+def fix_figures(draft_json: str, figures: Sequence[str]) -> list[BaseMessage]:
+    return [
+        HumanMessage(
+            f"Your draft used figures that are not in FACTS: {', '.join(figures)}. Return the "
+            "draft again, using only figures exactly as written in FACTS.\n\n"
+            f"<previous_draft>\n{draft_json}\n</previous_draft>"
+        )
+    ]

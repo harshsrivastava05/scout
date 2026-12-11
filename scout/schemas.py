@@ -260,6 +260,9 @@ class SalaryStats(BaseModel):
     minimum: float | None = None
     maximum: float | None = None
     evidence_ids: list[str] = Field(default_factory=list)  # postings behind the figures
+    converted_from: str | None = None  # set when figures were converted to `currency`
+    fx_rate: float | None = None  # 1 unit of converted_from in `currency`
+    fx_date: str | None = None  # date of the reference rate
 
 
 class MarketStats(BaseModel):
@@ -274,8 +277,104 @@ class MarketStats(BaseModel):
     posted_last_30_days: int = 0
     distinct_employers: int = 0
     top_employers: list[Count] = Field(default_factory=list)  # share of relevant
+    top_titles: list[Count] = Field(default_factory=list)  # share of relevant
     salary: SalaryStats
     skills: list[Count] = Field(default_factory=list)  # share of analysed
     seniority_mix: list[Count] = Field(default_factory=list)  # share of analysed
     work_mode_mix: list[Count] = Field(default_factory=list)  # share of analysed
     contract_mix: list[Count] = Field(default_factory=list)  # share of relevant
+
+
+# --- Brief -----------------------------------------------------------------------------
+
+Confidence = Literal["High", "Medium", "Low"]
+OutlookRating = Literal["Favourable", "Competitive", "Hard to fill"]
+Basis = Literal[
+    "volume",
+    "recency",
+    "employers",
+    "salary",
+    "pay_disclosure",
+    "skills",
+    "seniority",
+    "work_mode",
+    "contract",
+]
+
+
+class InsightDraft(BaseModel):
+    statement: str = Field(description="One specific finding, quoting figures exactly from FACTS.")
+    basis: Basis = Field(description="The FACTS line the finding rests on.")
+
+
+class BriefDraft(BaseModel):
+    """The parts of the brief the LLM writes. Numbers and confidence are added in Python."""
+
+    summary: str = Field(description="2-3 sentences on the market for this role and location.")
+    insights: list[InsightDraft] = Field(description="4-7 findings, most useful first.")
+    recommended_title: str = Field(description="Job title to advertise.")
+    lead_skills: list[str] = Field(description="3-6 skills from FACTS to lead the job ad with.")
+    outlook: OutlookRating
+    outlook_reason: str = Field(description="One line citing the figures behind the outlook.")
+
+
+class Insight(BaseModel):
+    statement: str
+    basis: Basis
+    postings: int  # postings behind the finding
+    confidence: Confidence
+
+
+class SalaryBand(BaseModel):
+    currency: str
+    period: Literal["year"] = "year"
+    low: float  # 25th percentile of disclosed pay
+    median: float
+    high: float  # 75th percentile
+    postings: int  # postings with disclosed pay behind the band
+    confidence: Confidence
+
+
+class Recommendations(BaseModel):
+    job_title: str
+    salary_band: SalaryBand | None  # None when no posting disclosed pay
+    lead_skills: list[str]
+
+
+class Outlook(BaseModel):
+    rating: OutlookRating
+    reason: str
+
+
+class SourcePosting(BaseModel):
+    id: str
+    title: str
+    company: str | None
+    location: str | None
+    posted: str | None  # ISO date
+    url: str | None
+
+
+class RunNotes(BaseModel):
+    questions_and_answers: list[QA]
+    assumptions: list[str]
+    searches: list[str]
+    broadened_searches: int
+    postings_fetched: int
+    postings_relevant: int
+    postings_analysed: int
+    notes: list[str]
+
+
+class MarketBrief(BaseModel):
+    role: str
+    location: str
+    market: str
+    generated_at: datetime
+    summary: str
+    outlook: Outlook
+    insights: list[Insight]
+    recommendations: Recommendations
+    stats: MarketStats  # every figure above traces to these numbers
+    run_notes: RunNotes
+    sources: list[SourcePosting]  # the relevant postings analysed

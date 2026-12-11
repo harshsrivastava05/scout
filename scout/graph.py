@@ -7,6 +7,7 @@ fetch --> screen --(too few, broadens left)--> broaden --> fetch
                  \\--(enough, or broadens used up)--> analyse_batch x N (parallel, Send)
                  \\--(no relevant postings)-------------------------------------+
 analyse_batch --> compute_stats <-----------------------------------------------+
+compute_stats --> write_brief --> END
 """
 
 from inspect import isclass
@@ -18,6 +19,8 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
+from langgraph.store.base import BaseStore
+from langgraph.store.memory import InMemoryStore
 from langgraph.types import Send
 from pydantic import BaseModel
 
@@ -33,8 +36,9 @@ from scout.nodes import (
     plan_search,
     review_plan,
     screen,
+    write_brief,
 )
-from scout.state import BatchTask, ScoutState
+from scout.state import BatchTask, RunContext, ScoutState
 
 # --- Routing decisions (pure functions of state) -------------------------------------
 
@@ -81,9 +85,15 @@ def _checkpoint_serializer() -> JsonPlusSerializer:
     return JsonPlusSerializer(allowed_msgpack_modules=own_models)
 
 
-def build_graph(checkpointer: BaseCheckpointSaver | None = None) -> CompiledStateGraph:
-    builder = StateGraph(ScoutState)
-    for node in (intake, clarify, plan_search, review_plan, fetch, screen, broaden, compute_stats):
+def build_graph(
+    checkpointer: BaseCheckpointSaver | None = None, store: BaseStore | None = None
+) -> CompiledStateGraph:
+    """Checkpointer: short-term memory (one run's state, so pauses can resume).
+    Store: long-term memory across runs (user preferences such as currency).
+    """
+    builder = StateGraph(ScoutState, context_schema=RunContext)
+    nodes = (intake, clarify, plan_search, review_plan, fetch, screen, broaden, compute_stats)
+    for node in (*nodes, write_brief):
         builder.add_node(node.__name__, node)
     builder.add_node("analyse_batch", analyse_batch, input_schema=BatchTask)
 
@@ -98,9 +108,10 @@ def build_graph(checkpointer: BaseCheckpointSaver | None = None) -> CompiledStat
     )
     builder.add_edge("broaden", "fetch")
     builder.add_edge("analyse_batch", "compute_stats")
-    # The brief writer arrives in Phase 4; until then the run ends after the stats.
-    builder.add_edge("compute_stats", END)
+    builder.add_edge("compute_stats", "write_brief")
+    builder.add_edge("write_brief", END)
 
     return builder.compile(
-        checkpointer=checkpointer or InMemorySaver(serde=_checkpoint_serializer())
+        checkpointer=checkpointer or InMemorySaver(serde=_checkpoint_serializer()),
+        store=store or InMemoryStore(),
     )

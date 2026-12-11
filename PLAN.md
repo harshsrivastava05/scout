@@ -137,7 +137,7 @@ A salary insight drops one level when the evidence is mixed, meaning the middle-
 - `MarketStats`: volume, recency, employers, salary block, skills, work-mode mix, display strings
 - `BriefDraft` (written by the LLM): summary, insights[{statement, metric}], recommended_title, lead_skills, outlook, outlook_reason
 - `MarketBrief` (assembled in Python): summary, insights[{statement, confidence, posting_count, evidence_urls}], recommendations{title, salary_band, lead_skills}, outlook{label, reason}, run_notes{questions_and_answers, searches, postings_fetched, postings_analysed, assumptions}, sources[]
-- `MarketBrief.to_markdown()` is a plain Python template, so no LLM is involved in producing the Markdown.
+- `brief.render_markdown()` is a plain Python template, so no LLM is involved in producing the Markdown.
 
 The confidence level, posting count and salary band are set by Python from `metric`. The LLM can't produce them.
 
@@ -183,18 +183,19 @@ TypeScript types are copied by hand from the Pydantic schemas into `web/src/lib/
 joveo/
 ├─ scout/
 │  ├─ config.py      settings (pydantic-settings): keys, model names, limits
-│  ├─ schemas.py     all Pydantic models plus MarketBrief.to_markdown()
+│  ├─ schemas.py     all Pydantic models
 │  ├─ state.py       ScoutState and reducers
 │  ├─ llm.py         chat models and structured() (retry plus fallback)
 │  ├─ prompts.py     every prompt in one place
 │  ├─ adzuna.py      HTTP client (timeouts, backoff, cache) and the search_jobs @tool
 │  ├─ fx.py          currency conversion (Frankfurter)
 │  ├─ stats.py       pure functions: salary, quantiles, skills, recency, confidence
+│  ├─ brief.py       FACTS block, figure check, MarketBrief assembly, Markdown
 │  ├─ nodes.py       one function per node
 │  ├─ graph.py       build_graph(): nodes, edges, routers, checkpointer, store
 │  ├─ api.py         FastAPI, SSE and static file serving
 │  └─ cli.py         terminal runner; --save writes to samples/
-├─ tests/            test_stats.py, test_routing.py, test_adzuna.py (httpx.MockTransport)
+├─ tests/            stats, routing, adzuna (httpx.MockTransport), brief, whole-graph runs
 ├─ web/              Vite React app
 ├─ samples/          data-analyst-bangalore/, engineer-texas/  (brief.json, brief.md, transcript.md)
 ├─ .github/workflows/ci.yml   ruff and pytest
@@ -260,11 +261,11 @@ Each phase ends in a working state that gets its own commit. Phases 1–2 are Da
 - **Done when:** the tests pass; the Bangalore stats match a hand check against 5 raw postings; "Software Engineer, London" (more than 200 postings) runs its batches in parallel.
 
 ### Phase 4: Brief, memory and hardening
-- [ ] `BriefDraft` (written by the LLM), `MarketBrief` (assembled in Python) and `to_markdown()`
-- [ ] `write_brief`: format the stats as display strings → LLM → number check (retry once, then drop any insight that still fails) → Python fills in confidence, counts, salary band, run notes and sources
-- [ ] Long-term memory: a Store with a preferences namespace per `user_id`; intake reads the saved currency and saves it when the user gives one; `fx.py` converts and the rate goes in the run notes
+- [x] `BriefDraft` (written by the LLM), `MarketBrief` (assembled in Python) and `brief.render_markdown()`
+- [x] `write_brief`: format the stats as display strings → LLM → number check (retry once, then drop any insight that still fails) → Python fills in confidence, counts, salary band, run notes and sources
+- [x] Long-term memory: a Store with a preferences namespace per `user_id`; intake reads the saved currency and saves it when the user gives one; `fx.py` converts and the rate goes in the run notes
 - [ ] Run every case in §8 and fix what breaks
-- [ ] `cli.py --save` writes `samples/<run>/brief.json`, `brief.md` and `transcript.md`
+- [x] `cli.py --save` writes `samples/<run>/brief.json`, `brief.md` and `transcript.md`
 - **Done when:** both sample folders exist and read well; every number in `brief.md` can be found in the stats; a second run remembers the currency; no case in §8 crashes.
 
 ### Phase 5: API and UI
