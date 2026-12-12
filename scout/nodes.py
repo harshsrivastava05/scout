@@ -147,10 +147,10 @@ def fetch(state: ScoutState) -> dict:
     """Let the model drive search_jobs (queries, pages) within a fixed call budget.
 
     The model only sees one-line summaries; postings go straight into state via the
-    tool's artifact, deduplicated by fingerprint against everything already held.
+    tool's artifact, deduplicated by fingerprints against everything already held.
     """
     plan, known = state["plan"], state.get("postings", {})
-    seen = {p.fingerprint for p in known.values()}
+    seen = {key for p in known.values() for key in p.fingerprints}
     found: dict[str, Posting] = {}
     calls: list[SearchCall] = []
     notes: list[str] = []
@@ -172,8 +172,8 @@ def fetch(state: ScoutState) -> dict:
             message = ToolMessage(f"error: {exc}", tool_call_id=call["id"], artifact=[])
         new = 0
         for posting in message.artifact or []:
-            if posting.fingerprint not in seen:
-                seen.add(posting.fingerprint)
+            if seen.isdisjoint(posting.fingerprints):
+                seen.update(posting.fingerprints)
                 found[posting.id] = posting
                 new += 1
         error = message.content if str(message.content).startswith("error") else None
@@ -332,7 +332,14 @@ def compute_stats(state: ScoutState) -> dict:
 def write_brief(state: ScoutState) -> dict:
     """LLM writes the words from a FACTS block; Python checks figures and fills the rest."""
     stats, now = state["stats"], datetime.now(UTC)
-    facts = brief.facts_block(stats, state["request"], now.date(), state["plan"].max_days_old)
+    plan = state["plan"]
+    facts = brief.facts_block(
+        stats,
+        state["request"],
+        now.date(),
+        plan.max_days_old,
+        broadened_to=plan if state.get("broadens") else None,
+    )
     draft, notes = None, []
     if not stats.relevant:
         notes.append("No relevant postings were found, so the brief reports that instead.")

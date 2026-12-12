@@ -7,7 +7,9 @@ to hire. It asks the user when the request is ambiguous, searches live postings 
 [Adzuna](https://developer.adzuna.com/) jobs API, and writes the brief as JSON and Markdown.
 Every figure in the brief is computed from the postings, never by the language model.
 
-![The run timeline with a clarifying question](docs/screenshots/clarify.png)
+| Asks when the request is ambiguous | Lets you edit the search plan | Writes the brief |
+|---|---|---|
+| ![Clarifying questions](docs/screenshots/clarify.png) | ![Plan review](docs/screenshots/plan.png) | ![Market brief](docs/screenshots/brief.png) |
 
 ## What it does
 
@@ -50,9 +52,34 @@ graph TD;
 ```
 
 Dotted edges are conditional edges, decided by plain router functions in
-[scout/graph.py](scout/graph.py). The state is one `TypedDict`
-([scout/state.py](scout/state.py)); list fields such as `search_log` and `extractions` use
-reducers so parallel batches and repeated searches merge instead of overwriting.
+[scout/graph.py](scout/graph.py).
+
+### The state
+
+One `TypedDict` ([scout/state.py](scout/state.py)). Nodes return only the fields they
+change. Fields with a reducer (marked ＋) accumulate across loops and parallel branches;
+the rest are overwritten.
+
+| Field | Written by | What it holds |
+|---|---|---|
+| `request` | input, `intake` | Role, location and optional seniority, work mode and currency (`HiringRequest`); intake rewrites it as answers arrive |
+| `review_plan` | input | Whether to pause for plan approval |
+| `open_questions` | `intake` | 1–3 questions still blocking the search; empty means the request is clear (decision 1) |
+| `clarifications` ＋ | `clarify` | Every question asked and the answer given (goes into the run notes) |
+| `clarify_rounds` | `clarify` | Pauses so far, capped at 2 |
+| `assumptions` | `intake` | Interpretations made without the user saying so |
+| `plan` | `plan_search`, `review_plan`, `broaden` | Title variants, location, date window, target volume |
+| `search_log` ＋ | `fetch` | Every `search_jobs` call: query, results, new postings, errors |
+| `postings` ＋ | `fetch` | All postings by Adzuna id; the merge is the de-duplication |
+| `relevant_ids` | `screen` | Postings that are the requested role; their count drives decision 2 |
+| `broadens` | `broaden` | Broadened searches so far, capped at 2 |
+| `extractions` ＋ | `analyse_batch` | Skills, seniority and work mode per posting, merged from the parallel batches |
+| `stats` | `compute_stats` | Every number the brief may quote (`MarketStats`) |
+| `brief`, `brief_markdown` | `write_brief` | The final brief as a Pydantic model and as Markdown |
+| `notes` ＋ | several | Warnings and decisions that end up in the run notes |
+
+The user id for long-term memory travels in the run context (`RunContext`), not in the
+state, because it describes who is asking rather than what the agent found.
 
 | Requirement | Where |
 |---|---|
@@ -158,6 +185,10 @@ Pay evidence counts as *mixed* when the middle 50% spans more than the median it
 mixed evidence drops the tag one level. The same 30-posting threshold decides whether the
 agent broadens the search.
 
+**Duplicates are removed twice over.** A posting is dropped if another has the same title,
+employer and place (a repost on another board) or the same title, employer and ad text (one
+ad syndicated to many towns: one Ohio hospital's ad appeared under 20 suburbs).
+
 **Employer names are merged** before counting ("Johnson & Johnson", "Johnson and
 Johnson" and "Acme, Inc." vs "Acme"), so distinct-employer counts are not inflated.
 Breakdowns (seniority, work mode) always state the share that is *not stated*, and skill
@@ -194,6 +225,8 @@ Each folder has `brief.json`, `brief.md` and `transcript.md` (the questions aske
   sommelier postings in India at all, for example).
 - **Pay disclosure is thin in some markets** (about 10% of Bangalore postings), so pay
   bands there carry Low confidence.
+- **Templated ads count once.** Identical ads from one employer for genuinely separate
+  openings in different towns are counted as one posting, the conservative choice.
 - **In-memory state.** Checkpoints, the Store and the API's event logs live in process
   memory; a restart forgets paused runs. Swapping in the Postgres checkpointer and store
   fixes that.

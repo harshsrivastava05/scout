@@ -116,6 +116,14 @@ def test_facts_state_how_concentrated_hiring_is():
     assert "only covered the last 30 days" in facts and "last 30 days (" not in facts
 
 
+def test_facts_say_where_a_broadened_search_looked():
+    state = make_state(14)
+    wide = PLAN.model_copy(update={"where": None, "title_variants": ["Data Analyst", "BI Analyst"]})
+    assert "SEARCH SCOPE" not in facts_block(state["stats"], REQUEST, NOW.date(), 30)
+    facts = facts_block(state["stats"], REQUEST, NOW.date(), 30, broadened_to=wide)
+    assert "come from all of India, under the titles Data Analyst, BI Analyst." in facts
+
+
 def test_facts_give_the_unstated_rest_of_each_breakdown():
     facts = facts_block(make_state(14)["stats"], REQUEST, NOW.date(), 30)
     assert "14 of them name any specific skill" in facts

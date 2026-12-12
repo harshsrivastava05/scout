@@ -182,12 +182,18 @@ class Posting(BaseModel):
     description: str = ""  # Adzuna returns a ~500-character snippet, not the full text
 
     @property
-    def fingerprint(self) -> str:
-        """Same job re-posted through several boards gets different ids but one fingerprint."""
-        return "|".join(
-            re.sub(r"[^a-z0-9]", "", (part or "").lower())
-            for part in (self.title, self.company, self.location)
-        )
+    def fingerprints(self) -> tuple[str, ...]:
+        """Keys that catch one job under several ids: the same title, employer and place
+        (re-posted on another board), or the same title, employer and ad text (one ad
+        syndicated to many towns, e.g. a hospital's ad listed in 20 nearby suburbs)."""
+
+        def key(*parts: str | None) -> str:
+            return "|".join(re.sub(r"[^a-z0-9]", "", (p or "").lower()) for p in parts)
+
+        place = key(self.title, self.company, self.location)
+        if len(self.description) < 100:  # too little text to say two ads are the same
+            return (place,)
+        return place, key(self.title, self.company, self.description)
 
 
 class SearchCall(BaseModel):

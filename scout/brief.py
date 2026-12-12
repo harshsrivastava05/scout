@@ -54,7 +54,14 @@ def unstated(mix: list[Count], stats: MarketStats) -> str:
     return f"; not stated: {rest} ({pct(rest, stats.analysed)})" if rest else ""
 
 
-def facts_block(stats: MarketStats, request: HiringRequest, today: date, window_days: int) -> str:
+def facts_block(
+    stats: MarketStats,
+    request: HiringRequest,
+    today: date,
+    window_days: int,
+    *,
+    broadened_to: SearchPlan | None = None,
+) -> str:
     """Every figure the brief writer may quote, in the exact form it must quote it."""
     s, pay = stats, stats.salary
     lines = [
@@ -63,6 +70,13 @@ def facts_block(stats: MarketStats, request: HiringRequest, today: date, window_
         f"VOLUME: {s.relevant} relevant postings ({s.fetched} fetched; "
         f"{s.analysed} analysed for skills).",
     ]
+    if broadened_to:  # the postings may not be from the place or titles the user asked for
+        p = broadened_to
+        lines.append(
+            "SEARCH SCOPE: too few postings matched the request, so the search was broadened; "
+            f"these postings come from {p.where or 'all of ' + MARKETS[p.country][0]}, "
+            f"under the titles {', '.join(p.title_variants)}."
+        )
     if s.median_age_days is not None:
         # Within the search window every posting is recent by construction; say so, so
         # "100% posted in the last 30 days" is never reported as a finding.
@@ -104,8 +118,8 @@ def facts_block(stats: MarketStats, request: HiringRequest, today: date, window_
             "Adzuna salary estimate."
         )
     lines += [
-        f"SKILLS (share of {s.analysed} analysed postings; {s.skills_named} of them name "
-        f"any specific skill): {tally(s.skills, 15)}.",
+        f"SKILLS (shares are of all {s.analysed} analysed postings; only {s.skills_named} of "
+        f"them name any specific skill): {tally(s.skills, 15)}.",
         f"SENIORITY (share of analysed): {tally(s.seniority_mix)}{unstated(s.seniority_mix, s)}.",
         f"WORK MODE (share of analysed): {tally(s.work_mode_mix)}{unstated(s.work_mode_mix, s)}.",
         f"CONTRACT (share of relevant): {tally(s.contract_mix)}.",

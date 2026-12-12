@@ -211,7 +211,9 @@ client. Your only source is the FACTS block, computed from live job postings.
 
 Figures: quote every number exactly as written in FACTS (same rounding and currency \
 format, e.g. "INR 850,000" or "43%"). Never compute, convert or estimate new numbers. \
-If FACTS lack something (for example no disclosed pay), say so plainly.
+If FACTS lack something (for example no disclosed pay), say so plainly. If FACTS have a \
+SEARCH SCOPE line, the summary must say where and under which titles the postings were \
+found; never present them as postings from the requested location.
 
 Write:
 - summary: 2-3 sentences on demand, pay and the skills employers want, for this role \

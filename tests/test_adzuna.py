@@ -126,7 +126,19 @@ def test_posting_fingerprint_ignores_case_and_punctuation():
     b = adzuna.parse_posting(
         {**RAW, "id": 202, "title": "DATA ANALYST", "company": {"display_name": "acme."}}
     )
-    assert a and b and a.id != b.id and a.fingerprint == b.fingerprint
+    assert a and b and a.id != b.id and a.fingerprints == b.fingerprints
+
+
+def test_one_ad_syndicated_to_many_towns_has_a_shared_fingerprint():
+    ad = "Location: Parma Health Center. Shifts 7a-7p, rotating weekends. " * 3
+    a = adzuna.parse_posting({**RAW, "description": ad})
+    b = adzuna.parse_posting(
+        {**RAW, "id": 303, "description": ad, "location": {"display_name": "Lakewood"}}
+    )
+    c = adzuna.parse_posting({**RAW, "id": 404, "location": {"display_name": "Lakewood"}})
+    assert a and b and c
+    assert set(a.fingerprints) & set(b.fingerprints)  # same ad text: one job
+    assert not set(a.fingerprints) & set(c.fingerprints)  # short text, other town: two jobs
 
 
 def test_posting_links_drop_the_app_id_tracking_tags():

@@ -2,71 +2,70 @@
 
 ## Architecture
 
-The agent is one LangGraph `StateGraph` with ten nodes over a typed state, checkpointed by
-`InMemorySaver`. Each node does one job, and three plain router functions make the decisions:
+One LangGraph `StateGraph`: ten nodes over a typed state, checkpointed by `InMemorySaver`.
+Each node does one job, and plain router functions make the three decisions:
 
-- **Is the request clear?** `intake` asks the model for a normalised request and any blocking
-  ambiguities. If there are open questions and fewer than 2 rounds have been asked, the graph
-  goes to `clarify`; otherwise it goes on to `plan_search`.
-- **Should the user see the plan?** If plan review is on, the graph pauses in `review_plan`;
-  otherwise it goes straight to `fetch`.
-- **Are there enough postings?** Below 30 relevant postings, with fewer than 2 broadenings
-  so far, it goes to `broaden` and back to `fetch`. Otherwise it fans out one `Send` per
-  40 postings to `analyse_batch`, which runs in parallel, then to `compute_stats` and
-  `write_brief`.
+- **Is the request clear?** If `intake` left open questions and fewer than 2 rounds were
+  asked, go to `clarify`; otherwise go to `plan_search`.
+- **Review the plan?** If the user asked to, pause in `review_plan`; otherwise `fetch`.
+- **Enough postings?** Below 30 relevant postings with broadenings left, go to `broaden`
+  and fetch again. Otherwise `Send` one `analyse_batch` per 40 postings (run in parallel),
+  then `compute_stats` and `write_brief`.
 
-The language model handles language: normalising the request, choosing title variants,
-calling the `search_jobs` tool, judging relevance and pulling skills from snippets. Python
-does the arithmetic: salary normalisation, quartiles, shares, confidence and the figure
-check. This split is what makes "every number traces back to real postings" true. The
-brief writer receives a FACTS block and may only quote it. Any figure it writes that is
-not in FACTS gets one retry, and after that the finding is dropped with a note. Posting
-counts and confidence tags are attached by code. Every model call returns a Pydantic
-schema via `with_structured_output`.
+The model handles language: normalising the request, choosing title variants, calling the
+`search_jobs` tool, judging relevance and reading skills from snippets. Python does the
+arithmetic: pay normalisation, quartiles, shares and confidence. The brief writer gets a
+FACTS block and may only quote it. A finding with a figure that isn't in FACTS is retried
+once, then dropped. Posting counts and confidence tags are attached by code. That split is
+what makes every number trace back to postings.
 
 ## Human in the loop
 
-There are two `interrupt()` points, `clarify` and `review_plan`. Both pass a
-`response_schema`, so LangGraph validates the reply before the node accepts it.
+Two `interrupt()` points, `clarify` and `review_plan`, each with a `response_schema`, so a
+malformed reply is refused and the same pause is shown again. A vague answer ("whatever you
+think") gets one more round, then the agent proceeds and records its assumption. In plan
+review the user can change titles, location, date window and target volume.
 
-- **A malformed reply** is refused, nothing is saved, and the same pause is shown again.
-- **A vague answer** ("whatever you think") leaves the question open for one more round.
-  After that the agent proceeds and records its assumption in the brief.
-- **Plan review** lets the user remove or add titles, change the location, the posting age
-  window and the target volume, or approve the plan as it is.
+The same thread resumes with `Command(resume=...)` from the CLI, the HTTP API or the web UI.
+The UI follows a server-sent event log that replays from any event id, so refreshing the
+page mid-run or mid-pause rebuilds the same screen. A LangGraph `Store` remembers each
+user's currency across runs.
 
-The same thread resumes with `Command(resume=...)` from three front ends: the CLI, the
-HTTP API (`POST /resume`) and the React UI. The UI follows a server-sent event log that
-can be replayed from any event id, so a page refresh mid-run or mid-pause rebuilds the
-same screen. A long-term LangGraph `Store` remembers each user's preferred currency
-across runs.
+## Failure modes
 
-## Failure modes and how they are handled
+**What the agent gets wrong, and why:**
 
-| Failure | Handling |
-|---|---|
-| Adzuna 429 or 5xx, timeouts | 3 attempts with exponential backoff; a failed search is logged in the run notes and the run continues with what it has. Error text never includes the request URL, which carries the key |
-| The model returns invalid structured output | 2 attempts on the main model, then the fast model |
-| The model loops on tool calls | At most 3 model turns and 6 searches per fetch |
-| Too few postings | Broaden (wider area, adjacent titles, older postings) at most twice, then write an honest brief, empty if needed, that says why |
-| Hourly, weekly or monthly pay | Annualised and counted; Adzuna salary estimates excluded and counted |
-| Duplicate postings | De-duplicated by id across searches; employer spellings merged ("Johnson & Johnson" = "Johnson and Johnson") |
-| More than 200 postings | Parallel `Send` batches keep each prompt small |
-| A model figure not backed by data | Retried once, then dropped; a summary sentence with an unsupported figure is removed |
-| Server restart mid-run | The UI says the run is gone and offers a new search (state is in memory; see below) |
+- **Skills are under-counted.** Adzuna returns about 500 characters per posting, mostly
+  company boilerplate, so only about half the postings name any specific skill and a
+  staple like SQL can show up in under 10% of them. The brief states how many postings
+  named a skill and rates skill findings on that number, but the shares are lower bounds.
+- **Relevance is the model's judgement.** Screening reads titles and employers only, so
+  borderline titles ("Clinical Data Analyst") can be kept in one run and dropped in the
+  next; counts move by a few postings between runs.
+- **Duplicates slip through, or merge too much.** Reposts and one ad syndicated to many
+  towns are caught by fingerprints, but one ad posted under "J&J Family of Companies" and
+  "Johnson & Johnson" still counts twice, and identical template ads for genuinely
+  separate openings count once.
+- **The outlook is demand-only.** Without candidate-supply data, "Favourable" (plenty of
+  talent) can't really be shown, so briefs lean towards "Competitive". The brief says so.
+- **Pay is thin and unfiltered.** Often only 10–20% of postings disclose pay, and the range
+  shows the raw minimum and maximum, so one outlier can stretch it.
+- **Only numbers are checked, not wording.** The figure check stops invented numbers, not
+  an unsupported phrase like "strong competition"; integers up to 10 pass unchecked.
+
+**What keeps a failure from crashing the run:** Adzuna rate limits, 5xx errors and timeouts
+get 3 attempts with backoff, then the failed search is noted and the run continues (error
+text never includes the key). Malformed model output gets 2 attempts on the main model, then
+the fast model. Every loop is capped: 2 clarifying rounds, 3 tool turns and 6 searches per
+fetch, and 2 broadenings. If nothing is found, the brief says so instead of failing. Tests
+cover each path.
 
 ## What's next
 
-1. **Persistent state.** Swap `InMemorySaver` and the in-memory `Store` for the Postgres
-   versions, so paused runs survive a restart and the API can scale beyond one process.
-2. **Full posting text.** Adzuna gives about 500 characters per posting, mostly company
-   boilerplate, so few postings name a specific skill. A second source with full
-   descriptions would make the skill shares much more reliable.
-3. **Supply side.** Postings show demand only. Adding candidate supply (for example
-   profile counts) would turn the outlook from a demand estimate into a real
-   difficulty score.
-4. **Evaluation set.** Keep 20–30 role/location pairs with hand-checked figures and run
-   them in CI against the recorded Adzuna responses (the offline cache already supports
-   this), with an LLM judge for wording quality.
-5. **Trends.** Store each run's stats, so a repeat run can say "postings up 20% since
-   last month".
+1. **Persistent state:** Postgres checkpointer and store, so paused runs survive restarts.
+2. **Full posting text** from a second source, for reliable skill shares.
+3. **Supply data** (candidate profile counts), so the outlook measures difficulty, not
+   just demand.
+4. **An evaluation set:** 20–30 role and location pairs with hand-checked figures, replayed
+   in CI from recorded Adzuna responses (the offline cache already supports this).
+5. **Trends:** store each run's stats, so a rerun can say "postings up 20% since last month".

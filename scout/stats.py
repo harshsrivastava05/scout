@@ -275,7 +275,8 @@ def _tally(
     top: int | None = None,
     key: Callable[[str], str] = str.lower,
 ) -> list[Count]:
-    """Count values case-insensitively (or by `key`), showing each by its commonest spelling."""
+    """Count values case-insensitively (or by `key`), showing each by its best spelling:
+    the most capitalised ("Data Visualization" over "Data visualization"), then the commonest."""
     counts: Counter[str] = Counter()
     spellings: dict[str, Counter[str]] = defaultdict(Counter)
     for value in values:
@@ -284,9 +285,19 @@ def _tally(
             counts[k] += 1
             spellings[k][text] += 1
     return [
-        Count(name=spellings[k].most_common(1)[0][0], count=n, share=_share(n, denominator))
+        Count(
+            name=max(spellings[k].items(), key=_display_rank)[0],
+            count=n,
+            share=_share(n, denominator),
+        )
         for k, n in counts.most_common(top)
     ]
+
+
+def _display_rank(spelling: tuple[str, int]) -> tuple[float, int]:
+    text, uses = spelling
+    words = text.split()
+    return sum(word[:1].isupper() for word in words) / max(1, len(words)), uses
 
 
 def _share(part: int, whole: int) -> float:

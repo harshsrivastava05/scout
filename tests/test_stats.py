@@ -58,6 +58,13 @@ def test_skills_counted_once_per_posting_with_variants_merged():
     assert len(counts) == 3
 
 
+def test_names_show_their_best_spelling():
+    features = [
+        PostingFeatures(posting_id=str(i), skills=["Data visualization"]) for i in range(3)
+    ] + [PostingFeatures(posting_id="9", skills=["Data Visualization"])]
+    assert [(c.name, c.count) for c in count_skills(features)] == [("Data Visualization", 4)]
+
+
 def test_skills_that_restate_the_title_are_dropped():
     features = [
         PostingFeatures(posting_id="1", skills=["Data Analytics", "Analytics", "SQL"]),
