@@ -55,8 +55,9 @@ user's currency across runs.
 
 **What keeps a failure from crashing the run:** Adzuna rate limits, 5xx errors and timeouts
 get 3 attempts with backoff, then the failed search is noted and the run continues (error
-text never includes the key). Malformed model output gets 2 attempts on the main model, then
-the fast model. Every loop is capped: 2 clarifying rounds, 3 tool turns and 6 searches per
+text never includes the key). Malformed or missing model output gets 2 attempts on the main model,
+then the fast model; if that fails too, *Try again* re-runs only the failed step from its
+checkpoint. Every loop is capped: 2 clarifying rounds, 3 tool turns and 6 searches per
 fetch, and 2 broadenings. If nothing is found, the brief says so instead of failing. Tests
 cover each path.
 

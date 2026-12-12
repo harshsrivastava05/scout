@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useReducer, useRef, useState } from "react";
-import { ApiError, followRun, resumeRun } from "../lib/api";
-import { initialRun, reduce, type Entry } from "../lib/run";
+import { ApiError, followRun, resumeRun, retryRun } from "../lib/api";
+import { initialRun, reduce, type Action, type Entry } from "../lib/run";
 import type { HiringRequest } from "../lib/types";
 import { BriefView } from "./BriefView";
 import { ClarifyCard, PlanReviewCard } from "./PauseCards";
@@ -27,19 +27,22 @@ export function RunView({ threadId, request, onNewSearch }: Props) {
     [threadId, legs],
   );
 
-  async function reply(answer: Record<string, unknown>) {
+  /** Ask the server to continue the run, then follow the events of that next leg. */
+  async function proceed(request: () => Promise<unknown>, then: Action, failure: string) {
     setSending(true);
     try {
-      await resumeRun(threadId, answer);
-      dispatch({ event: "resumed" });
+      await request();
+      dispatch(then);
       setLegs((n) => n + 1);
     } catch (err) {
-      const message = err instanceof ApiError ? err.message : "Could not send your answer.";
-      dispatch({ event: "local-error", message });
+      dispatch({ event: "local-error", message: err instanceof ApiError ? err.message : failure });
     } finally {
       setSending(false);
     }
   }
+  const reply = (answer: Record<string, unknown>) =>
+    proceed(() => resumeRun(threadId, answer), { event: "resumed" }, "Could not send your answer.");
+  const retry = () => proceed(() => retryRun(threadId), { event: "retrying" }, "Could not retry the run.");
 
   const intake = run.entries.findLast((e) => e.node === "intake" && e.data.request);
   const shown = (intake?.data.request as HiringRequest | undefined) ?? request;
@@ -125,9 +128,14 @@ export function RunView({ threadId, request, onNewSearch }: Props) {
                 >
                   {run.error.message}
                   {!run.error.recoverable && (
-                    <Button variant="secondary" className="ml-3 px-3 py-1 text-xs" onClick={onNewSearch}>
-                      Start again
-                    </Button>
+                    <>
+                      <Button className="ml-3 px-3 py-1 text-xs" onClick={retry} disabled={sending}>
+                        Try again
+                      </Button>
+                      <Button variant="ghost" className="ml-1 px-3 py-1 text-xs" onClick={onNewSearch}>
+                        Start a new search
+                      </Button>
+                    </>
                   )}
                 </motion.div>
               )}

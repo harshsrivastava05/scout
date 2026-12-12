@@ -6,9 +6,11 @@ import pytest
 from fakes import install
 from fastapi.testclient import TestClient
 
-from scout import api
+from scout import api, nodes
+from scout.schemas import SearchPlan
 
 ENGINEER_TEXAS = {"request": {"role": "Engineer", "location": "Texas"}, "review_plan": True}
+SOFTWARE_AUSTIN = {"request": {"role": "Software Engineer", "location": "Austin"}}
 
 
 @pytest.fixture
@@ -79,6 +81,29 @@ def test_resume_is_refused_when_empty_unexpected_or_unknown(client):
     client.post(f"/api/runs/{done_id}/resume", json={"answers": ["Software"]})
     assert read_events(client, done_id)[-1]["event"] == "brief"
     assert client.post(f"/api/runs/{done_id}/resume", json={"plan": None}).status_code == 409
+
+
+def test_a_failed_step_is_retried_from_its_checkpoint(client, monkeypatch):
+    real, outages = nodes.structured, [RuntimeError("model provider is down")]
+
+    def flaky(schema, **kwargs):  # planning fails once, as a provider outage would
+        if schema is SearchPlan and outages:
+            raise outages.pop()
+        return real(schema, **kwargs)
+
+    monkeypatch.setattr(nodes, "structured", flaky)
+    thread_id = client.post("/api/runs", json=SOFTWARE_AUSTIN).json()["thread_id"]
+    first = read_events(client, thread_id)  # the fake still asks one question
+    client.post(f"/api/runs/{thread_id}/resume", json={"answers": ["Software"]})
+    failed = read_events(client, thread_id, last_id=first[-1]["id"])
+    assert failed[-1]["event"] == "error" and failed[-1]["recoverable"] is False
+
+    assert client.post(f"/api/runs/{thread_id}/retry").status_code == 202
+    retried = read_events(client, thread_id, last_id=failed[-1]["id"])
+    started = [e["node"] for e in retried if e["event"] == "step" and e["status"] == "started"]
+    assert started[0] == "plan_search"  # intake is not run again
+    assert retried[-1]["event"] == "brief"
+    assert client.post(f"/api/runs/{thread_id}/retry").status_code == 409  # nothing failed
 
 
 def test_bad_requests_and_the_access_code(client, monkeypatch):

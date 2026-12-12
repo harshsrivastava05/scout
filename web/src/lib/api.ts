@@ -57,6 +57,11 @@ export function resumeRun(threadId: string, reply: Record<string, unknown>) {
   return post<{ thread_id: string }>(`/api/runs/${threadId}/resume`, reply);
 }
 
+/** Re-run the step that failed; the server keeps every step that finished. */
+export function retryRun(threadId: string) {
+  return post<{ thread_id: string }>(`/api/runs/${threadId}/retry`, {});
+}
+
 const EVENTS = ["step", "progress", "pause", "brief", "error"] as const;
 
 /**
@@ -80,9 +85,11 @@ export function followRun(
       if (name === "pause" || name === "brief" || fatal) source.close();
     });
   }
-  source.onerror = () => {
-    // CLOSED means the server refused the stream (e.g. 404 after a restart); otherwise
-    // the browser is already retrying.
+  source.onerror = (event) => {
+    // Our server's own "error" events land here too (same event name); they carry data
+    // and were handled above. A real connection error: CLOSED means the server refused
+    // the stream (e.g. 404 after a restart); otherwise the browser is already retrying.
+    if (event instanceof MessageEvent) return;
     if (source.readyState === EventSource.CLOSED) onGone();
   };
   return () => source.close();

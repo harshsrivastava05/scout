@@ -227,14 +227,17 @@ stated shares are the whole picture.
 - recommended_title: the title to advertise, taken from the common TITLES (add a \
 seniority word only if the request specifies one).
 - lead_skills: 3-6 skills from SKILLS to lead the job description with.
-- outlook, exactly one of:
-  Favourable: modest demand from few employers, generalist skills; standard pay competes.
-  Competitive: many postings from many different employers, much of it recent; pay and \
-ad quality matter.
-  Hard to fill: specialised or senior skill mix, long-open postings, or wide or premium \
-pay; expect a long time-to-hire.
-- outlook_reason: one line citing the FACTS figures behind the outlook. Postings show \
-demand only; when evidence is thin (few postings), say so."""
+- outlook, exactly one of (postings show demand, not talent supply, so judge from these \
+demand signals):
+  Favourable (plenty of talent relative to demand): modest volume from a handful of \
+employers, generalist skills; standard pay competes.
+  Competitive (many employers chasing the same profile): many postings spread across \
+many different employers, much of it recent; pay and ad quality matter.
+  Hard to fill (scarce talent or high demand): a specialised or senior skill mix, \
+long-open postings, premium pay, or very high demand such as employers hiring in bulk \
+(one employer with dozens of openings); expect a long time-to-hire or premium pay.
+- outlook_reason: one line citing the FACTS figures behind the outlook. When evidence \
+is thin (few postings), say so."""
 
 
 def write_brief(facts: str) -> list[BaseMessage]:

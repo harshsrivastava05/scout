@@ -36,6 +36,7 @@ export const initialRun: RunState = {
 export type Action =
   | RunEvent
   | { event: "resumed" }
+  | { event: "retrying" }
   | { event: "gone" }
   | { event: "local-error"; message: string };
 
@@ -57,6 +58,14 @@ export function reduce(state: RunState, action: Action): RunState {
   switch (action.event) {
     case "resumed":
       return { ...state, pause: null, error: null, working: true };
+    case "retrying": {
+      // The failed step starts over: drop its unfinished row (a parallel analysis row
+      // keeps only the batches that finished; the failed ones are counted again).
+      const entries = state.entries.flatMap((e) =>
+        e.status !== "active" ? [e] : e.node === "analyse_batch" ? [{ ...e, started: e.finished }] : [],
+      );
+      return { ...state, entries, error: null, working: true };
+    }
     case "gone":
       return { ...state, gone: true, working: false };
     case "local-error":

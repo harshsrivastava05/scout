@@ -169,6 +169,11 @@ one-line summary to the model and the postings themselves as an artifact
 **Every loop is bounded.** At most 2 clarification rounds, 3 model turns and 6 searches per
 fetch, and 2 broadenings. Every run terminates.
 
+**A failed step can be retried without starting over.** If a step still fails after the
+model retries and fallback (a provider outage, say), the run stops with an error and the UI
+offers *Try again*. The checkpointer has kept every finished step, so
+`POST /api/runs/{id}/retry` streams `None` into the graph and only the failed step runs again.
+
 **Pauses validate what comes back.** `interrupt(..., response_schema=...)` checks the
 user's reply against a Pydantic model; a malformed reply is refused, nothing is saved, and
 the same question is shown again.
@@ -203,6 +208,13 @@ rate is recorded in the brief.
 
 **Hiring outlook** is chosen by the model from the FACTS using a fixed rubric in
 [scout/prompts.py](scout/prompts.py), with a one-line reason that must cite FACTS figures.
+Postings show demand, not talent supply, so each rating is mapped to demand signals:
+
+| Rating | Definition (from the brief spec) | Demand signals the model looks for |
+|---|---|---|
+| Favourable | Plenty of talent relative to demand | Modest volume from a handful of employers, generalist skills |
+| Competitive | Many employers chasing the same profile | Many postings spread across many employers, much of it recent |
+| Hard to fill | Scarce talent or high demand | Specialised or senior skills, long-open postings, premium pay, or bulk hiring (one employer with dozens of openings); also forced when nothing was found |
 
 ## Samples
 

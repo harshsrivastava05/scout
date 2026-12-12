@@ -217,7 +217,7 @@ def build_brief(
         location=request.location,
         market=stats.market,
         generated_at=now,
-        summary=summary or fallback_summary(stats, request),
+        summary=summary or fallback_summary(stats, request, plan),
         outlook=Outlook(rating=draft.outlook, reason=reason),
         insights=insights,
         recommendations=Recommendations(
@@ -337,12 +337,13 @@ def sources(state: ScoutState) -> list[SourcePosting]:
 # --- Fallbacks: no data, or the brief writer failed --------------------------------------
 
 
-def fallback_summary(stats: MarketStats, request: HiringRequest) -> str:
+def fallback_summary(stats: MarketStats, request: HiringRequest, plan: SearchPlan) -> str:
     where = f"{request.role} in {request.location}"
     if not stats.relevant:
+        widest = plan.where or f"all of {MARKETS[plan.country][0]}"
         return (
             f"No relevant job postings for {where} were found on Adzuna, even after "
-            "broadening the search, so this brief has no market figures."
+            f"broadening the search to {widest}, so this brief has no market figures."
         )
     return (
         f"Found {stats.relevant} relevant postings for {where} "
@@ -388,7 +389,7 @@ def fallback_draft(stats: MarketStats, request: HiringRequest, plan: SearchPlan)
     else:
         rating = "Favourable"
     return BriefDraft(
-        summary=fallback_summary(stats, request),
+        summary=fallback_summary(stats, request, plan),
         insights=insights,
         recommended_title=plan.title_variants[0],
         lead_skills=[c.name for c in stats.skills[:5]],

@@ -107,6 +107,7 @@ def test_no_postings_gives_an_honest_empty_brief():
     assert "not enough disclosed pay" in markdown
     assert "Only 0" not in markdown  # the empty case has its own note
     assert "near zero" in brief.outlook.reason
+    assert "broadening the search to Bangalore" in brief.summary
 
 
 def test_facts_state_how_concentrated_hiring_is():

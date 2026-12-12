@@ -3,6 +3,7 @@
     POST /api/runs                       start a run          -> {"thread_id": ...}
     GET  /api/runs/{id}/events           its events, as server-sent events (SSE)
     POST /api/runs/{id}/resume           answer the pause it is waiting at
+    POST /api/runs/{id}/retry            run the step that failed again, from its checkpoint
     GET  /api/health                     liveness, and whether an access code is needed
 
 Each run executes in a background thread and appends to an in-memory event log.
@@ -202,6 +203,21 @@ def resume(
             raise HTTPException(409, "This run is not waiting for an answer.")
         run.busy = True
     start_thread(thread_id, run, Command(resume=reply))
+    return {"thread_id": thread_id}
+
+
+@app.post("/api/runs/{thread_id}/retry", status_code=202)
+def retry(thread_id: str, x_access_code: str | None = Header(None)) -> dict[str, str]:
+    """Continue a run that stopped on an error. The checkpointer kept every finished step,
+    so only the step that failed runs again (streaming None resumes from the checkpoint)."""
+    check_access(x_access_code)
+    run = get_run(thread_id)
+    with run.changed:
+        state = graph.get_state({"configurable": {"thread_id": thread_id}})
+        if run.busy or state.interrupts or not state.next:
+            raise HTTPException(409, "Only a run that stopped on an error can be retried.")
+        run.busy = True
+    start_thread(thread_id, run, None)
     return {"thread_id": thread_id}
 
 
