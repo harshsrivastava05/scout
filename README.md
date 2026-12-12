@@ -7,6 +7,9 @@ to hire. It asks the user when the request is ambiguous, searches live postings 
 [Adzuna](https://developer.adzuna.com/) jobs API, and writes the brief as JSON and Markdown.
 Every figure in the brief is computed from the postings, never by the language model.
 
+**Live demo: https://scout.tail5a98d2.ts.net** (it asks for an access code, so the API
+quota is not open to everyone; ask me for it). A brief takes about two minutes.
+
 | Asks when the request is ambiguous | Lets you edit the search plan | Writes the brief |
 |---|---|---|
 | ![Clarifying questions](docs/screenshots/clarify.png) | ![Plan review](docs/screenshots/plan.png) | ![Market brief](docs/screenshots/brief.png) |
