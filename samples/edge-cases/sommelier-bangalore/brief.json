@@ -2,51 +2,51 @@
   "role": "Sommelier",
   "location": "Bangalore, India",
   "market": "in",
-  "generated_at": "2026-12-12T07:10:43.265006Z",
-  "summary": "Sommelier roles in Bangalore currently surface under \"Beverage Manager\" titles, with only 5 relevant postings in the last 90 days, all from 3 hotel groups and all mid-level. No posting discloses pay. The most requested skills are menu planning (80%) and budget management (60%), followed by a cluster of beverage operations skills at 40% each.",
+  "generated_at": "2026-12-12T20:31:12.093122Z",
+  "summary": "For a Sommelier brief in Bangalore, the live market is very thin: too few postings matched, so the search was broadened to all of India under Sommelier, Wine Steward, Wine Specialist and Beverage Manager titles. Only 5 relevant postings were found, all advertised as Beverage Manager, and none disclose pay. The skills employers ask for most are menu planning (80%), budget management (60%), and a set of beverage cost, legal compliance and service skills at 40% each.",
   "outlook": {
     "rating": "Favourable",
-    "reason": "Modest, concentrated demand: only 5 relevant postings from 3 distinct employers, all posted in the last 30 days, with no disclosed pay."
+    "reason": "Evidence is thin (5 relevant postings), but the modest volume from 3 distinct employers and generalist beverage-management skills point to Favourable."
   },
   "insights": [
     {
-      "statement": "The market is very thin: only 5 relevant postings emerged from 93 fetched in the 90-day search window.",
+      "statement": "Only 5 relevant postings were found across all of India in the last 90 days, from 3 distinct employers.",
       "basis": "volume",
       "postings": 5,
       "confidence": "Low"
     },
     {
-      "statement": "Demand is concentrated in premium hotel groups: Marriott Hotels Resorts (2 postings, 40%), Marriott (2, 40%) and Hyatt (1, 20%) account for all 5 postings.",
-      "basis": "employers",
-      "postings": 5,
-      "confidence": "Low"
-    },
-    {
-      "statement": "All 5 postings are recent: 100% appeared in the last 30 days, 40% in the last 7 days, and the median posting age is 11.4 days.",
+      "statement": "All 5 postings are recent: median posting age is 11.9 days, 2 (40%) were posted in the last 7 days, and 5 (100%) in the last 30 days.",
       "basis": "recency",
       "postings": 5,
       "confidence": "Low"
     },
     {
-      "statement": "None of the 5 relevant postings disclose pay, so advertising a salary or range could help the role stand out.",
+      "statement": "Hiring is concentrated among a few hotel groups: Marriott Hotels Resorts holds 2 postings (40%), Marriott 2 (40%), and Hyatt 1 (20%).",
+      "basis": "employers",
+      "postings": 5,
+      "confidence": "Low"
+    },
+    {
+      "statement": "None of the 5 relevant postings disclose pay.",
       "basis": "pay_disclosure",
       "postings": 5,
       "confidence": "Low"
     },
     {
-      "statement": "Menu planning appears in 80% of postings and budget management in 60%; a cluster of operational skills each appears in 40%, including liquor inventory management, beverage cost control, beverage service, bar operations, alcohol licensing and legal compliance, and staff supervision. All 5 analysed postings name specific skills.",
+      "statement": "Menu planning appears in 4 of 5 postings (80%) and budget management in 3 (60%); liquor inventory management, beverage cost control, alcohol legal compliance, beverage service, sanitation standards, local market analysis, financial performance management and staff training each appear in 2 (40%).",
       "basis": "skills",
       "postings": 5,
       "confidence": "Low"
     },
     {
-      "statement": "Every posting is mid-level (100%), so this is not an entry-level or senior leadership search.",
+      "statement": "All 5 analysed postings are lead-level roles (100%).",
       "basis": "seniority",
       "postings": 5,
       "confidence": "Low"
     },
     {
-      "statement": "Work mode is often unspecified: only 40% of postings state onsite, while 60% do not state a work mode.",
+      "statement": "Only 2 postings (40%) are explicitly onsite; the remaining 3 (60%) do not state work mode.",
       "basis": "work_mode",
       "postings": 5,
       "confidence": "Low"
@@ -60,16 +60,16 @@
       "Budget management",
       "Liquor inventory management",
       "Beverage cost control",
-      "Beverage service",
-      "Bar operations"
+      "Alcohol legal compliance",
+      "Staff training"
     ]
   },
   "stats": {
     "market": "in",
-    "fetched": 93,
+    "fetched": 43,
     "relevant": 5,
     "analysed": 5,
-    "median_age_days": 11.4,
+    "median_age_days": 11.9,
     "posted_last_7_days": 2,
     "posted_last_30_days": 5,
     "distinct_employers": 3,
@@ -137,22 +137,12 @@
         "share": 0.4
       },
       {
+        "name": "Alcohol legal compliance",
+        "count": 2,
+        "share": 0.4
+      },
+      {
         "name": "Beverage service",
-        "count": 2,
-        "share": 0.4
-      },
-      {
-        "name": "Bar operations",
-        "count": 2,
-        "share": 0.4
-      },
-      {
-        "name": "Alcohol licensing and legal compliance",
-        "count": 2,
-        "share": 0.4
-      },
-      {
-        "name": "Staff supervision",
         "count": 2,
         "share": 0.4
       },
@@ -162,12 +152,7 @@
         "share": 0.4
       },
       {
-        "name": "Restaurant operations",
-        "count": 2,
-        "share": 0.4
-      },
-      {
-        "name": "Market analysis",
+        "name": "Local market analysis",
         "count": 2,
         "share": 0.4
       },
@@ -177,17 +162,17 @@
         "share": 0.4
       },
       {
-        "name": "Staff training and development",
+        "name": "Staff training",
         "count": 2,
         "share": 0.4
       },
       {
-        "name": "Culinary collaboration",
-        "count": 2,
-        "share": 0.4
+        "name": "Brand standards compliance",
+        "count": 1,
+        "share": 0.2
       },
       {
-        "name": "Beverage operations management",
+        "name": "Profit centre management",
         "count": 1,
         "share": 0.2
       }
@@ -195,7 +180,7 @@
     "skills_named": 5,
     "seniority_mix": [
       {
-        "name": "mid",
+        "name": "lead",
         "count": 5,
         "share": 1.0
       }
@@ -218,31 +203,29 @@
   "run_notes": {
     "questions_and_answers": [],
     "assumptions": [
-      "Location 'Bangalore' refers to Bangalore, India (a supported market).",
-      "No seniority level stated, so all levels will be considered.",
-      "No work mode stated, so on-site, hybrid, and remote postings will all be considered."
+      "Seniority was not stated; all levels (junior to head sommelier) will be considered.",
+      "Work mode was not stated; assumed on-site, which is typical for sommelier roles in hospitality."
     ],
     "searches": [
       "'Sommelier' in Bangalore (in), page 1: 0 returned, 0 new",
       "'Wine Steward' in Bangalore (in), page 1: 0 returned, 0 new",
       "'Sommelier' in Karnataka (in), page 1: 0 returned, 0 new",
       "'Wine Steward' in Karnataka (in), page 1: 0 returned, 0 new",
-      "'Wine Sommelier' in Karnataka (in), page 1: 0 returned, 0 new",
       "'Wine Specialist' in Karnataka (in), page 1: 0 returned, 0 new",
+      "'Wine Sommelier' in Karnataka (in), page 1: 0 returned, 0 new",
       "'Sommelier' in whole country (in), page 1: 0 returned, 0 new",
       "'Wine Steward' in whole country (in), page 1: 0 returned, 0 new",
-      "'Beverage Manager' in whole country (in), page 1: 50 returned, 46 new",
-      "'Cellar Master' in whole country (in), page 1: 0 returned, 0 new",
-      "'Beverage Manager' in whole country (in), page 2: 50 returned, 47 new"
+      "'Wine Specialist' in whole country (in), page 1: 0 returned, 0 new",
+      "'Beverage Manager' in whole country (in), page 1: 50 returned, 43 new"
     ],
     "broadened_searches": 2,
-    "postings_fetched": 93,
+    "postings_fetched": 43,
     "postings_relevant": 5,
     "postings_analysed": 5,
     "notes": [
-      "User edited the search plan: removed titles Wine Specialist.",
-      "Found 0 relevant postings (need 30); broadened the search (1/2): location 'Bangalore' -> 'Karnataka'; added titles Wine Sommelier, Wine Specialist; posted within 60 -> 90 days.",
-      "Found 0 relevant postings (need 30); broadened the search (2/2): location 'Karnataka' -> 'whole country'; added titles Beverage Manager, Cellar Master; removed titles Wine Sommelier, Wine Specialist.",
+      "User edited the search plan: removed titles Wine Sommelier; target 60 -> 80 postings.",
+      "Found 0 relevant postings (need 30); broadened the search (1/2): location 'Bangalore' -> 'Karnataka'; added titles Wine Specialist, Wine Sommelier; posted within 60 -> 90 days.",
+      "Found 0 relevant postings (need 30); broadened the search (2/2): location 'Karnataka' -> 'whole country'; added titles Beverage Manager; removed titles Wine Sommelier; target 80 -> 30 postings.",
       "Only 5 relevant postings after 2 broadened searches; treat findings as directional.",
       "Skills are read from short posting snippets (about 500 characters); 5 of 5 analysed postings name a specific skill, so skill shares are lower bounds.",
       "Job postings measure employer demand only; without candidate-supply data the hiring outlook is a demand-side estimate."

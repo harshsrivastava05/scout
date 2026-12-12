@@ -1,107 +1,109 @@
 # Talent market brief: Software Engineer, Texas, United States
 
-*United States · 133 relevant postings · generated 2026-12-12*
+*United States · 128 relevant postings · generated 2026-12-12*
 
-**Hiring outlook: Competitive.** 133 postings from 58 distinct employers, with 74 (56%) posted in the last 7 days, point to a broad, fast-moving market where ad quality and pay disclosure matter.
+**Hiring outlook: Competitive.** 128 relevant postings across 73 distinct employers, with 58 (45%) posted in the last 7 days, point to many employers actively competing for this profile.
 
 ## Summary
 
-Demand for Software Engineers in Texas is broad and active, with 133 relevant postings from 58 distinct employers and 56% posted in the last 7 days. Pay is disclosed in only 15% of postings, but disclosed salaries are strong at a median of USD 159,000. Employers most often name generalist skills, led by C++, Linux, Java, and Python, though only 79 of 133 postings name any specific skill.
+Demand for Software Engineers in Texas is active: 128 relevant postings were found in the last 30 days, and 58 (45%) were posted in the last 7 days. Pay is competitive but rarely visible—only 26 of 128 postings (20%) disclose pay, and among those the median is USD 141,000 with the middle 50% at USD 128,000 to USD 170,000. Employers most often name C++, Java, Linux, Distributed Systems, Python, and REST APIs, though only 97 of 128 postings name any specific skill.
 
 ## Key numbers
 
 | Metric | Value |
 |---|---|
-| Relevant postings | 133 (of 185 fetched) |
-| Distinct employers | 58 |
-| Posted in the last 7 days | 74 (56%) |
-| Median annual pay | USD 159,000 (middle 50%: USD 133,000 to USD 174,000) |
-| Postings disclosing pay | 20 (15%) |
+| Relevant postings | 128 (of 155 fetched) |
+| Distinct employers | 73 |
+| Posted in the last 7 days | 58 (45%) |
+| Median annual pay | USD 141,000 (middle 50%: USD 128,000 to USD 170,000) |
+| Postings disclosing pay | 26 (20%) |
 
 ## Insights
 
 | Finding | Confidence | Postings |
 |---|---|---|
-| Hiring is current: 74 of 133 postings (56%) were posted in the last 7 days, and the median posting age is 4.8 days. | High | 133 |
-| Demand is spread across many employers: 58 distinct employers account for 133 postings, and the top 3 hold only 30 postings (23%). | High | 133 |
-| Pay disclosure is low: only 20 of 133 postings disclose pay (15%), while 113 postings had only an Adzuna salary estimate. | High | 133 |
-| Among disclosed salaries, pay is strong but wide: median USD 159,000, middle 50% from USD 133,000 to USD 174,000, and a range of USD 96,000 to USD 230,000. | Medium | 20 |
-| Skill mentions are thin overall: only 79 of 133 postings name any specific skill. Among those, C++ appears in 10 postings (8%), while Linux, Java, and Python each appear in 8 (6%). | High | 79 |
-| The market skews experienced: lead roles are 34 (26%) and senior roles 30 (23%), versus junior 8 (6%) and mid 6 (4%), with 55 postings (41%) not stating seniority. | High | 133 |
-| Work mode is rarely specified: onsite appears in 20 postings (15%), hybrid in 9 (7%), and remote in only 4 (3%), while 100 postings (75%) do not state a work mode. | High | 133 |
+| Only 26 of 128 postings (20%) disclose pay; among those, the median is USD 141,000, the middle 50% is USD 128,000 to USD 170,000, and the range is USD 77,000 to USD 520,000. | Medium | 26 |
+| Pay transparency is low: 102 of the 128 postings had only an Adzuna salary estimate rather than employer-disclosed pay. | High | 128 |
+| Demand is fresh: 58 of 128 postings (45%) were posted in the last 7 days, and the median posting age is 8 days. | High | 128 |
+| Hiring is fragmented across many employers: 73 distinct employers account for the 128 postings, and the top 3 hold just 24 postings (19%); Oracle is the largest at 12 postings (9%). | High | 128 |
+| Skill signals are diffuse: only 97 of 128 postings name any specific skill, and no skill is common—C++ leads at 11 postings (9%), followed by Java at 10 (8%), then Linux and Distributed Systems at 8 (6%) each. | High | 97 |
+| Seniority skews senior when stated: senior roles account for 33 postings (26%) and lead roles 22 (17%), while mid-level is 12 (9%), junior 6 (5%), and intern 1 (1%); 54 postings (42%) do not state seniority. | High | 128 |
+| Advertised titles vary: Software Developer is the most common at 12 postings (9%), followed by Senior Software Developer at 10 (8%); the requested title Software Engineer appears in 7 postings (6%). | High | 128 |
 
 ## Recommendations
 
-- **Job title:** Software Developer
-- **Salary band:** USD 133,000 to USD 174,000 a year, median USD 159,000 (Medium confidence, 20 postings)
-- **Lead the job description with:** C++, Linux, Java, Python, CI/CD, Elasticsearch
+- **Job title:** Software Engineer
+- **Salary band:** USD 128,000 to USD 170,000 a year, median USD 141,000 (Medium confidence, 26 postings)
+- **Lead the job description with:** C++, Java, Linux, Distributed Systems, Python, REST APIs
 
 ## Most requested skills
 
-Share of 133 analysed postings; 79 name a specific skill.
+Share of 128 analysed postings; 97 name a specific skill.
 
 | Skill | Postings | Share |
 |---|---|---|
-| C++ | 10 | 8% |
+| C++ | 11 | 9% |
+| Java | 10 | 8% |
 | Linux | 8 | 6% |
-| Java | 8 | 6% |
-| Python | 8 | 6% |
-| CI/CD | 6 | 4% |
-| Elasticsearch | 6 | 4% |
-| Lucene | 6 | 4% |
-| C | 5 | 4% |
-| Security clearance (Secret) | 5 | 4% |
-| Distributed systems | 5 | 4% |
-| Microservices | 5 | 4% |
-| .NET | 4 | 3% |
-| Debugging | 4 | 3% |
-| Spring Boot | 4 | 3% |
-| Back-End Development | 4 | 3% |
+| Distributed Systems | 8 | 6% |
+| Python | 7 | 6% |
+| REST APIs | 7 | 6% |
+| C | 6 | 5% |
+| Microservices | 6 | 5% |
+| Software Architecture | 6 | 5% |
+| Debugging | 6 | 5% |
+| Software Testing | 6 | 5% |
+| JavaScript | 5 | 4% |
+| Security Clearance (Secret) | 5 | 4% |
+| CI/CD | 5 | 4% |
+| .NET | 5 | 4% |
 
 ## Top hiring employers
 
 | Employer | Postings |
 |---|---|
-| Elastic | 18 |
-| Housecall Pro | 6 |
-| SpaceX | 6 |
+| Oracle Corporation | 12 |
 | Harris Corporation | 6 |
-| Oracle Corporation | 6 |
-| Judge Group, Inc. | 5 |
-| Revature | 5 |
+| Elastic | 6 |
+| SpaceX | 5 |
 | Attainx Inc. | 5 |
-| IBM | 4 |
 | Jobot | 4 |
+| Judge Group, Inc. | 4 |
+| Apex Systems | 4 |
+| Maximus | 4 |
+| Robert Half | 3 |
 
 ## Run notes
 
 **Questions asked**
 
-- Which kind of engineer should I research? → Software Engineer
-- Which part of Texas should I focus on? → Whole state
+- Which type of Engineer should I research? → Software Engineer
+- Should I search the whole state of Texas or a specific metro area? → Whole state
 
 **Assumptions**
 
-- Research covers the entire state of Texas, not a single metro area.
-- No seniority level specified; search all levels.
-- No work mode specified; include on-site, hybrid, and remote postings.
-- No currency requested; pay findings will be reported in the local currency (USD) without a fixed currency preference.
+- Searching the whole state of Texas, not a single metro area
+- Seniority not specified, so all levels will be considered
+- Work mode (onsite/hybrid/remote) not specified, so all modes will be considered
 
 **Data**
 
-- 185 postings fetched, 133 relevant, 133 analysed for skills; 0 broadened searches.
-- Search: 'Software Engineer' in Texas (us), page 1: 50 returned, 48 new
-- Search: 'Software Developer' in Texas (us), page 1: 50 returned, 48 new
-- Search: 'Software Programmer' in Texas (us), page 1: 50 returned, 50 new
-- Search: 'Software Engineer' in Texas (us), page 2: 50 returned, 39 new
-- 113 postings had only an Adzuna salary estimate and were left out of pay figures.
-- Skills are read from short posting snippets (about 500 characters); 79 of 133 analysed postings name a specific skill, so skill shares are lower bounds.
+- 155 postings fetched, 128 relevant, 128 analysed for skills; 0 broadened searches.
+- Search: 'Software Engineer' in Texas (us), page 1: 50 returned, 39 new
+- Search: 'Software Developer' in Texas (us), page 1: 50 returned, 42 new
+- Search: 'Software Programmer' in Texas (us), page 1: 50 returned, 16 new
+- Search: 'Software Developer' in Texas (us), page 2: 50 returned, 24 new
+- Search: 'Software Engineer' in Texas (us), page 2: 50 returned, 27 new
+- Search: 'Software Programmer' in Texas (us), page 2: 28 returned, 7 new
+- 102 postings had only an Adzuna salary estimate and were left out of pay figures.
+- Skills are read from short posting snippets (about 500 characters); 97 of 128 analysed postings name a specific skill, so skill shares are lower bounds.
 - Job postings measure employer demand only; without candidate-supply data the hiring outlook is a demand-side estimate.
 
 ## Sources
 
-Newest 20 of the 133 relevant postings (all are listed in the JSON brief):
+Newest 20 of the 128 relevant postings (all are listed in the JSON brief):
 
+- [Software Development Engineer](https://www.adzuna.com/details/6000755058) · McKesson · Irving, Dallas · 2026-12-12
 - [PIDS Software Programmer (Java/Oracle)](https://www.adzuna.com/details/6000620031) · Attainx Inc. · Security Services, Bexar County · 2026-12-11
 - [VACM Software Programmer (Cryptologic Systems)](https://www.adzuna.com/details/6000620037) · Attainx Inc. · Security Services, Bexar County · 2026-12-11
 - [KG-3X Software Programmer (Cryptologic Systems)](https://www.adzuna.com/details/6000620056) · Attainx Inc. · Security Services, Bexar County · 2026-12-11
@@ -111,14 +113,13 @@ Newest 20 of the 133 relevant postings (all are listed in the JSON brief):
 - [Software Engineer, Off-Site Manufacturing](https://www.adzuna.com/land/ad/6000047892?se=kO_eDqn18RGSCe0hnxOY1A&v=8D4A24EC63495C8EA35080D8C24B81EDAF122364) · Dynamic Systems · Buda, Hays County · 2026-12-11
 - [Senior Software Engineer](https://www.adzuna.com/land/ad/6000038062?se=kO_eDqn18RGSCe0hnxOY1A&v=4513442B36EA56CD16F52A384CDA54BC6D56D34B) · Swanktek Inc · Plano, Collin County · 2026-12-11
 - [Software Engineer](https://www.adzuna.com/land/ad/6000037917?se=kO_eDqn18RGSCe0hnxOY1A&v=69F5900B8DB5FC65EC4E8F72BDEC3FA8AF70A27C) · Dynamic Systems · Buda, Hays County · 2026-12-11
-- [Entry Level Software Developer](https://www.adzuna.com/land/ad/5999838768?se=BnwIEKn18RGj6o5JssM-ew&v=84E4CF00DD3D7F2691E10751F1DAEFC995C7DEF2) · Revature · Coppell, Dallas · 2026-12-11
-- [Entry Level Software Developer](https://www.adzuna.com/land/ad/5999838270?se=BnwIEKn18RGj6o5JssM-ew&v=8F88E4A04FD325D33AF94502C20A86AA5F99CCBD) · Revature · Addison, Dallas · 2026-12-11
+- [Software Developer 3](https://www.adzuna.com/details/5999928581) · Oracle · Tarrytown, Travis County · 2026-12-11
 - [Entry Level Software Developer](https://www.adzuna.com/land/ad/5999837494?se=BnwIEKn18RGj6o5JssM-ew&v=BF6DDF639A4C7AB67D3EE3B60F98846A9C6FF1AB) · Revature · Highland Park, Dallas · 2026-12-11
-- [Entry Level Software Developer](https://www.adzuna.com/land/ad/5999837476?se=BnwIEKn18RGj6o5JssM-ew&v=61F49E26A7C31DD7720B634922C80BFB135951B8) · Revature · Richardson, Dallas · 2026-12-11
-- [Entry Level Software Developer](https://www.adzuna.com/land/ad/5999837475?se=BnwIEKn18RGj6o5JssM-ew&v=0F29CD479B7CA1CDC0B2721BE67CBA16BE307E6E) · Revature · Plano, Collin County · 2026-12-11
 - [Software Engineer](https://www.adzuna.com/land/ad/5998828794?se=kO_eDqn18RGSCe0hnxOY1A&v=94C65FF69F609C78EC31D7B1F4F914E446DB4CCE) · Judge Group, Inc. · Fort Worth, Tarrant County · 2026-12-10
 - [Software Engineer](https://www.adzuna.com/land/ad/5998828680?se=kO_eDqn18RGSCe0hnxOY1A&v=799627966D46E73F2C8FFE3963508FF72203FE4B) · Robert Half · Fairview, Collin County · 2026-12-10
 - [Backend Software Developer](https://www.adzuna.com/details/5998796980) · Maximus · Galena Park, Harris County · 2026-12-10
-- [Backend Software Developer](https://www.adzuna.com/details/5998796990) · Maximus · Highland Park, Dallas · 2026-12-10
 - [Senior VoIP Software Developer / Real-Time Communications Engineer](https://www.adzuna.com/land/ad/5998729150?se=BnwIEKn18RGj6o5JssM-ew&v=EF1D208AB129F7FBEB8E7687B10BE8231D8E660B) · Systems Integration Solutions, Inc. · Bee Cave, Travis County · 2026-12-10
 - [Specialist, GNC Software Engineer](https://www.adzuna.com/land/ad/5998729090?se=0vz_dPr18RGJ94TsUReB4g&v=4DA350DF6AB9DE0CAEE7C1BB4E665169559CF87C) · Harris Corporation · Richardson, Dallas · 2026-12-10
+- [Senior Software Developer](https://www.adzuna.com/land/ad/5998727977?se=BnwIEKn18RGj6o5JssM-ew&v=D67CC8ED93A8DCA9F58AC234A2D9646715F638A7) · Oracle Corporation · Bee Cave, Travis County · 2026-12-10
+- [Software Developers](https://www.adzuna.com/land/ad/5998545427?se=BnwIEKn18RGj6o5JssM-ew&v=63F51F3E046375CC79EE4D37BEF98AF8C906B725) · RiseIT Solutions · Addison, Dallas · 2026-12-10
+- [LabVIEW Software Engineer](https://www.adzuna.com/land/ad/5998545403?se=kO_eDqn18RGSCe0hnxOY1A&v=E5341E39E8171E5652932964F83A7D8E09AF485B) · Apex Systems · Fort Sam Houston, Bexar County · 2026-12-10

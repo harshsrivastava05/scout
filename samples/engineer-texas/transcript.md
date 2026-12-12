@@ -5,9 +5,9 @@ $ scout 'Engineer' 'Texas' --review-plan
 [intake] Engineer | Texas, United States | 2 open question(s)
 
 The agent needs a few details:
-  1. Which kind of engineer should I research?  [Software Engineer / Mechanical Engineer / Electrical Engineer / Civil Engineer]
+  1. Which type of Engineer should I research?  [Software Engineer / Mechanical Engineer / Electrical Engineer / Civil Engineer]
      > Software Engineer
-  2. Which part of Texas should I focus on?  [All of Texas (statewide) / Austin / Houston / Dallas]
+  2. Should I search the whole state of Texas or a specific metro area?  [Whole state (Texas) / Austin / Dallas-Fort Worth / Houston]
      > Whole state
 [clarify] done
 [intake] Software Engineer | Texas, United States | 0 open question(s)
@@ -28,12 +28,12 @@ Proposed search plan:
 Enter to approve, or paste an edited plan as one line of JSON:
 > 
 [review_plan] done
-[fetch] 4 searches, 185 new unique postings
-[screen] 133 relevant postings
-[analyse_batch] 13 postings analysed
+[fetch] 6 searches, 155 new unique postings
+[screen] 128 relevant postings
+[analyse_batch] 8 postings analysed
 [analyse_batch] 40 postings analysed
 [analyse_batch] 40 postings analysed
 [analyse_batch] 40 postings analysed
-[compute_stats] 133 relevant, 20 with disclosed pay
+[compute_stats] 128 relevant, 26 with disclosed pay
 [write_brief] outlook Competitive, 7 insights
 ```

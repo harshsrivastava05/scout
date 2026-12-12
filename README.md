@@ -220,10 +220,10 @@ Postings show demand, not talent supply, so each rating is mapped to demand sign
 
 | Folder | Request | What it shows |
 |---|---|---|
-| [samples/data-analyst-bangalore](samples/data-analyst-bangalore/brief.md) | Data Analyst, Bangalore | Clear request: no pause |
-| [samples/engineer-texas](samples/engineer-texas/brief.md) | Engineer, Texas | Ambiguous: two clarifying questions, then plan approval |
-| [samples/edge-cases/registered-nurse-ohio](samples/edge-cases/registered-nurse-ohio/brief.md) | Registered Nurse, Ohio | Large volume, hourly and weekly pay annualised by the source |
-| [samples/edge-cases/sommelier-bangalore](samples/edge-cases/sommelier-bangalore/brief.md) | Sommelier, Bangalore | Niche role: broadened twice, nothing found, and the brief says so |
+| [samples/data-analyst-bangalore](samples/data-analyst-bangalore/brief.md) | Data Analyst, Bangalore | Clear request: no pause; 57 relevant postings, rated Competitive |
+| [samples/engineer-texas](samples/engineer-texas/brief.md) | Engineer, Texas | Ambiguous: two clarifying questions (which engineer, which part of Texas), then plan approval |
+| [samples/edge-cases/registered-nurse-ohio](samples/edge-cases/registered-nurse-ohio/brief.md) | Registered Nurse, Ohio | Over 200 postings in parallel batches; one employer hiring in bulk, rated Hard to fill; one ad syndicated to 20 suburbs counted once |
+| [samples/edge-cases/sommelier-bangalore](samples/edge-cases/sommelier-bangalore/brief.md) | Sommelier, Bangalore | Niche role: nothing in Bangalore or Karnataka, broadened twice to all of India and adjacent titles; 5 postings, and the brief says where they came from |
 
 Each folder has `brief.json`, `brief.md` and `transcript.md` (the questions asked and the answers given).
 

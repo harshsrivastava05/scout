@@ -2,53 +2,53 @@
   "role": "Data Analyst",
   "location": "Bangalore, India",
   "market": "in",
-  "generated_at": "2026-12-12T07:05:01.908067Z",
-  "summary": "Bangalore's Data Analyst market is active but fragmented, with 46 relevant postings from 39 distinct employers and 35% posted in the last 7 days. Pay is rarely disclosed (11%), and among disclosed roles the median is INR 1,100,000 with a middle 50% of INR 1,100,000 to INR 1,450,000. Employers most often ask for data visualization, business intelligence, reporting and data science skills, though only 28 of 46 postings name any specific skill.",
+  "generated_at": "2026-12-12T20:24:27.402339Z",
+  "summary": "Data Analyst demand in Bangalore is active but fragmented: 57 relevant postings in the last 30 days across 44 distinct employers, with 18 (32%) posted in the last 7 days. Pay is rarely disclosed (5 of 57 postings, 9%); where stated, median annual pay is INR 1,100,000 and the middle 50% falls between INR 1,100,000 and INR 1,450,000. The most named skills are Reporting, Data Modeling, and Data Visualization, though only 36 of 57 postings name any specific skill.",
   "outlook": {
     "rating": "Competitive",
-    "reason": "46 relevant postings from 39 distinct employers and 35% posted in the last 7 days signal active, fragmented demand; with only 11% disclosing pay, ad quality and salary transparency matter."
+    "reason": "57 relevant postings spread across 44 distinct employers, with 32% posted in the last 7 days, signals many employers are actively chasing the same Data Analyst profile."
   },
   "insights": [
     {
-      "statement": "Demand is spread across many employers rather than concentrated: 46 relevant postings come from 39 distinct employers, and the top 3 employers account for only 7 postings (15%).",
-      "basis": "employers",
-      "postings": 46,
-      "confidence": "High"
-    },
-    {
-      "statement": "The market is fresh and active: 16 of 46 postings (35%) were posted in the last 7 days, and the median posting age is 9.4 days.",
-      "basis": "recency",
-      "postings": 46,
-      "confidence": "High"
-    },
-    {
-      "statement": "Pay transparency is low: only 5 of 46 postings disclose pay (11%), so most candidates will not see salary upfront.",
+      "statement": "Only 5 of 57 postings (9%) disclose pay, so salary visibility is very low for candidates.",
       "basis": "pay_disclosure",
-      "postings": 46,
+      "postings": 57,
       "confidence": "High"
     },
     {
-      "statement": "Among the 5 disclosing postings, pay ranges from INR 600,000 to INR 1,600,000, with a median of INR 1,100,000 and the middle 50% between INR 1,100,000 and INR 1,450,000.",
+      "statement": "Among disclosed pay, median annual compensation is INR 1,100,000, with the middle 50% from INR 1,100,000 to INR 1,450,000 and a full range of INR 600,000 to INR 1,600,000.",
       "basis": "salary",
       "postings": 5,
       "confidence": "Low"
     },
     {
-      "statement": "Skills are thinly and inconsistently specified: only 28 of 46 postings name any specific skill, and the most common are Data visualization (7, 15%) and Business Intelligence (6, 13%).",
-      "basis": "skills",
-      "postings": 28,
-      "confidence": "Medium"
-    },
-    {
-      "statement": "Most postings do not state seniority (25 of 46, 54%); among those that do, senior is the most common at 16 (35%).",
-      "basis": "seniority",
-      "postings": 46,
+      "statement": "Demand is spread across many employers: 44 distinct employers account for the 57 postings, and the top 3 hold only 10 postings (18%); Cushman & Wakefield leads with 4 postings (7%).",
+      "basis": "employers",
+      "postings": 57,
       "confidence": "High"
     },
     {
-      "statement": "Work mode is rarely specified: onsite appears in only 2 of 46 postings (4%), while 44 (96%) are not stated.",
+      "statement": "Hiring is recent and active: 18 of 57 postings (32%) were posted in the last 7 days, and the median posting age is 10.9 days.",
+      "basis": "recency",
+      "postings": 57,
+      "confidence": "High"
+    },
+    {
+      "statement": "Skill detail is thin: only 36 of 57 postings name any specific skill. Among all 57, Reporting appears in 6 (10%), Data Modeling in 5 (9%), and Data Visualization in 5 (9%).",
+      "basis": "skills",
+      "postings": 36,
+      "confidence": "High"
+    },
+    {
+      "statement": "Seniority is often unstated: 23 of 57 postings (40%) do not specify it, while 22 (39%) are senior and 7 (12%) are lead.",
+      "basis": "seniority",
+      "postings": 57,
+      "confidence": "High"
+    },
+    {
+      "statement": "Work mode is almost never disclosed: 54 of 57 postings (95%) do not state onsite, remote, or hybrid.",
       "basis": "work_mode",
-      "postings": 46,
+      "postings": 57,
       "confidence": "High"
     }
   ],
@@ -64,132 +64,132 @@
       "confidence": "Low"
     },
     "lead_skills": [
-      "Data visualization",
-      "Business Intelligence",
       "Reporting",
-      "Data science",
-      "Data modeling",
-      "SQL"
+      "Data Modeling",
+      "Data Visualization",
+      "SQL",
+      "Dashboarding",
+      "Business Intelligence"
     ]
   },
   "stats": {
     "market": "in",
-    "fetched": 153,
-    "relevant": 46,
-    "analysed": 46,
-    "median_age_days": 9.4,
-    "posted_last_7_days": 16,
-    "posted_last_30_days": 45,
-    "distinct_employers": 39,
+    "fetched": 166,
+    "relevant": 57,
+    "analysed": 57,
+    "median_age_days": 10.9,
+    "posted_last_7_days": 18,
+    "posted_last_30_days": 54,
+    "distinct_employers": 44,
     "top_employers": [
+      {
+        "name": "Cushman & Wakefield",
+        "count": 4,
+        "share": 0.07
+      },
       {
         "name": "Eurofins GSC IT DC",
         "count": 3,
-        "share": 0.065
+        "share": 0.053
+      },
+      {
+        "name": "MiQ",
+        "count": 3,
+        "share": 0.053
       },
       {
         "name": "Smiths Detection",
         "count": 2,
-        "share": 0.043
+        "share": 0.035
       },
       {
         "name": "Euromonitor",
         "count": 2,
-        "share": 0.043
+        "share": 0.035
+      },
+      {
+        "name": "Target",
+        "count": 2,
+        "share": 0.035
       },
       {
         "name": "HyrHub",
         "count": 2,
-        "share": 0.043
+        "share": 0.035
       },
       {
         "name": "Labcorp",
         "count": 2,
-        "share": 0.043
+        "share": 0.035
       },
       {
         "name": "Magna International",
         "count": 2,
-        "share": 0.043
+        "share": 0.035
       },
       {
         "name": "India’s first online school",
         "count": 1,
-        "share": 0.022
-      },
-      {
-        "name": "ascendion",
-        "count": 1,
-        "share": 0.022
-      },
-      {
-        "name": "Gururo",
-        "count": 1,
-        "share": 0.022
-      },
-      {
-        "name": "IBM",
-        "count": 1,
-        "share": 0.022
+        "share": 0.018
       }
     ],
     "top_titles": [
       {
         "name": "Data Analyst",
         "count": 11,
-        "share": 0.239
+        "share": 0.193
       },
       {
         "name": "Senior Data Analyst",
         "count": 7,
-        "share": 0.152
+        "share": 0.123
       },
       {
         "name": "Analyst Planview Platform Data & Reporting",
         "count": 2,
-        "share": 0.043
+        "share": 0.035
+      },
+      {
+        "name": "Sr Data Analytics Supervisor",
+        "count": 2,
+        "share": 0.035
       },
       {
         "name": "Sr. Data Analyst",
         "count": 1,
-        "share": 0.022
+        "share": 0.018
       },
       {
         "name": "Data Analyst II",
         "count": 1,
-        "share": 0.022
+        "share": 0.018
       },
       {
         "name": "Data Analyst- Finance",
         "count": 1,
-        "share": 0.022
+        "share": 0.018
       },
       {
         "name": "(Senior) Data Analyst",
         "count": 1,
-        "share": 0.022
+        "share": 0.018
       },
       {
         "name": "AI Data Analyst",
         "count": 1,
-        "share": 0.022
+        "share": 0.018
       },
       {
         "name": "Clinical Data Analyst",
         "count": 1,
-        "share": 0.022
-      },
-      {
-        "name": "DATA ANALYST L3",
-        "count": 1,
-        "share": 0.022
+        "share": 0.018
       }
     ],
     "salary": {
       "currency": "INR",
       "period": "year",
       "disclosed": 5,
-      "disclosure_share": 0.109,
+      "disclosure_share": 0.088,
       "predicted_excluded": 0,
       "converted_hourly": 0,
       "converted_monthly": 0,
@@ -211,142 +211,154 @@
     },
     "skills": [
       {
-        "name": "Data visualization",
-        "count": 7,
-        "share": 0.152
-      },
-      {
-        "name": "Business Intelligence",
-        "count": 6,
-        "share": 0.13
-      },
-      {
         "name": "Reporting",
-        "count": 5,
-        "share": 0.109
+        "count": 6,
+        "share": 0.105
       },
       {
-        "name": "Data science",
+        "name": "Data Modeling",
         "count": 5,
-        "share": 0.109
+        "share": 0.088
       },
       {
-        "name": "Data modeling",
-        "count": 4,
-        "share": 0.087
+        "name": "Data Visualization",
+        "count": 5,
+        "share": 0.088
       },
       {
         "name": "SQL",
-        "count": 3,
-        "share": 0.065
+        "count": 4,
+        "share": 0.07
       },
       {
-        "name": "Data validation",
-        "count": 3,
-        "share": 0.065
+        "name": "Programmatic Advertising",
+        "count": 4,
+        "share": 0.07
       },
       {
-        "name": "Artificial Intelligence",
-        "count": 3,
-        "share": 0.065
+        "name": "Dashboarding",
+        "count": 4,
+        "share": 0.07
       },
       {
-        "name": "Business analysis",
+        "name": "Data Validation",
         "count": 3,
-        "share": 0.065
+        "share": 0.053
+      },
+      {
+        "name": "Business Intelligence",
+        "count": 3,
+        "share": 0.053
+      },
+      {
+        "name": "Business Analysis",
+        "count": 3,
+        "share": 0.053
+      },
+      {
+        "name": "Sales reporting",
+        "count": 3,
+        "share": 0.053
+      },
+      {
+        "name": "Whitespace analysis",
+        "count": 3,
+        "share": 0.053
+      },
+      {
+        "name": "Client intelligence",
+        "count": 3,
+        "share": 0.053
+      },
+      {
+        "name": "Sales enablement",
+        "count": 3,
+        "share": 0.053
+      },
+      {
+        "name": "Financial analytics",
+        "count": 3,
+        "share": 0.053
       },
       {
         "name": "Power BI",
         "count": 2,
-        "share": 0.043
-      },
-      {
-        "name": "Dashboard development",
-        "count": 2,
-        "share": 0.043
-      },
-      {
-        "name": "Data quality",
-        "count": 2,
-        "share": 0.043
-      },
-      {
-        "name": "Data discovery",
-        "count": 2,
-        "share": 0.043
-      },
-      {
-        "name": "Financial reporting",
-        "count": 2,
-        "share": 0.043
-      },
-      {
-        "name": "Intelligent Automation",
-        "count": 2,
-        "share": 0.043
+        "share": 0.035
       }
     ],
-    "skills_named": 28,
+    "skills_named": 36,
     "seniority_mix": [
       {
         "name": "senior",
-        "count": 16,
-        "share": 0.348
+        "count": 22,
+        "share": 0.386
+      },
+      {
+        "name": "lead",
+        "count": 7,
+        "share": 0.123
       },
       {
         "name": "mid",
         "count": 3,
-        "share": 0.065
+        "share": 0.053
       },
       {
         "name": "intern",
         "count": 1,
-        "share": 0.022
+        "share": 0.018
       },
       {
-        "name": "lead",
+        "name": "junior",
         "count": 1,
-        "share": 0.022
+        "share": 0.018
       }
     ],
     "work_mode_mix": [
       {
         "name": "onsite",
-        "count": 2,
-        "share": 0.043
+        "count": 3,
+        "share": 0.053
       }
     ],
     "contract_mix": [
       {
         "name": "full_time",
-        "count": 23,
-        "share": 0.5
+        "count": 33,
+        "share": 0.579
       }
     ]
   },
   "run_notes": {
     "questions_and_answers": [],
     "assumptions": [
-      "Bangalore refers to Bangalore, India."
+      "Bangalore refers to Bangalore (Bengaluru), India."
     ],
     "searches": [
       "'Data Analyst' in Bangalore (in), page 1: 50 returned, 49 new",
       "'Data Analytics Analyst' in Bangalore (in), page 1: 6 returned, 3 new",
-      "'Business Data Analyst' in Bangalore (in), page 1: 50 returned, 43 new",
       "'Insights Analyst' in Bangalore (in), page 1: 20 returned, 19 new",
-      "'Data Analyst' in Bangalore (in), page 2: 50 returned, 34 new",
-      "'Business Data Analyst' in Bangalore (in), page 2: 7 returned, 5 new"
+      "'Data Analyst' in Bangalore (in), page 2: 50 returned, 49 new",
+      "'Data Analyst' in Bangalore (in), page 3: 50 returned, 46 new"
     ],
     "broadened_searches": 0,
-    "postings_fetched": 153,
-    "postings_relevant": 46,
-    "postings_analysed": 46,
+    "postings_fetched": 166,
+    "postings_relevant": 57,
+    "postings_analysed": 57,
     "notes": [
-      "Skills are read from short posting snippets (about 500 characters); 28 of 46 analysed postings name a specific skill, so skill shares are lower bounds.",
+      "Skills are read from short posting snippets (about 500 characters); 36 of 57 analysed postings name a specific skill, so skill shares are lower bounds.",
       "Job postings measure employer demand only; without candidate-supply data the hiring outlook is a demand-side estimate."
     ]
   },
   "sources": [
+    {
+      "id": "5998156198",
+      "title": "Client Insights Assistant Manager",
+      "company": "Cushman & Wakefield",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.in/details/5998156198"
+    },
     {
       "id": "5997996462",
       "title": "Senior Data Analyst",
@@ -378,6 +390,14 @@
       "location": "Bangalore, Karnataka",
       "posted": "2026-12-10",
       "url": "https://www.adzuna.in/details/5996767200"
+    },
+    {
+      "id": "5996267281",
+      "title": "Sr Product Analyst",
+      "company": "MiQ",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.in/details/5996267281"
     },
     {
       "id": "5996255177",
@@ -460,6 +480,14 @@
       "url": "https://www.adzuna.in/details/5992075787"
     },
     {
+      "id": "5991326024",
+      "title": "Competitive Analytics Senior Analyst",
+      "company": "eBay",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-05",
+      "url": "https://www.adzuna.in/details/5991326024"
+    },
+    {
       "id": "5991319463",
       "title": "Data Analyst- Finance",
       "company": "Paytm",
@@ -506,6 +534,14 @@
       "location": "Bangalore, Karnataka",
       "posted": "2026-12-03",
       "url": "https://www.adzuna.in/details/5987462482"
+    },
+    {
+      "id": "5987462458",
+      "title": "Data Analytics Lead",
+      "company": "Stanley Black and Decker",
+      "location": "Koramangala, Bangalore",
+      "posted": "2026-12-03",
+      "url": "https://www.adzuna.in/details/5987462458"
     },
     {
       "id": "5987239980",
@@ -572,20 +608,36 @@
       "url": "https://www.adzuna.in/details/5982300432"
     },
     {
+      "id": "5981955284",
+      "title": "Associate Analyst - Insights",
+      "company": "Levi Strauss",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-28",
+      "url": "https://www.adzuna.in/details/5981955284"
+    },
+    {
+      "id": "5979871666",
+      "title": "Client Insights Analyst",
+      "company": "Cushman & Wakefield",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-26",
+      "url": "https://www.adzuna.in/details/5979871666"
+    },
+    {
+      "id": "5979858411",
+      "title": "Client Insights Senior Analyst",
+      "company": "Cushman & Wakefield",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-26",
+      "url": "https://www.adzuna.in/details/5979858411"
+    },
+    {
       "id": "5979238099",
       "title": "Data Analyst",
       "company": "Zimmer Biomet",
       "location": "Bangalore, Karnataka",
       "posted": "2026-11-26",
       "url": "https://www.adzuna.in/details/5979238099"
-    },
-    {
-      "id": "5975254354",
-      "title": "Blockchain Reference Data Analyst",
-      "company": "Lukka",
-      "location": "Bangalore, Karnataka",
-      "posted": "2026-11-22",
-      "url": "https://www.adzuna.in/details/5975254354"
     },
     {
       "id": "5973111570",
@@ -620,12 +672,36 @@
       "url": "https://www.adzuna.in/details/5972370915"
     },
     {
+      "id": "5971863780",
+      "title": "Sr Analyst Performance & Insights",
+      "company": "Target",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-19",
+      "url": "https://www.adzuna.in/details/5971863780"
+    },
+    {
+      "id": "5970540866",
+      "title": "Senior Analyst, Analytics & Insights - Programmatic",
+      "company": "Zeta Global",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-18",
+      "url": "https://www.adzuna.in/details/5970540866"
+    },
+    {
       "id": "5970531286",
       "title": "Senior Data Analyst",
       "company": "Noora Health",
       "location": "Indiranagar, Bangalore",
       "posted": "2026-11-18",
       "url": "https://www.adzuna.in/details/5970531286"
+    },
+    {
+      "id": "5970521178",
+      "title": "Senior Product Analyst",
+      "company": "MiQ",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-18",
+      "url": "https://www.adzuna.in/details/5970521178"
     },
     {
       "id": "5969568911",
@@ -644,6 +720,14 @@
       "url": "https://www.adzuna.in/details/5967974292"
     },
     {
+      "id": "5967963685",
+      "title": "Senior Analyst, Pricing Analytics",
+      "company": "Lowe's Home Centers",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-16",
+      "url": "https://www.adzuna.in/details/5967963685"
+    },
+    {
       "id": "5966103129",
       "title": "Analyst Planview Platform Data & Reporting",
       "company": "Magna International",
@@ -652,12 +736,20 @@
       "url": "https://www.adzuna.in/details/5966103129"
     },
     {
-      "id": "5965395340",
-      "title": "Sr. Data Research Analyst II",
-      "company": "RELX INC",
+      "id": "5966081978",
+      "title": "Sr Data Analytics Supervisor",
+      "company": "Honeywell",
       "location": "Bangalore, Karnataka",
       "posted": "2026-11-14",
-      "url": "https://www.adzuna.in/details/5965395340"
+      "url": "https://www.adzuna.in/details/5966081978"
+    },
+    {
+      "id": "5965394093",
+      "title": "Sr Data Analytics Supervisor",
+      "company": "Honeywell Technologies",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-14",
+      "url": "https://www.adzuna.in/details/5965394093"
     },
     {
       "id": "5964782207",

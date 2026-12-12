@@ -2,53 +2,53 @@
   "role": "Registered Nurse",
   "location": "Ohio, United States",
   "market": "us",
-  "generated_at": "2026-12-12T07:08:18.713618Z",
-  "summary": "Ohio's Registered Nurse market is active and employer-concentrated: 258 relevant postings appeared in the last 30 days, with 120 (47%) posted in the last 7 days and a median posting age of 7.9 days. Pay disclosure is low at 31%, but disclosed pay is strong (median USD 110,000; middle 50% USD 99,000 to USD 127,000). Employers most often cite acute care, medical-surgical, emergency nursing, patient assessment and telemetry skills, though many ads omit skill, seniority and work-mode detail.",
+  "generated_at": "2026-12-12T20:28:51.044219Z",
+  "summary": "Demand for Registered Nurses in Ohio is active: 204 relevant postings were found in the last 30 days, and 88 (43%) were posted in the last 7 days, though hiring is concentrated among a few employers. Only 36% of postings disclose pay; the disclosed median is USD 111,000 (middle 50% USD 98,000 to USD 127,000). Employers' most visible skills are Medical-Surgical Nursing, Care Coordination, and dialysis/renal care.",
   "outlook": {
-    "rating": "Competitive",
-    "reason": "258 postings from 26 employers, with 47% posted in the last 7 days and a median age of 7.9 days, show strong recent demand; low pay disclosure (31%) and broad disclosed pay (USD 62,000 to USD 201,000) mean ad quality and salary positioning matter."
+    "rating": "Hard to fill",
+    "reason": "OhioHealth alone has 83 postings (41%)—bulk hiring by one employer—and disclosed median pay is USD 111,000, with 88 (43%) of postings in the last 7 days."
   },
   "insights": [
     {
-      "statement": "Hiring is active and fresh: 120 of 258 postings (47%) appeared in the last 7 days, and median posting age is 7.9 days.",
+      "statement": "Demand is active and recent: 204 relevant postings were found in the last 30 days, 88 (43%) were posted in the last 7 days, and the median posting age is 10.3 days.",
       "basis": "recency",
-      "postings": 258,
+      "postings": 204,
       "confidence": "High"
     },
     {
-      "statement": "Demand is concentrated among a few large employers: 26 distinct employers posted, but the top 3 hold 164 postings (64%), led by OhioHealth at 96 (37%), MetroHealth at 34 (13%) and TotalMed RN at 34 (13%).",
+      "statement": "Hiring is concentrated among a few employers: 21 distinct employers account for the postings, and the top 3 hold 144 postings (71%)—OhioHealth alone has 83 (41%), TotalMed RN 34 (17%), and Skyline Med Staff Nursing 27 (13%).",
       "basis": "employers",
-      "postings": 258,
+      "postings": 204,
       "confidence": "High"
     },
     {
-      "statement": "Pay disclosure is low: only 79 of 258 postings (31%) disclose pay, while 179 postings carry only an Adzuna salary estimate.",
+      "statement": "Pay is strong where disclosed but rarely shown: only 74 of 204 postings (36%) disclose pay; disclosed figures show a median of USD 111,000, a middle 50% of USD 98,000 to USD 127,000, and a range of USD 62,000 to USD 201,000. 130 postings carried only an Adzuna salary estimate.",
       "basis": "pay_disclosure",
-      "postings": 258,
+      "postings": 74,
       "confidence": "High"
     },
     {
-      "statement": "Where pay is disclosed it is competitive but broad: median USD 110,000, middle 50% USD 99,000 to USD 127,000, and range USD 62,000 to USD 201,000.",
-      "basis": "salary",
-      "postings": 79,
-      "confidence": "High"
-    },
-    {
-      "statement": "Skill mentions are fragmented and clinical: only 173 of 258 postings name any specific skill; Acute Care leads at 32 postings (12%), followed by Medical-surgical nursing at 23 (9%) and Emergency Nursing at 19 (7%).",
+      "statement": "The skill signal is broad and partly hidden: only 143 of 204 postings name any specific skill. Medical-Surgical Nursing appears in 23 postings (11%), Care Coordination in 15 (7%), and a dialysis/renal cluster follows—Dialysis 13 (6%), Outpatient Care 13 (6%), Hemodialysis 12 (6%), End-stage renal disease 12 (6%), and Chronic kidney disease 12 (6%).",
       "basis": "skills",
-      "postings": 173,
+      "postings": 143,
       "confidence": "High"
     },
     {
-      "statement": "Seniority is largely unspecified: 235 of 258 postings (91%) do not state seniority; only 16 (6%) are junior and 7 (3%) are mid-level.",
+      "statement": "Seniority is largely unstated: 180 of 204 postings (88%) do not state seniority, compared with 16 junior (8%) and 8 mid (4%).",
       "basis": "seniority",
-      "postings": 258,
+      "postings": 204,
       "confidence": "High"
     },
     {
-      "statement": "Work mode is almost never stated: 243 of 258 postings (94%) do not state work mode; only 15 (6%) say onsite.",
+      "statement": "Work mode is unspecified across the board: 204 of 204 postings (100%) do not state a work mode.",
       "basis": "work_mode",
-      "postings": 258,
+      "postings": 204,
+      "confidence": "High"
+    },
+    {
+      "statement": "Contract type is mostly unspecified: only 28 postings (14%) specify full_time and 1 (0%) part_time.",
+      "basis": "contract",
+      "postings": 204,
       "confidence": "High"
     }
   ],
@@ -57,145 +57,145 @@
     "salary_band": {
       "currency": "USD",
       "period": "year",
-      "low": 98812.0,
-      "median": 110344.0,
-      "high": 126698.0,
-      "postings": 79,
+      "low": 97851.0,
+      "median": 111046.0,
+      "high": 126945.0,
+      "postings": 74,
       "confidence": "High"
     },
     "lead_skills": [
-      "Acute Care",
-      "Medical-surgical nursing",
-      "Emergency Nursing",
-      "Patient assessment",
-      "Telemetry",
-      "Dialysis"
+      "Medical-Surgical Nursing",
+      "Care Coordination",
+      "Dialysis",
+      "Outpatient Care",
+      "Hemodialysis",
+      "Chronic kidney disease"
     ]
   },
   "stats": {
     "market": "us",
-    "fetched": 262,
-    "relevant": 258,
-    "analysed": 258,
-    "median_age_days": 7.9,
-    "posted_last_7_days": 120,
-    "posted_last_30_days": 258,
-    "distinct_employers": 26,
+    "fetched": 211,
+    "relevant": 204,
+    "analysed": 204,
+    "median_age_days": 10.3,
+    "posted_last_7_days": 88,
+    "posted_last_30_days": 204,
+    "distinct_employers": 21,
     "top_employers": [
       {
         "name": "OhioHealth",
-        "count": 96,
-        "share": 0.372
-      },
-      {
-        "name": "MetroHealth",
-        "count": 34,
-        "share": 0.132
+        "count": 83,
+        "share": 0.407
       },
       {
         "name": "TotalMed RN",
         "count": 34,
-        "share": 0.132
+        "share": 0.167
       },
       {
         "name": "Skyline Med Staff Nursing",
         "count": 27,
-        "share": 0.105
+        "share": 0.132
       },
       {
         "name": "DAVITA",
         "count": 13,
-        "share": 0.05
+        "share": 0.064
       },
       {
         "name": "Otterbein SeniorLife",
         "count": 9,
-        "share": 0.035
+        "share": 0.044
       },
       {
         "name": "Aultman Health Foundation",
         "count": 7,
-        "share": 0.027
+        "share": 0.034
       },
       {
         "name": "University of Toledo",
         "count": 7,
-        "share": 0.027
+        "share": 0.034
       },
       {
         "name": "Fisher-Titus Health",
         "count": 4,
-        "share": 0.016
+        "share": 0.02
       },
       {
-        "name": "Shiftkey",
+        "name": "MetroHealth",
         "count": 3,
-        "share": 0.012
+        "share": 0.015
+      },
+      {
+        "name": "LMHS Careers",
+        "count": 3,
+        "share": 0.015
       }
     ],
     "top_titles": [
       {
-        "name": "Registered Nurse-Parma IP",
-        "count": 20,
-        "share": 0.078
-      },
-      {
         "name": "Registered Nurse",
-        "count": 16,
-        "share": 0.062
-      },
-      {
-        "name": "Registered Nurse - Medical Surgical",
-        "count": 6,
-        "share": 0.023
-      },
-      {
-        "name": "Registered Nurse (RN) - Med",
-        "count": 4,
-        "share": 0.016
-      },
-      {
-        "name": "Registered Nurse - Medical Surgical Unit",
-        "count": 4,
-        "share": 0.016
-      },
-      {
-        "name": "Registered Nurse (RN)",
-        "count": 3,
-        "share": 0.012
+        "count": 12,
+        "share": 0.059
       },
       {
         "name": "Registered Nurses RN",
         "count": 2,
-        "share": 0.008
+        "share": 0.01
       },
       {
         "name": "Registered Nurse RN",
         "count": 2,
-        "share": 0.008
+        "share": 0.01
       },
       {
         "name": "Registered Nurse RN - Universal Hospice",
         "count": 2,
-        "share": 0.008
+        "share": 0.01
       },
       {
         "name": "Staff RN",
         "count": 2,
-        "share": 0.008
+        "share": 0.01
+      },
+      {
+        "name": "OR Staff RN",
+        "count": 2,
+        "share": 0.01
+      },
+      {
+        "name": "STAFF NURSE - OPERATING ROOM",
+        "count": 2,
+        "share": 0.01
+      },
+      {
+        "name": "Hospice Case Manager - Staff Nurse",
+        "count": 2,
+        "share": 0.01
+      },
+      {
+        "name": "Travel ICU RN - $2,185 per week",
+        "count": 2,
+        "share": 0.01
+      },
+      {
+        "name": "Travel Med Surg Telemetry RN - $2,307 per week",
+        "count": 2,
+        "share": 0.01
       }
     ],
     "salary": {
       "currency": "USD",
       "period": "year",
-      "disclosed": 79,
-      "disclosure_share": 0.306,
-      "predicted_excluded": 179,
+      "disclosed": 74,
+      "disclosure_share": 0.363,
+      "predicted_excluded": 130,
       "converted_hourly": 0,
       "converted_monthly": 0,
-      "p25": 98812.0,
-      "median": 110344.0,
-      "p75": 126698.0,
+      "p25": 97851.0,
+      "median": 111046.0,
+      "p75": 126945.0,
       "minimum": 62400.0,
       "maximum": 200512.0,
       "evidence_ids": [
@@ -272,12 +272,7 @@
         "5994331498",
         "5986859480",
         "5969427993",
-        "5990350431",
-        "5984048628",
-        "5984559781",
-        "5984815025",
-        "5984802410",
-        "5984652388"
+        "5990350431"
       ],
       "converted_from": null,
       "fx_rate": null,
@@ -285,111 +280,105 @@
     },
     "skills": [
       {
-        "name": "Acute Care",
-        "count": 32,
-        "share": 0.124
-      },
-      {
-        "name": "Medical-surgical nursing",
+        "name": "Medical-Surgical Nursing",
         "count": 23,
-        "share": 0.089
+        "share": 0.113
       },
       {
-        "name": "Emergency Nursing",
-        "count": 19,
+        "name": "Care Coordination",
+        "count": 15,
         "share": 0.074
       },
       {
-        "name": "Patient assessment",
-        "count": 15,
-        "share": 0.058
-      },
-      {
-        "name": "Telemetry",
-        "count": 13,
-        "share": 0.05
-      },
-      {
         "name": "Dialysis",
-        "count": 12,
-        "share": 0.047
+        "count": 13,
+        "share": 0.064
       },
       {
-        "name": "Renal care",
-        "count": 12,
-        "share": 0.047
+        "name": "Outpatient Care",
+        "count": 13,
+        "share": 0.064
       },
       {
-        "name": "Chronic kidney disease",
+        "name": "Hemodialysis",
         "count": 12,
-        "share": 0.047
+        "share": 0.059
       },
       {
         "name": "End-stage renal disease",
         "count": 12,
-        "share": 0.047
+        "share": 0.059
+      },
+      {
+        "name": "Chronic kidney disease",
+        "count": 12,
+        "share": 0.059
+      },
+      {
+        "name": "Emergency Nursing",
+        "count": 10,
+        "share": 0.049
+      },
+      {
+        "name": "Acute Care",
+        "count": 10,
+        "share": 0.049
+      },
+      {
+        "name": "Emergency department nursing",
+        "count": 10,
+        "share": 0.049
       },
       {
         "name": "Critical Care Nursing",
-        "count": 12,
-        "share": 0.047
+        "count": 10,
+        "share": 0.049
       },
       {
-        "name": "Emergency Department",
-        "count": 11,
-        "share": 0.043
+        "name": "Patient Assessment",
+        "count": 9,
+        "share": 0.044
       },
       {
-        "name": "Acute care experience",
+        "name": "Hospice care",
         "count": 8,
-        "share": 0.031
+        "share": 0.039
       },
       {
-        "name": "Medication Administration",
+        "name": "Age-specific care",
         "count": 7,
-        "share": 0.027
+        "share": 0.034
       },
       {
-        "name": "Operating Room nursing",
+        "name": "Progressive Care Nursing",
         "count": 7,
-        "share": 0.027
-      },
-      {
-        "name": "Delegation and supervision",
-        "count": 7,
-        "share": 0.027
+        "share": 0.034
       }
     ],
-    "skills_named": 173,
+    "skills_named": 143,
     "seniority_mix": [
       {
         "name": "junior",
         "count": 16,
-        "share": 0.062
+        "share": 0.078
       },
       {
         "name": "mid",
-        "count": 7,
-        "share": 0.027
+        "count": 8,
+        "share": 0.039
       }
     ],
-    "work_mode_mix": [
-      {
-        "name": "onsite",
-        "count": 15,
-        "share": 0.058
-      }
-    ],
+    "work_mode_mix": [],
     "contract_mix": [
       {
         "name": "full_time",
-        "count": 30,
-        "share": 0.116
+        "count": 28,
+        "share": 0.137
       },
       {
         "name": "part_time",
         "count": 1,
-        "share": 0.004
+        "share": 0.005
       }
     ]
   },
@@ -401,23 +390,22 @@
       }
     ],
     "assumptions": [
-      "Search the entire state of Ohio, not a specific metro area."
+      "The whole state of Ohio should be researched, as clarified by the user."
     ],
     "searches": [
-      "'Registered Nurse' in Ohio (us), page 1: 50 returned, 46 new",
-      "'RN' in Ohio (us), page 1: 50 returned, 45 new",
-      "'Staff Nurse' in Ohio (us), page 1: 50 returned, 50 new",
-      "'Staff Nurse' in Ohio (us), page 2: 50 returned, 47 new",
-      "'Registered Nurse' in Ohio (us), page 2: 50 returned, 39 new",
-      "'RN' in Ohio (us), page 2: 50 returned, 35 new"
+      "'Registered Nurse' in Ohio (us), page 1: 50 returned, 33 new",
+      "'RN' in Ohio (us), page 1: 50 returned, 41 new",
+      "'Staff Nurse' in Ohio (us), page 1: 50 returned, 49 new",
+      "'RN' in Ohio (us), page 2: 50 returned, 41 new",
+      "'Staff Nurse' in Ohio (us), page 2: 50 returned, 47 new"
     ],
     "broadened_searches": 0,
-    "postings_fetched": 262,
-    "postings_relevant": 258,
-    "postings_analysed": 258,
+    "postings_fetched": 211,
+    "postings_relevant": 204,
+    "postings_analysed": 204,
     "notes": [
-      "179 postings had only an Adzuna salary estimate and were left out of pay figures.",
-      "Skills are read from short posting snippets (about 500 characters); 173 of 258 analysed postings name a specific skill, so skill shares are lower bounds.",
+      "130 postings had only an Adzuna salary estimate and were left out of pay figures.",
+      "Skills are read from short posting snippets (about 500 characters); 143 of 204 analysed postings name a specific skill, so skill shares are lower bounds.",
       "Job postings measure employer demand only; without candidate-supply data the hiring outlook is a demand-side estimate."
     ]
   },
@@ -455,108 +443,12 @@
       "url": "https://www.adzuna.com/land/ad/5999938186?se=9Gg0QvL18RGj6o5JssM-ew&v=FD595B6B15FD8F2FE07B892E468D7071925FE99F"
     },
     {
-      "id": "5999842801",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Rocky River, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999842801?se=OIwzsPr18RGzgIA4ZOf65g&v=9D5FA48BF6C36683E2D57C4290A5B30DEB5E206D"
-    },
-    {
-      "id": "5999428912",
-      "title": "Registered Nurse - Medical Surgical Unit",
-      "company": "MetroHealth",
-      "location": "Bratenahl, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999428912?se=OIwzsPr18RGzgIA4ZOf65g&v=550FAC8BEA7834F501E33331B984A7082CE7E07D"
-    },
-    {
-      "id": "5999425875",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Newburgh Heights, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999425875?se=OIwzsPr18RGzgIA4ZOf65g&v=E5902A482934D7CB69C6151C7412A901214D1F62"
-    },
-    {
       "id": "5999238487",
       "title": "Staff Nurse - 4 West (Days)",
       "company": "LMHS Careers",
       "location": "Newark, Licking County",
       "posted": "2026-12-11",
       "url": "https://www.adzuna.com/details/5999238487"
-    },
-    {
-      "id": "5999025752",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "North Royalton, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999025752?se=OIwzsPr18RGzgIA4ZOf65g&v=63A5BCA464C626C1EA7206886E65DEB374DAD1F7"
-    },
-    {
-      "id": "5999025717",
-      "title": "Registered Nurse (RN) - Med",
-      "company": "MetroHealth",
-      "location": "Bratenahl, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999025717?se=9Gg0QvL18RGj6o5JssM-ew&v=0D66A110A330B33066D3FCA26175C7FE00E83645"
-    },
-    {
-      "id": "5999025721",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Garfield Heights, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999025721?se=OIwzsPr18RGzgIA4ZOf65g&v=1B6D3956184C09F9033A6D401FEDE74D80B195D5"
-    },
-    {
-      "id": "5999025411",
-      "title": "Registered Nurse - Medical Surgical",
-      "company": "MetroHealth",
-      "location": "Cuyahoga Heights, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999025411?se=9Gg0QvL18RGj6o5JssM-ew&v=BCAF2C4793F4E00679EF9312CE3BC83E6B154655"
-    },
-    {
-      "id": "5999025414",
-      "title": "Registered Nurse (RN) - Med",
-      "company": "MetroHealth",
-      "location": "Plain City, Madison County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999025414?se=9Gg0QvL18RGj6o5JssM-ew&v=C491BEBDA07B2F2048CCFCDC542192ABB45D7BF4"
-    },
-    {
-      "id": "5999025001",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Glendale, Hamilton County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999025001?se=OIwzsPr18RGzgIA4ZOf65g&v=3FEC2C0BC64CB499AB74BBD0506B8DCDFD222E08"
-    },
-    {
-      "id": "5999024959",
-      "title": "Registered Nurse - Medical Surgical",
-      "company": "MetroHealth",
-      "location": "Newburgh Heights, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999024959?se=9Gg0QvL18RGj6o5JssM-ew&v=BFA1A3F57412797CE9F1FCEEA8005CDF612A909C"
-    },
-    {
-      "id": "5999024956",
-      "title": "Registered Nurse - Medical Surgical Unit",
-      "company": "MetroHealth",
-      "location": "Maple Heights, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999024956?se=OIwzsPr18RGzgIA4ZOf65g&v=0300BBC2D9425194232A6A88E7FC9CEC4E6CD312"
-    },
-    {
-      "id": "5999024535",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Broadview Heights, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999024535?se=OIwzsPr18RGzgIA4ZOf65g&v=359244AC2BC73D103A1A6689FC8A2238E6347D4B"
     },
     {
       "id": "5999023921",
@@ -567,54 +459,6 @@
       "url": "https://www.adzuna.com/land/ad/5999023921?se=9Gg0QvL18RGj6o5JssM-ew&v=56FD78FF3E3A44B76D1FF0A70D6A912533020AFA"
     },
     {
-      "id": "5999023923",
-      "title": "Registered Nurse - Medical Surgical",
-      "company": "MetroHealth",
-      "location": "Parma Heights, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999023923?se=9Gg0QvL18RGj6o5JssM-ew&v=47638E204E926EE92F6DB3EA88C37217B5E1B19D"
-    },
-    {
-      "id": "5999023920",
-      "title": "Registered Nurse - Medical Surgical Unit",
-      "company": "MetroHealth",
-      "location": "University Heights, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999023920?se=OIwzsPr18RGzgIA4ZOf65g&v=3225045C1997028AC95494E1D9B42F0F77077CE5"
-    },
-    {
-      "id": "5999023778",
-      "title": "Registered Nurse (RN) - Med",
-      "company": "MetroHealth",
-      "location": "Lakewood, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999023778?se=9Gg0QvL18RGj6o5JssM-ew&v=1708F1968C80B1163D1B6F135331499C61D42C03"
-    },
-    {
-      "id": "5999023781",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Olmsted Falls, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999023781?se=OIwzsPr18RGzgIA4ZOf65g&v=B6D9771AA8FE71C7D5D2640E1E37FA5FE2A79974"
-    },
-    {
-      "id": "5999023312",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Brecksville, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999023312?se=OIwzsPr18RGzgIA4ZOf65g&v=A687D3F5A52CAC2068235CA8C1005912C4E40F65"
-    },
-    {
-      "id": "5999022754",
-      "title": "Registered Nurse - Medical Surgical Unit",
-      "company": "MetroHealth",
-      "location": "Shaker Heights, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999022754?se=OIwzsPr18RGzgIA4ZOf65g&v=315BEB6F38FAA72FFD3E3F9C307029F029A1175E"
-    },
-    {
       "id": "5999022559",
       "title": "Registered Nurse - Medical Surgical",
       "company": "MetroHealth",
@@ -623,116 +467,12 @@
       "url": "https://www.adzuna.com/land/ad/5999022559?se=9Gg0QvL18RGj6o5JssM-ew&v=8835FCB7F5957AD5949BF808BB7233FD0C6791DD"
     },
     {
-      "id": "5999022511",
-      "title": "Registered Nurse - Medical Surgical",
-      "company": "MetroHealth",
-      "location": "Linndale, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999022511?se=9Gg0QvL18RGj6o5JssM-ew&v=6F30A6D3601A3EDDF3FCA4A10FD16B91C6E5FC12"
-    },
-    {
-      "id": "5999022256",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Bedford, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999022256?se=OIwzsPr18RGzgIA4ZOf65g&v=CDC162284B0AB86F3B95D0513EF2DB2E6E9B0853"
-    },
-    {
-      "id": "5999021862",
-      "title": "Registered Nurse - Medical Surgical",
-      "company": "MetroHealth",
-      "location": "Independence, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999021862?se=9Gg0QvL18RGj6o5JssM-ew&v=62D427E2238824AB15A65BE5550C4F1B7669BAC0"
-    },
-    {
-      "id": "5999019930",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Cuyahoga Heights, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999019930?se=OIwzsPr18RGzgIA4ZOf65g&v=45978BD9C257941C34270714D0DC08B04043B81B"
-    },
-    {
-      "id": "5999019543",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Seven Hills, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999019543?se=OIwzsPr18RGzgIA4ZOf65g&v=D478B7B6414E5444451CF1E3D87732B895A591BF"
-    },
-    {
-      "id": "5999018796",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Fairview Park, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999018796?se=9Gg0QvL18RGj6o5JssM-ew&v=7DE249C7928A67E8435A2F749E15D74A658CA2C9"
-    },
-    {
-      "id": "5999015961",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Middleburg Heights, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999015961?se=OIwzsPr18RGzgIA4ZOf65g&v=4697AD6B296E65F32A8636EFEA60E0F7742F6FA3"
-    },
-    {
-      "id": "5999015415",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Plain City, Madison County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999015415?se=9Gg0QvL18RGj6o5JssM-ew&v=DBB70CCCA46508E59D1D6DF428B614C0C1B605B2"
-    },
-    {
-      "id": "5999015343",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Berea, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999015343?se=OIwzsPr18RGzgIA4ZOf65g&v=836E8F222735067D543177D9A3593D02BDB3E572"
-    },
-    {
-      "id": "5999014407",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Parma, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999014407?se=OIwzsPr18RGzgIA4ZOf65g&v=37888E04E6C9DA892FF9160B83CF22E5C990B36F"
-    },
-    {
       "id": "5999013981",
       "title": "Registered Nurse-Parma IP",
       "company": "MetroHealth",
       "location": "Independence, Cuyahoga County",
       "posted": "2026-12-11",
       "url": "https://www.adzuna.com/land/ad/5999013981?se=9Gg0QvL18RGj6o5JssM-ew&v=2297D20288A74EE5956F7D9C5610948B34E27590"
-    },
-    {
-      "id": "5999010555",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Brooklyn Heights, Cuyahoga County",
-      "posted": "2026-12-11",
-      "url": "https://www.adzuna.com/land/ad/5999010555?se=9Gg0QvL18RGj6o5JssM-ew&v=4EC812BFCD266F2EA30AC0C80A704DECFF1168F0"
-    },
-    {
-      "id": "5999003654",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Maple Heights, Cuyahoga County",
-      "posted": "2026-12-10",
-      "url": "https://www.adzuna.com/land/ad/5999003654?se=9Gg0QvL18RGj6o5JssM-ew&v=BFAC667E347032642EB7DB4ACBAAF2BEC8B9C28D"
-    },
-    {
-      "id": "5999002168",
-      "title": "Registered Nurse-Parma IP",
-      "company": "MetroHealth",
-      "location": "Lakewood, Cuyahoga County",
-      "posted": "2026-12-10",
-      "url": "https://www.adzuna.com/land/ad/5999002168?se=9Gg0QvL18RGj6o5JssM-ew&v=718D55EC4C3FE1DD89343EBDBBBF9FE50CB0C7D7"
     },
     {
       "id": "5998975945",
@@ -796,7 +536,7 @@
       "company": "OhioHealth",
       "location": "Marion, Marion County",
       "posted": "2026-12-10",
-      "url": "https://www.adzuna.com/land/ad/5998479197?se=OIwzsPr18RGzgIA4ZOf65g&v=A9C8D1E6FA655DC51DC3F69DF58A4DD6A120995C"
+      "url": "https://www.adzuna.com/land/ad/5998479197?se=1BY5sfr18RGtX7yeciEipw&v=A9C8D1E6FA655DC51DC3F69DF58A4DD6A120995C"
     },
     {
       "id": "5998424303",
@@ -1199,14 +939,6 @@
       "url": "https://www.adzuna.com/land/ad/5995190638?se=fD7sSvL18RGj6o5JssM-ew&v=E2ABF22ADC9257BF5F497E14B164A686DAA565B9"
     },
     {
-      "id": "5995013186",
-      "title": "Staff RN - NICU",
-      "company": "OhioHealth",
-      "location": "Grandview Heights, Franklin County",
-      "posted": "2026-12-08",
-      "url": "https://www.adzuna.com/land/ad/5995013186?se=KrJJRPL18RGJ94TsUReB4g&v=9D7D8329A525D30283E3E3A5CBA1D35959BCB499"
-    },
-    {
       "id": "5994920088",
       "title": "Registered Nurse",
       "company": "DAVITA",
@@ -1407,14 +1139,6 @@
       "url": "https://www.adzuna.com/land/ad/5990664564?se=fD7sSvL18RGj6o5JssM-ew&v=E9E07500D4476C6AB021596D6EE313023A5AAB37"
     },
     {
-      "id": "5990465894",
-      "title": "Staff Nurse - Specialty",
-      "company": "Holzer Health System",
-      "location": "Pomeroy, Meigs County",
-      "posted": "2026-12-04",
-      "url": "https://www.adzuna.com/details/5990465894"
-    },
-    {
       "id": "5990350431",
       "title": "Travel Med Surg Oncology RN - $2,470 per week",
       "company": "TotalMed RN",
@@ -1452,7 +1176,7 @@
       "company": "OhioHealth",
       "location": "Dublin, Franklin County",
       "posted": "2026-12-04",
-      "url": "https://www.adzuna.com/land/ad/5989994710?se=OIwzsPr18RGzgIA4ZOf65g&v=20D43D40ABCD41A13072A2FD251289BB0C67A470"
+      "url": "https://www.adzuna.com/land/ad/5989994710?se=1BY5sfr18RGtX7yeciEipw&v=20D43D40ABCD41A13072A2FD251289BB0C67A470"
     },
     {
       "id": "5989269107",
@@ -1527,22 +1251,6 @@
       "url": "https://www.adzuna.com/details/5986068039"
     },
     {
-      "id": "5985427750",
-      "title": "Registered Nurse (RN)",
-      "company": "Brickyard Healthcare",
-      "location": "Waterford, Washington County",
-      "posted": "2026-12-01",
-      "url": "https://www.adzuna.com/land/ad/5985427750?se=9Gg0QvL18RGj6o5JssM-ew&v=DF9DA6095CF56F92FCCC881E6AD0A1FFAFC3339E"
-    },
-    {
-      "id": "5985416921",
-      "title": "Weekend Registered Nurse (RN)",
-      "company": "Brickyard Healthcare",
-      "location": "Waterford, Washington County",
-      "posted": "2026-12-01",
-      "url": "https://www.adzuna.com/land/ad/5985416921?se=9Gg0QvL18RGj6o5JssM-ew&v=30460B18CCC86A0D55F0D3D64C69980117CE5194"
-    },
-    {
       "id": "5985354053",
       "title": "Travel CVOR RN - $2,451 per week",
       "company": "TotalMed RN",
@@ -1575,44 +1283,12 @@
       "url": "https://www.adzuna.com/land/ad/5985075511?se=fD7sSvL18RGj6o5JssM-ew&v=F458622FD295710A03BD80D5255C5B1B330B60C3"
     },
     {
-      "id": "5984815025",
-      "title": "Registered Nurse",
-      "company": "Kettering Health Network",
-      "location": "Miamisburg, Montgomery County",
-      "posted": "2026-12-01",
-      "url": "https://www.adzuna.com/land/ad/5984815025?se=OIwzsPr18RGzgIA4ZOf65g&v=AF85E399AAA41F2E166AEB95E370B33EFABE022D"
-    },
-    {
-      "id": "5984802410",
-      "title": "Registered Nurse",
-      "company": "Kettering Health Network",
-      "location": "Riverside, Greene County",
-      "posted": "2026-12-01",
-      "url": "https://www.adzuna.com/land/ad/5984802410?se=OIwzsPr18RGzgIA4ZOf65g&v=4C8098AE83F438EB2793DE18E233D04B6528BCA4"
-    },
-    {
       "id": "5984730464",
       "title": "Registered Nurse",
       "company": "Shiftkey",
       "location": "Lucasville, Scioto County",
       "posted": "2026-12-01",
       "url": "https://www.adzuna.com/land/ad/5984730464?se=9Gg0QvL18RGj6o5JssM-ew&v=1B47241302A33FD2A70629939753D8A2F756281C"
-    },
-    {
-      "id": "5984652388",
-      "title": "Registered Nurse (RN)",
-      "company": "Shiftkey",
-      "location": "Lucasville, Scioto County",
-      "posted": "2026-12-01",
-      "url": "https://www.adzuna.com/land/ad/5984652388?se=OIwzsPr18RGzgIA4ZOf65g&v=8C9CD82E75FC988001FC9AE68E3285B6EAE63E34"
-    },
-    {
-      "id": "5984559781",
-      "title": "Registered Nurse",
-      "company": "Kettering Health Network",
-      "location": "Centerville, Montgomery County",
-      "posted": "2026-12-01",
-      "url": "https://www.adzuna.com/land/ad/5984559781?se=OIwzsPr18RGzgIA4ZOf65g&v=A63BB668A4148CA6AF8F33219358E5E1809DDA90"
     },
     {
       "id": "5984275142",
@@ -1629,22 +1305,6 @@
       "location": "Ashtabula, Ashtabula County",
       "posted": "2026-12-01",
       "url": "https://www.adzuna.com/land/ad/5984271548?se=9Gg0QvL18RGj6o5JssM-ew&v=6A9C5517E1CD1BEC0470B21792E84F959D4888A7"
-    },
-    {
-      "id": "5984050426",
-      "title": "OR Registered Nurse Full Time",
-      "company": "SP MANAGEMENT SERVICES INC-7V4WB",
-      "location": "Mayfield Heights, Cuyahoga County",
-      "posted": "2026-12-01",
-      "url": "https://www.adzuna.com/land/ad/5984050426?se=OIwzsPr18RGzgIA4ZOf65g&v=322875E69739D4AF057F72143883E35F3EE31989"
-    },
-    {
-      "id": "5984048628",
-      "title": "Med Surg Registered Nurse (RN)",
-      "company": "Amergis",
-      "location": "Mt Auburn, Hamilton County",
-      "posted": "2026-12-01",
-      "url": "https://www.adzuna.com/land/ad/5984048628?se=OIwzsPr18RGzgIA4ZOf65g&v=CCB973EAE522BA41287AA0E54BF05849C0FB8C73"
     },
     {
       "id": "5983813862",
@@ -1839,14 +1499,6 @@
       "url": "https://www.adzuna.com/land/ad/5974990535?se=xI56R_L18RGtX7yeciEipw&v=8077BDB3A406E8551D7D4B08408F6FB248A7BB7B"
     },
     {
-      "id": "5974884352",
-      "title": "Registered Nurse",
-      "company": "Encompass Health Rehabilitation Hospital of Parkersburg",
-      "location": "Bremen, Fairfield County",
-      "posted": "2026-11-22",
-      "url": "https://www.adzuna.com/land/ad/5974884352?se=9Gg0QvL18RGj6o5JssM-ew&v=7E778F768CEEE30C1CA2053FF41531E0DFABC463"
-    },
-    {
       "id": "5973524382",
       "title": "Staff Nurse (Acute) - RN",
       "company": "Holzer Health System",
@@ -1972,7 +1624,7 @@
       "company": "OhioHealth",
       "location": "Grandview Heights, Franklin County",
       "posted": "2026-11-17",
-      "url": "https://www.adzuna.com/land/ad/5969397939?se=OIwzsPr18RGzgIA4ZOf65g&v=21D39489E218882146B0C1224518B0E171F8220B"
+      "url": "https://www.adzuna.com/land/ad/5969397939?se=1BY5sfr18RGtX7yeciEipw&v=21D39489E218882146B0C1224518B0E171F8220B"
     },
     {
       "id": "5969293376",
@@ -2015,36 +1667,12 @@
       "url": "https://www.adzuna.com/land/ad/5969293322?se=KrJJRPL18RGJ94TsUReB4g&v=36EAB2DA0DE8461DFA61C75CD5FF94ED54986011"
     },
     {
-      "id": "5969293341",
-      "title": "Staff RN, ICU/ Intermediate, Part-time Casual",
-      "company": "OhioHealth",
-      "location": "Cambridge, Guernsey County",
-      "posted": "2026-11-17",
-      "url": "https://www.adzuna.com/land/ad/5969293341?se=OIwzsPr18RGzgIA4ZOf65g&v=1618AA9AE7C88F98B21376F762B75A0852198596"
-    },
-    {
-      "id": "5969293326",
-      "title": "ICU/ Intermediate Staff RN - Full-Time/ Night Shift",
-      "company": "OhioHealth",
-      "location": "Cambridge, Guernsey County",
-      "posted": "2026-11-17",
-      "url": "https://www.adzuna.com/land/ad/5969293326?se=OIwzsPr18RGzgIA4ZOf65g&v=0C5DD66D23133A551647848650723F133C6D36F7"
-    },
-    {
-      "id": "5969293315",
-      "title": "Staff RN -ICU/ Intermediate Full-Time, Night Shift (Variable)",
-      "company": "OhioHealth",
-      "location": "Cambridge, Guernsey County",
-      "posted": "2026-11-17",
-      "url": "https://www.adzuna.com/land/ad/5969293315?se=OIwzsPr18RGzgIA4ZOf65g&v=A29FD78A796BC3EB7B4C923153D5A64009F1B786"
-    },
-    {
       "id": "5969293316",
       "title": "Staff RN - Observation, Part-time Nights",
       "company": "OhioHealth",
       "location": "New Rome, Franklin County",
       "posted": "2026-11-17",
-      "url": "https://www.adzuna.com/land/ad/5969293316?se=OIwzsPr18RGzgIA4ZOf65g&v=731D7902B9CBB22C387C332BC9C740E00C82D33C"
+      "url": "https://www.adzuna.com/land/ad/5969293316?se=1BY5sfr18RGtX7yeciEipw&v=731D7902B9CBB22C387C332BC9C740E00C82D33C"
     },
     {
       "id": "5969293338",
@@ -2087,30 +1715,6 @@
       "url": "https://www.adzuna.com/land/ad/5969293296?se=KrJJRPL18RGJ94TsUReB4g&v=AECA6FA5B7A317C1E49CFCA7CEA7A50360019331"
     },
     {
-      "id": "5969293289",
-      "title": "Staff RN Inpatient C (Southeastern Medical Center)",
-      "company": "OhioHealth",
-      "location": "Cambridge, Guernsey County",
-      "posted": "2026-11-17",
-      "url": "https://www.adzuna.com/land/ad/5969293289?se=OIwzsPr18RGzgIA4ZOf65g&v=4F1C23F6D1E1E50A70FFE8FEA40611A3F04FBB29"
-    },
-    {
-      "id": "5969293284",
-      "title": "Staff RN - Oncology Unit, Nights",
-      "company": "OhioHealth",
-      "location": "Grandview Heights, Franklin County",
-      "posted": "2026-11-17",
-      "url": "https://www.adzuna.com/land/ad/5969293284?se=OIwzsPr18RGzgIA4ZOf65g&v=93A6DAC9408EE31B0618290A7C7A93E2BC24B6B1"
-    },
-    {
-      "id": "5969293303",
-      "title": "RN 7P-7A,Freestanding ED, Canal Winchester",
-      "company": "OhioHealth",
-      "location": "Canal Winchester, Franklin County",
-      "posted": "2026-11-17",
-      "url": "https://www.adzuna.com/land/ad/5969293303?se=OIwzsPr18RGzgIA4ZOf65g&v=C13A6E5E65DDB4F9F21AC58392F449FE18E02142"
-    },
-    {
       "id": "5969293308",
       "title": "Staff RN (Casual) - Radiation Oncology - Mansfield",
       "company": "OhioHealth",
@@ -2143,14 +1747,6 @@
       "url": "https://www.adzuna.com/land/ad/5969293276?se=KrJJRPL18RGJ94TsUReB4g&v=F2BF7D4C26BD268F03782A6964FD5C612ABC8A61"
     },
     {
-      "id": "5969293257",
-      "title": "Staff RN - Labor and Delivery",
-      "company": "OhioHealth",
-      "location": "Grandview Heights, Franklin County",
-      "posted": "2026-11-17",
-      "url": "https://www.adzuna.com/land/ad/5969293257?se=KrJJRPL18RGJ94TsUReB4g&v=D7009CE87E0861B11D6995B3CAF968FB8855D772"
-    },
-    {
       "id": "5969293273",
       "title": "RN- Emergency Department (Marion)",
       "company": "OhioHealth",
@@ -2181,14 +1777,6 @@
       "location": "Grandview Heights, Franklin County",
       "posted": "2026-11-17",
       "url": "https://www.adzuna.com/land/ad/5969293263?se=KrJJRPL18RGJ94TsUReB4g&v=3FDD99DA06A949D4BB67AB7DB435D0519FF6735D"
-    },
-    {
-      "id": "5969293265",
-      "title": "Staff RN, Casual - Intermediate Care Unit (Mansfield)",
-      "company": "OhioHealth",
-      "location": "Mansfield, Richland County",
-      "posted": "2026-11-17",
-      "url": "https://www.adzuna.com/land/ad/5969293265?se=OIwzsPr18RGzgIA4ZOf65g&v=2E80F281C8C00E49CF58E7CC15FA2B252955440E"
     },
     {
       "id": "5969293251",
@@ -2311,20 +1899,20 @@
       "url": "https://www.adzuna.com/land/ad/5969293237?se=KrJJRPL18RGJ94TsUReB4g&v=57FD0DA03C1889375E3CBD98FDBF3444B83CBE26"
     },
     {
-      "id": "5969293248",
-      "title": "Staff RN- Cardiovascular Intermediate, nights, Doctors",
-      "company": "OhioHealth",
-      "location": "New Rome, Franklin County",
-      "posted": "2026-11-17",
-      "url": "https://www.adzuna.com/land/ad/5969293248?se=OIwzsPr18RGzgIA4ZOf65g&v=D7D2298B8EF6EB93CC5C3C3CD2B8995E69912ADC"
-    },
-    {
       "id": "5969293225",
       "title": "Staff RN, Med Surg, 7a-7p",
       "company": "OhioHealth",
       "location": "Cambridge, Guernsey County",
       "posted": "2026-11-17",
       "url": "https://www.adzuna.com/land/ad/5969293225?se=1BY5sfr18RGtX7yeciEipw&v=D8B6546D2F63DB1A69C0ABD5B2BAE564C4028018"
+    },
+    {
+      "id": "5969293248",
+      "title": "Staff RN- Cardiovascular Intermediate, nights, Doctors",
+      "company": "OhioHealth",
+      "location": "New Rome, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293248?se=1BY5sfr18RGtX7yeciEipw&v=D7D2298B8EF6EB93CC5C3C3CD2B8995E69912ADC"
     },
     {
       "id": "5969293221",
@@ -2357,22 +1945,6 @@
       "location": "Van Wert, Van Wert County",
       "posted": "2026-11-17",
       "url": "https://www.adzuna.com/land/ad/5969293212?se=KrJJRPL18RGJ94TsUReB4g&v=B89C52027CBB01AA6670F73A2D8E033D157B6DFA"
-    },
-    {
-      "id": "5969293196",
-      "title": "Staff RN - Med Surg, Nights",
-      "company": "OhioHealth",
-      "location": "Dublin, Franklin County",
-      "posted": "2026-11-17",
-      "url": "https://www.adzuna.com/land/ad/5969293196?se=KrJJRPL18RGJ94TsUReB4g&v=3846D3C889E25F11421108ED4D95B7689514C483"
-    },
-    {
-      "id": "5969293198",
-      "title": "Staff RN - Med Surg (Casual)",
-      "company": "OhioHealth",
-      "location": "Shelby, Richland County",
-      "posted": "2026-11-17",
-      "url": "https://www.adzuna.com/land/ad/5969293198?se=OIwzsPr18RGzgIA4ZOf65g&v=7206F4E3D78C0AF452260415CEEB5C8AE74B87F3"
     },
     {
       "id": "5969293191",
@@ -2423,20 +1995,12 @@
       "url": "https://www.adzuna.com/land/ad/5969293178?se=KrJJRPL18RGJ94TsUReB4g&v=A482439BCCA43869F7486D2965C9DB4952AA406A"
     },
     {
-      "id": "5969293185",
-      "title": "Staff RN - Med Surg",
+      "id": "5969293167",
+      "title": "RN - Med Surg Ortho (Marion)",
       "company": "OhioHealth",
-      "location": "New Rome, Franklin County",
+      "location": "Marion, Marion County",
       "posted": "2026-11-17",
-      "url": "https://www.adzuna.com/land/ad/5969293185?se=KrJJRPL18RGJ94TsUReB4g&v=86C28A133E6C094BD2BFCFC5032757723462FE3F"
-    },
-    {
-      "id": "5969293162",
-      "title": "Staff RN Med Surg, Full-time, 7a-7p (Southeastern Medical Center)",
-      "company": "OhioHealth",
-      "location": "Cambridge, Guernsey County",
-      "posted": "2026-11-17",
-      "url": "https://www.adzuna.com/land/ad/5969293162?se=OIwzsPr18RGzgIA4ZOf65g&v=5DD29A2237317FDB3EBB6F7C68344CA5C7AFE371"
+      "url": "https://www.adzuna.com/land/ad/5969293167?se=1BY5sfr18RGtX7yeciEipw&v=D037B83268E8D5D729F8E5892D8D692FAA4C130F"
     },
     {
       "id": "5969293183",
@@ -2444,15 +2008,7 @@
       "company": "OhioHealth",
       "location": "Grandview Heights, Franklin County",
       "posted": "2026-11-17",
-      "url": "https://www.adzuna.com/land/ad/5969293183?se=OIwzsPr18RGzgIA4ZOf65g&v=29AAB6F8A3927DAC601BD5409B20C5EBFBE18368"
-    },
-    {
-      "id": "5969293167",
-      "title": "RN - Med Surg Ortho (Marion)",
-      "company": "OhioHealth",
-      "location": "Marion, Marion County",
-      "posted": "2026-11-17",
-      "url": "https://www.adzuna.com/land/ad/5969293167?se=1BY5sfr18RGtX7yeciEipw&v=D037B83268E8D5D729F8E5892D8D692FAA4C130F"
+      "url": "https://www.adzuna.com/land/ad/5969293183?se=1BY5sfr18RGtX7yeciEipw&v=29AAB6F8A3927DAC601BD5409B20C5EBFBE18368"
     },
     {
       "id": "5969293172",

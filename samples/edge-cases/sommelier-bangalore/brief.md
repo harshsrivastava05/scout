@@ -2,17 +2,17 @@
 
 *India · 5 relevant postings · generated 2026-12-12*
 
-**Hiring outlook: Favourable.** Modest, concentrated demand: only 5 relevant postings from 3 distinct employers, all posted in the last 30 days, with no disclosed pay.
+**Hiring outlook: Favourable.** Evidence is thin (5 relevant postings), but the modest volume from 3 distinct employers and generalist beverage-management skills point to Favourable.
 
 ## Summary
 
-Sommelier roles in Bangalore currently surface under "Beverage Manager" titles, with only 5 relevant postings in the last 90 days, all from 3 hotel groups and all mid-level. No posting discloses pay. The most requested skills are menu planning (80%) and budget management (60%), followed by a cluster of beverage operations skills at 40% each.
+For a Sommelier brief in Bangalore, the live market is very thin: too few postings matched, so the search was broadened to all of India under Sommelier, Wine Steward, Wine Specialist and Beverage Manager titles. Only 5 relevant postings were found, all advertised as Beverage Manager, and none disclose pay. The skills employers ask for most are menu planning (80%), budget management (60%), and a set of beverage cost, legal compliance and service skills at 40% each.
 
 ## Key numbers
 
 | Metric | Value |
 |---|---|
-| Relevant postings | 5 (of 93 fetched) |
+| Relevant postings | 5 (of 43 fetched) |
 | Distinct employers | 3 |
 | Posted in the last 7 days | 2 (40%) |
 | Postings disclosing pay | 0 (0%) |
@@ -21,19 +21,19 @@ Sommelier roles in Bangalore currently surface under "Beverage Manager" titles, 
 
 | Finding | Confidence | Postings |
 |---|---|---|
-| The market is very thin: only 5 relevant postings emerged from 93 fetched in the 90-day search window. | Low | 5 |
-| Demand is concentrated in premium hotel groups: Marriott Hotels Resorts (2 postings, 40%), Marriott (2, 40%) and Hyatt (1, 20%) account for all 5 postings. | Low | 5 |
-| All 5 postings are recent: 100% appeared in the last 30 days, 40% in the last 7 days, and the median posting age is 11.4 days. | Low | 5 |
-| None of the 5 relevant postings disclose pay, so advertising a salary or range could help the role stand out. | Low | 5 |
-| Menu planning appears in 80% of postings and budget management in 60%; a cluster of operational skills each appears in 40%, including liquor inventory management, beverage cost control, beverage service, bar operations, alcohol licensing and legal compliance, and staff supervision. All 5 analysed postings name specific skills. | Low | 5 |
-| Every posting is mid-level (100%), so this is not an entry-level or senior leadership search. | Low | 5 |
-| Work mode is often unspecified: only 40% of postings state onsite, while 60% do not state a work mode. | Low | 5 |
+| Only 5 relevant postings were found across all of India in the last 90 days, from 3 distinct employers. | Low | 5 |
+| All 5 postings are recent: median posting age is 11.9 days, 2 (40%) were posted in the last 7 days, and 5 (100%) in the last 30 days. | Low | 5 |
+| Hiring is concentrated among a few hotel groups: Marriott Hotels Resorts holds 2 postings (40%), Marriott 2 (40%), and Hyatt 1 (20%). | Low | 5 |
+| None of the 5 relevant postings disclose pay. | Low | 5 |
+| Menu planning appears in 4 of 5 postings (80%) and budget management in 3 (60%); liquor inventory management, beverage cost control, alcohol legal compliance, beverage service, sanitation standards, local market analysis, financial performance management and staff training each appear in 2 (40%). | Low | 5 |
+| All 5 analysed postings are lead-level roles (100%). | Low | 5 |
+| Only 2 postings (40%) are explicitly onsite; the remaining 3 (60%) do not state work mode. | Low | 5 |
 
 ## Recommendations
 
 - **Job title:** Beverage Manager
 - **Salary band:** not enough disclosed pay to recommend one
-- **Lead the job description with:** Menu planning, Budget management, Liquor inventory management, Beverage cost control, Beverage service, Bar operations
+- **Lead the job description with:** Menu planning, Budget management, Liquor inventory management, Beverage cost control, Alcohol legal compliance, Staff training
 
 ## Most requested skills
 
@@ -45,17 +45,14 @@ Share of 5 analysed postings; 5 name a specific skill.
 | Budget management | 3 | 60% |
 | Liquor inventory management | 2 | 40% |
 | Beverage cost control | 2 | 40% |
+| Alcohol legal compliance | 2 | 40% |
 | Beverage service | 2 | 40% |
-| Bar operations | 2 | 40% |
-| Alcohol licensing and legal compliance | 2 | 40% |
-| Staff supervision | 2 | 40% |
 | Sanitation standards | 2 | 40% |
-| Restaurant operations | 2 | 40% |
-| Market analysis | 2 | 40% |
+| Local market analysis | 2 | 40% |
 | Financial performance management | 2 | 40% |
-| Staff training and development | 2 | 40% |
-| Culinary collaboration | 2 | 40% |
-| Beverage operations management | 1 | 20% |
+| Staff training | 2 | 40% |
+| Brand standards compliance | 1 | 20% |
+| Profit centre management | 1 | 20% |
 
 ## Top hiring employers
 
@@ -73,27 +70,25 @@ Share of 5 analysed postings; 5 name a specific skill.
 
 **Assumptions**
 
-- Location 'Bangalore' refers to Bangalore, India (a supported market).
-- No seniority level stated, so all levels will be considered.
-- No work mode stated, so on-site, hybrid, and remote postings will all be considered.
+- Seniority was not stated; all levels (junior to head sommelier) will be considered.
+- Work mode was not stated; assumed on-site, which is typical for sommelier roles in hospitality.
 
 **Data**
 
-- 93 postings fetched, 5 relevant, 5 analysed for skills; 2 broadened searches.
+- 43 postings fetched, 5 relevant, 5 analysed for skills; 2 broadened searches.
 - Search: 'Sommelier' in Bangalore (in), page 1: 0 returned, 0 new
 - Search: 'Wine Steward' in Bangalore (in), page 1: 0 returned, 0 new
 - Search: 'Sommelier' in Karnataka (in), page 1: 0 returned, 0 new
 - Search: 'Wine Steward' in Karnataka (in), page 1: 0 returned, 0 new
-- Search: 'Wine Sommelier' in Karnataka (in), page 1: 0 returned, 0 new
 - Search: 'Wine Specialist' in Karnataka (in), page 1: 0 returned, 0 new
+- Search: 'Wine Sommelier' in Karnataka (in), page 1: 0 returned, 0 new
 - Search: 'Sommelier' in whole country (in), page 1: 0 returned, 0 new
 - Search: 'Wine Steward' in whole country (in), page 1: 0 returned, 0 new
-- Search: 'Beverage Manager' in whole country (in), page 1: 50 returned, 46 new
-- Search: 'Cellar Master' in whole country (in), page 1: 0 returned, 0 new
-- Search: 'Beverage Manager' in whole country (in), page 2: 50 returned, 47 new
-- User edited the search plan: removed titles Wine Specialist.
-- Found 0 relevant postings (need 30); broadened the search (1/2): location 'Bangalore' -> 'Karnataka'; added titles Wine Sommelier, Wine Specialist; posted within 60 -> 90 days.
-- Found 0 relevant postings (need 30); broadened the search (2/2): location 'Karnataka' -> 'whole country'; added titles Beverage Manager, Cellar Master; removed titles Wine Sommelier, Wine Specialist.
+- Search: 'Wine Specialist' in whole country (in), page 1: 0 returned, 0 new
+- Search: 'Beverage Manager' in whole country (in), page 1: 50 returned, 43 new
+- User edited the search plan: removed titles Wine Sommelier; target 60 -> 80 postings.
+- Found 0 relevant postings (need 30); broadened the search (1/2): location 'Bangalore' -> 'Karnataka'; added titles Wine Specialist, Wine Sommelier; posted within 60 -> 90 days.
+- Found 0 relevant postings (need 30); broadened the search (2/2): location 'Karnataka' -> 'whole country'; added titles Beverage Manager; removed titles Wine Sommelier; target 80 -> 30 postings.
 - Only 5 relevant postings after 2 broadened searches; treat findings as directional.
 - Skills are read from short posting snippets (about 500 characters); 5 of 5 analysed postings name a specific skill, so skill shares are lower bounds.
 - Job postings measure employer demand only; without candidate-supply data the hiring outlook is a demand-side estimate.
