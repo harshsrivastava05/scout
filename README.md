@@ -127,9 +127,9 @@ cd web && npm install && npm run dev       # UI with hot reload on http://localh
 - **Render:** `render.yaml` is a Blueprint (New → Blueprint, pick the repo, fill in the keys).
 - **Any Docker host, with no open ports:** `deploy/compose.yaml` runs Scout behind
   Tailscale Funnel, which gives it a public `https://scout.<tailnet>.ts.net` address over
-  an outbound-only connection. Put the keys in `.env`, run
-  `docker compose -f deploy/compose.yaml up -d --build`, and open the login link from
-  `docker compose -f deploy/compose.yaml logs tailscale` once.
+  an outbound-only connection. Put the keys in `.env`, sign the box in to Tailscale once
+  with `docker compose -f deploy/compose.yaml run --rm login`, then run
+  `docker compose -f deploy/compose.yaml up -d --build`.
 
 Set `ACCESS_CODE` on a public deployment so strangers cannot spend your API quota.
 

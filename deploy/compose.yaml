@@ -2,9 +2,12 @@
 # https://scout.<your-tailnet>.ts.net address over an outbound-only connection.
 #
 #   1. Put the keys in ../.env (see .env.example; leave ADZUNA_CACHE_DIR unset on a server).
-#   2. docker compose -f deploy/compose.yaml up -d --build
-#   3. docker compose -f deploy/compose.yaml logs tailscale
-#      Open the login link it prints, once. If Tailscale asks, turn on HTTPS and Funnel.
+#   2. docker compose -f deploy/compose.yaml run --rm login
+#      Open the link it prints and approve the machine; it returns once logged in. One time:
+#      the login is kept in the tailscale volume. (The tailscale service itself gives up and
+#      restarts after 60 s without a login, which is too short to sign in.)
+#   3. docker compose -f deploy/compose.yaml up -d --build
+#      If Tailscale asks, turn on HTTPS and Funnel in its admin console.
 #
 # Its own project, network and volume, with memory, CPU and log limits, so it can share
 # a small box with other apps without starving them.
@@ -41,6 +44,17 @@ services:
     mem_limit: 256m
     cpus: 0.25
     <<: *logs
+
+  login: # step 2 only; `up` skips it
+    image: tailscale/tailscale:stable
+    profiles: [login]
+    volumes:
+      - tailscale:/var/lib/tailscale
+    entrypoint:
+      - sh
+      - -c
+      - tailscaled --tun=userspace-networking --statedir=/var/lib/tailscale &
+        sleep 2 && tailscale up --hostname=scout --accept-dns=false
 
 volumes:
   tailscale:
