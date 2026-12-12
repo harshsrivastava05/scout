@@ -6,7 +6,7 @@ import type { HiringRequest } from "../lib/types";
 import { BriefView } from "./BriefView";
 import { ClarifyCard, PlanReviewCard } from "./PauseCards";
 import { Timeline } from "./Timeline";
-import { Button, EASE_OUT, SPRING, rise } from "./ui";
+import { Button, EASE_OUT, rise } from "./ui";
 
 interface Props {
   threadId: string;
@@ -58,30 +58,18 @@ export function RunView({ threadId, request, onNewSearch }: Props) {
   );
 
   return (
-    <motion.section
-      key="run"
-      // the shared request-card morph keeps this view mounted while it runs: fade it out at once
-      exit={{ opacity: 0, transition: { duration: 0.15 } }}
-      className="mx-auto w-full max-w-4xl px-5 pt-8 pb-16"
-    >
-      <motion.div
-        layoutId="request-card"
-        transition={SPRING}
+    <motion.section key="run" className="mx-auto w-full max-w-4xl px-5 pt-8 pb-16">
+      <div
         className="mx-auto flex w-fit max-w-full items-center gap-3 rounded-full border border-line/80 bg-card py-2 pr-2 pl-5 shadow-[0_8px_24px_-16px_rgb(31_26_23/0.35)]"
       >
-        <motion.span
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.25 }}
-          className="min-w-0 truncate text-sm"
-        >
+        <span className="min-w-0 truncate text-sm">
           <span className="font-medium">{shown?.role ?? "Your request"}</span>
           {shown && <span className="text-muted"> · {shown.location}</span>}
-        </motion.span>
+        </span>
         <Button variant="secondary" className="px-3.5 py-1.5 text-xs" onClick={onNewSearch}>
           New search
         </Button>
-      </motion.div>
+      </div>
 
       <AnimatePresence mode="wait">
         {run.brief ? (

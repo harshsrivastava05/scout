@@ -181,7 +181,7 @@ Input is checked with Pydantic, including length limits. An optional `ACCESS_COD
 
 Three screens with `AnimatePresence` transitions between them. `MotionConfig reducedMotion="user"` respects the system's reduced-motion setting.
 
-1. **Request.** A centred card with role, location, an optional details section (seniority, work mode, currency) and a "Review search plan" toggle. On submit the card shrinks into a header chip using a shared `layoutId`.
+1. **Request.** A centred card with role, location, an optional details section (seniority, work mode, currency) and a "Review search plan" toggle. On submit the page fades to the run, whose header chip shows the request.
 2. **Run.** A vertical timeline of the graph steps (Understand → Clarify → Plan → Review → Fetch (attempt k/3) → Screen → Analyse (batch i/n) → Brief). Each step animates from pending to active (shimmer text) to done (the checkmark pops in). The fetch step shows a counter that rolls up as postings arrive.
    - **Pause cards** slide in under the paused step. `ClarifyCard` shows each question with suggested-answer chips and a free-text field. `PlanReviewCard` shows editable chips for title variants and location, a days slider, and Approve.
 3. **Brief.** Sections appear one after another: outlook badge (palette colours; see Visual design), summary, four KPI tiles (relevant postings, median pay, % disclosing pay, % posted in the last 7 days), a CSS bar showing the salary range (p25, median, p75), skill bars, top employers, insight cards with confidence badges and "n postings" (click to see the source postings), recommendations, a run-notes accordion, Download JSON and Markdown buttons, and New search.
@@ -206,7 +206,7 @@ Yellow on cream is only 1.7:1, so yellow is decoration only. Anything a user mus
 
 **Motion** (`motion`; only transform and opacity are animated, so it stays at 60fps):
 - Screen changes: `AnimatePresence mode="wait"` with a fade, an 8px rise and a 4px→0 blur, about 350ms, ease-out.
-- Request → Run: the form card morphs into the header chip through a shared `layoutId` (spring: stiffness 300, damping 30).
+- Request ↔ Run: the old page fades out (0.15 s), then the new one fades in, so the two never overlap. A shared-`layoutId` morph of the card into the chip was tried and dropped: it kept the old page on screen for its whole spring, under the new one.
 - Timeline: steps stagger in; the active step shows the loader and shimmer text; finished steps draw their check mark (SVG `pathLength` 0→1).
 - Pause cards expand with a layout animation while a yellow outline traces around the card (SVG stroke-dashoffset). This is the signature touch.
 - Brief: sections stagger in 60ms apart; KPI numbers count up; the salary bar grows from p25 to p75; skill bars grow left to right.
@@ -321,7 +321,7 @@ Each phase ends in a working state that gets its own commit. Phases 1–2 are Da
 - [x] `get_stream_writer()` progress events in `fetch` and `analyse_batch`
 - [x] `web/` set up with Vite, TypeScript, Tailwind, shadcn and motion; `lib/api.ts` (SSE parsing) and `lib/types.ts`
 - [x] Visual design from §6: palette tokens in the Tailwind theme, the three fonts through Fontsource, palette badges, the starc007 loader
-- [x] Screens: `RequestForm` → `RunTimeline` with `ClarifyCard` and `PlanReviewCard` → `BriefView`; `AnimatePresence` and a shared `layoutId`; reduced motion respected
+- [x] Screens: `RequestForm` → `RunTimeline` with `ClarifyCard` and `PlanReviewCard` → `BriefView`; `AnimatePresence` with an out-then-in page fade; reduced motion respected
 - [x] ~~Up to 4 more components from 21st.dev or Magic UI~~ Not needed: the timeline, ticker, trace border and badges are small hand-written components in `ui.tsx`
 - **Done when:** both sample flows work end to end in the browser; refreshing during a pause brings the pause card back; an API error shows a toast message, not a blank screen.
 

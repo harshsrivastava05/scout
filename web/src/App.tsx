@@ -1,9 +1,16 @@
-import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { RequestForm } from "./components/RequestForm";
 import { RunView } from "./components/RunView";
 import { startRun } from "./lib/api";
 import type { HiringRequest } from "./lib/types";
+
+/** Switching page: the old one fades out, then the new one fades in, never both at once. */
+const SWAP = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1, transition: { delay: 0.12, duration: 0.25 } },
+  exit: { opacity: 0, transition: { duration: 0.15 } },
+};
 
 type View = { name: "form" } | { name: "run"; threadId: string; request: HiringRequest | null };
 
@@ -48,20 +55,17 @@ export default function App() {
         <span className="hidden text-xs text-muted sm:block">Talent market briefs from live job postings</span>
       </header>
       <main>
-        <LayoutGroup>
-          <AnimatePresence mode="popLayout" initial={false}>
-            {view.name === "form" ? (
-              // coming back from a run: wait for the run view to fade out, then fade in
-              <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.12, duration: 0.25 } }}>
-                <RequestForm onStart={start} />
-              </motion.div>
-            ) : (
-              <motion.div key={view.threadId}>
-                <RunView threadId={view.threadId} request={view.request} onNewSearch={newSearch} />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </LayoutGroup>
+        <AnimatePresence mode="popLayout" initial={false}>
+          {view.name === "form" ? (
+            <motion.div key="form" {...SWAP}>
+              <RequestForm onStart={start} />
+            </motion.div>
+          ) : (
+            <motion.div key={view.threadId} {...SWAP}>
+              <RunView threadId={view.threadId} request={view.request} onNewSearch={newSearch} />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </main>
     </MotionConfig>
   );

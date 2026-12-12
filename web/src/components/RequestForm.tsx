@@ -58,11 +58,7 @@ export function RequestForm({ onStart }: Props) {
   }
 
   return (
-    <motion.section
-      key="form"
-      className="mx-auto w-full max-w-2xl px-5 pt-12 pb-20 sm:pt-20"
-      exit={{ opacity: 0, transition: { duration: 0.2 } }}
-    >
+    <motion.section key="form" className="mx-auto w-full max-w-2xl px-5 pt-12 pb-20 sm:pt-20">
       <motion.div {...rise}>
         <Aside className="mb-3 -rotate-2">a market brief in about a minute</Aside>
         <h1 className="font-serif text-5xl leading-[1.02] tracking-tight sm:text-7xl">
@@ -75,9 +71,7 @@ export function RequestForm({ onStart }: Props) {
         </p>
       </motion.div>
 
-      <motion.form
-        layoutId="request-card"
-        transition={SPRING}
+      <form
         onSubmit={submit}
         className="relative mt-10 rounded-2xl border border-line/80 bg-card p-6 shadow-[0_1px_2px_rgb(31_26_23/0.04),0_16px_40px_-24px_rgb(31_26_23/0.25)] sm:p-8"
       >
@@ -254,7 +248,7 @@ export function RequestForm({ onStart }: Props) {
             {!busy && <span aria-hidden>→</span>}
           </Button>
         </motion.div>
-      </motion.form>
+      </form>
 
       <motion.p
         initial={{ opacity: 0 }}
