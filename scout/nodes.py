@@ -314,6 +314,7 @@ def compute_stats(state: ScoutState) -> dict:
         currency=MARKETS[plan.country][1],
         fetched=len(postings),
         now=datetime.now(UTC),
+        role=state["request"].role,
     )
     notes = []
     local, wanted = stats.salary.currency, state["request"].currency

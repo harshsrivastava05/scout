@@ -179,12 +179,27 @@ def canonical_skill(name: str) -> str:
     return SKILL_ALIASES.get(skill_key(name), name.strip())
 
 
-def count_skills(features: Sequence[PostingFeatures], top: int = TOP_SKILLS) -> list[Count]:
+def _stems(text: str) -> set[str]:
+    return {word[:4] for word in re.findall(r"[a-z0-9+#]+", text.lower())}
+
+
+def restates_role(skill: str, role: str) -> bool:
+    """ "Data Analytics" for a Data Analyst: every word of the skill is already in the title."""
+    stems = _stems(skill)
+    return bool(stems) and stems <= _stems(role)
+
+
+def posting_skills(features: PostingFeatures, role: str = "") -> dict[str, str]:
+    """One posting's skills by comparison key, canonical names, title restatements dropped."""
+    names = (canonical_skill(name) for name in features.skills)
+    return {skill_key(n): n for n in names if skill_key(n) and not restates_role(n, role)}
+
+
+def count_skills(
+    features: Sequence[PostingFeatures], top: int = TOP_SKILLS, role: str = ""
+) -> list[Count]:
     """Most requested skills: each counted once per posting, spelling variants merged."""
-    per_posting = (
-        {skill_key(name): name for name in map(canonical_skill, f.skills) if skill_key(name)}
-        for f in features
-    )
+    per_posting = (posting_skills(f, role) for f in features)
     mentions = (name for skills in per_posting for name in skills.values())
     return _tally(mentions, len(features), top, key=skill_key)
 
@@ -228,6 +243,7 @@ def market_stats(
     currency: str,
     fetched: int,
     now: datetime,
+    role: str = "",
 ) -> MarketStats:
     ids = {p.id for p in relevant}
     features = [f for f in features if f.posting_id in ids]
@@ -245,8 +261,8 @@ def market_stats(
         top_employers=employers[:TOP_EMPLOYERS],
         top_titles=_tally((p.title for p in relevant), len(relevant), TOP_EMPLOYERS),
         salary=salary_stats(relevant, currency),
-        skills=count_skills(features),
-        skills_named=sum(any(map(skill_key, f.skills)) for f in features),
+        skills=count_skills(features, role=role),
+        skills_named=sum(bool(posting_skills(f, role)) for f in features),
         seniority_mix=_tally((f.seniority for f in features), len(features)),
         work_mode_mix=_tally((f.work_mode for f in features), len(features)),
         contract_mix=_tally((p.contract_time for p in relevant), len(relevant)),

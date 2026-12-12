@@ -58,6 +58,19 @@ def test_skills_counted_once_per_posting_with_variants_merged():
     assert len(counts) == 3
 
 
+def test_skills_that_restate_the_title_are_dropped():
+    features = [
+        PostingFeatures(posting_id="1", skills=["Data Analytics", "Analytics", "SQL"]),
+        PostingFeatures(posting_id="2", skills=["Data Analysis", "Data Visualization"]),
+    ]
+    s = market_stats(
+        [posting(1), posting(2)], features, market="in", currency="INR", fetched=2,
+        now=NOW, role="Data Analyst",
+    )  # fmt: skip
+    assert [c.name for c in s.skills] == ["SQL", "Data Visualization"]
+    assert s.skills_named == 2
+
+
 def test_market_stats_on_mixed_postings():
     relevant = [
         posting(1, company="Acme", created=NOW - timedelta(days=2), contract_time="full_time"),
