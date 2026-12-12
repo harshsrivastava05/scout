@@ -10,6 +10,7 @@ from itertools import batched
 
 import httpx
 from langchain_core.messages import ToolCall, ToolMessage
+from langgraph.config import get_stream_writer
 from langgraph.runtime import Runtime
 from langgraph.types import interrupt
 
@@ -153,6 +154,7 @@ def fetch(state: ScoutState) -> dict:
     found: dict[str, Posting] = {}
     calls: list[SearchCall] = []
     notes: list[str] = []
+    progress = get_stream_writer()  # live events for the UI (stream_mode="custom")
 
     def run(call: ToolCall) -> ToolMessage:
         args = call["args"]
@@ -177,6 +179,14 @@ def fetch(state: ScoutState) -> dict:
         error = message.content if str(message.content).startswith("error") else None
         calls.append(
             SearchCall(query=query, returned=len(message.artifact or []), new=new, error=error)
+        )
+        progress(
+            {
+                "kind": "search",
+                **calls[-1].model_dump(),
+                "unique": len(known) + len(found),
+                "target": plan.target_postings,
+            }
         )
         message.content = (
             f"{message.content}; {new} new, {len(known) + len(found)} unique so far "
