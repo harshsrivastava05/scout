@@ -99,7 +99,15 @@ def test_no_postings_gives_an_honest_empty_brief():
     assert brief.insights == [] and brief.recommendations.salary_band is None
     assert brief.outlook.rating == "Hard to fill"
     assert "not enough disclosed pay" in markdown
-    assert "treat findings as directional" in markdown
+    assert "Only 0" not in markdown  # the empty case has its own note
+    assert "near zero" in brief.outlook.reason
+
+
+def test_facts_state_how_concentrated_hiring_is():
+    facts = facts_block(make_state(14)["stats"], REQUEST, NOW.date(), 30)
+    # 7 employers (Co0..Co6) with 2 postings each: the top 3 hold 6 of 14.
+    assert "7 distinct employers; the top 3 hold 6 postings (43%)" in facts
+    assert "only covered the last 30 days" in facts and "last 30 days (" not in facts
 
 
 def test_markdown_has_every_section_for_a_normal_brief():

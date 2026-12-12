@@ -258,7 +258,7 @@ def broaden(state: ScoutState) -> dict:
         wider = _widen(current)
     change = describe_plan_change(current, wider)
     note = (
-        f"Only {relevant} relevant postings; "
+        f"Found {relevant} relevant postings (need {MIN_RELEVANT_POSTINGS}); "
         f"broadened the search ({attempt}/{MAX_BROADENS}): {change}."
     )
     return {"plan": wider, "broadens": attempt, "notes": [note]}

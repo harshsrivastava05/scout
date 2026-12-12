@@ -51,6 +51,7 @@ class AdzunaClient:
         backoff: float = 1.0,
         transport: httpx.BaseTransport | None = None,
         cache_dir: Path | None = None,
+        offline: bool = False,
     ) -> None:
         self._auth = {"app_id": app_id, "app_key": app_key}
         self._http = httpx.Client(base_url=BASE_URL, timeout=timeout, transport=transport)
@@ -62,6 +63,7 @@ class AdzunaClient:
         # ponytail: optional disk copy of raw responses that never expires, so local
         # reruns cost no quota; delete the folder for fresh postings.
         self._cache_dir = cache_dir
+        self._offline = offline  # replay saved responses only; never call Adzuna
 
     def search(
         self, *, country: str, what: str, where: str = "", page: int = 1, max_days_old: int = 30
@@ -85,6 +87,8 @@ class AdzunaClient:
         )
         if saved and saved.exists():
             body = json.loads(saved.read_text(encoding="utf-8"))
+        elif self._offline:
+            raise AdzunaError("offline mode: this search is not in the local cache")
         else:
             body = self._get(f"/{country}/search/{page}", params)
             if saved:
@@ -159,7 +163,10 @@ def parse_posting(raw: dict[str, Any]) -> Posting | None:
 def get_client() -> AdzunaClient:
     settings = get_settings()
     return AdzunaClient(
-        settings.adzuna_app_id, settings.adzuna_app_key, cache_dir=settings.adzuna_cache_dir
+        settings.adzuna_app_id,
+        settings.adzuna_app_key,
+        cache_dir=settings.adzuna_cache_dir,
+        offline=settings.adzuna_offline,
     )
 
 

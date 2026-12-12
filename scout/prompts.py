@@ -51,7 +51,9 @@ materially different ways that change WHICH postings to search for or WHERE:
 - Ambiguous location scope: a state, province or country where the user may mean one \
 city ("Texas": the whole state or one metro area?), or a place name shared by several \
 countries ("Cambridge", "Perth").
-- A location outside the supported markets: offer the closest supported markets.
+- A location outside the supported markets: offer the closest supported markets. \
+Every option must be a supported market; never offer to keep the unsupported place, \
+because it cannot be searched.
 
 Do not ask about seniority, remote/on-site, salary or currency: record an assumption \
 instead. Never ask again about something already answered. If an answer was vague \

@@ -71,8 +71,10 @@ def facts_block(stats: MarketStats, request: HiringRequest, today: date, window_
                 f"({pct(s.posted_last_30_days, s.relevant)})"
             )
         lines.append(recency + ".")
+    top3 = sum(c.count for c in s.top_employers[:3])  # tells "spread out" from "concentrated"
     lines.append(
-        f"EMPLOYERS: {s.distinct_employers} distinct employers. Top: {tally(s.top_employers)}."
+        f"EMPLOYERS: {s.distinct_employers} distinct employers; the top 3 hold {top3} "
+        f"postings ({pct(top3, s.relevant)}). Top: {tally(s.top_employers)}."
     )
     lines.append(f"TITLES: {tally(s.top_titles)}.")
     if pay.median is not None:
@@ -236,7 +238,7 @@ def lead_skills(proposed: list[str], stats: MarketStats) -> list[str]:
 
 def standard_notes(stats: MarketStats, broadens: int) -> list[str]:
     pay, notes = stats.salary, []
-    if stats.relevant < MIN_RELEVANT_POSTINGS:
+    if 0 < stats.relevant < MIN_RELEVANT_POSTINGS:  # 0 gets its own note
         after = f" after {broadens} broadened searches" if broadens else ""
         notes.append(
             f"Only {stats.relevant} relevant postings{after}; treat findings as directional."
@@ -319,7 +321,10 @@ def fallback_summary(stats: MarketStats, request: HiringRequest) -> str:
 
 def fallback_reason(stats: MarketStats) -> str:
     if not stats.relevant:
-        return "No relevant postings were found, so demand could not be measured."
+        return (
+            "No relevant postings were found even after broadening, so visible demand is "
+            "near zero and any hire will need sourcing beyond job boards."
+        )
     return f"Based on {stats.relevant} relevant postings from {stats.distinct_employers} employers."
 
 

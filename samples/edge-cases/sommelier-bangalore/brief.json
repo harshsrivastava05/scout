@@ -1,0 +1,84 @@
+{
+  "role": "Sommelier",
+  "location": "Bangalore, India",
+  "market": "in",
+  "generated_at": "2026-12-12T06:11:16.512239Z",
+  "summary": "No relevant job postings for Sommelier in Bangalore, India were found on Adzuna, even after broadening the search, so this brief has no market figures.",
+  "outlook": {
+    "rating": "Hard to fill",
+    "reason": "No relevant postings were found, so demand could not be measured."
+  },
+  "insights": [],
+  "recommendations": {
+    "job_title": "Sommelier",
+    "salary_band": null,
+    "lead_skills": []
+  },
+  "stats": {
+    "market": "in",
+    "fetched": 0,
+    "relevant": 0,
+    "analysed": 0,
+    "median_age_days": null,
+    "posted_last_7_days": 0,
+    "posted_last_30_days": 0,
+    "distinct_employers": 0,
+    "top_employers": [],
+    "top_titles": [],
+    "salary": {
+      "currency": "INR",
+      "period": "year",
+      "disclosed": 0,
+      "disclosure_share": 0.0,
+      "predicted_excluded": 0,
+      "converted_hourly": 0,
+      "converted_monthly": 0,
+      "p25": null,
+      "median": null,
+      "p75": null,
+      "minimum": null,
+      "maximum": null,
+      "evidence_ids": [],
+      "converted_from": null,
+      "fx_rate": null,
+      "fx_date": null
+    },
+    "skills": [],
+    "seniority_mix": [],
+    "work_mode_mix": [],
+    "contract_mix": []
+  },
+  "run_notes": {
+    "questions_and_answers": [],
+    "assumptions": [
+      "Bangalore refers to Bangalore (Bengaluru), Karnataka, India, which is within the supported India market.",
+      "Sommelier is understood as the hospitality/wine-service role; no alternate role family was indicated."
+    ],
+    "searches": [
+      "'Sommelier' in Bangalore (in), page 1: 0 returned, 0 new",
+      "'Wine Steward' in Bangalore (in), page 1: 0 returned, 0 new",
+      "'Sommelier' in Karnataka (in), page 1: 0 returned, 0 new",
+      "'Wine Steward' in Karnataka (in), page 1: 0 returned, 0 new",
+      "'Wine Sommelier' in Karnataka (in), page 1: 0 returned, 0 new",
+      "'Wine Specialist' in Karnataka (in), page 1: 0 returned, 0 new",
+      "'Sommelier' in whole country (in), page 1: 0 returned, 0 new",
+      "'Wine Steward' in whole country (in), page 1: 0 returned, 0 new",
+      "'Wine Specialist' in whole country (in), page 1: 0 returned, 0 new",
+      "'Wine Consultant' in whole country (in), page 1: 0 returned, 0 new"
+    ],
+    "broadened_searches": 2,
+    "postings_fetched": 0,
+    "postings_relevant": 0,
+    "postings_analysed": 0,
+    "notes": [
+      "User edited the search plan: removed titles Wine Sommelier; target 60 -> 80 postings.",
+      "Only 0 relevant postings; broadened the search (1/2): location 'Bangalore' -> 'Karnataka'; added titles Wine Sommelier, Wine Specialist; posted within 60 -> 90 days.",
+      "Only 0 relevant postings; broadened the search (2/2): location 'Karnataka' -> 'whole country'; added titles Wine Consultant; removed titles Wine Sommelier.",
+      "No relevant postings were found, so the brief reports that instead.",
+      "Only 0 relevant postings after 2 broadened searches; treat findings as directional.",
+      "Skills are read from short posting snippets (about 500 characters), so skill shares are lower bounds.",
+      "Job postings measure employer demand only; without candidate-supply data the hiring outlook is a demand-side estimate."
+    ]
+  },
+  "sources": []
+}

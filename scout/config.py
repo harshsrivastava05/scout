@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     adzuna_app_id: str
     adzuna_app_key: str
     adzuna_cache_dir: Path | None = None  # local development only
+    adzuna_offline: bool = False  # replay ADZUNA_CACHE_DIR only: demos and UI work, no quota
     llm_model: str = "deepseek:deepseek-v4-pro"  # intake, planning, broadening, brief
     llm_fast_model: str = "deepseek:deepseek-flash"  # tool calling, screening, extraction
 

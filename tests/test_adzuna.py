@@ -86,6 +86,28 @@ def test_disk_cache_survives_a_new_client(tmp_path):
     assert "key" not in next(tmp_path.iterdir()).read_text()  # the API key is never saved
 
 
+def test_offline_mode_replays_saved_searches_and_never_calls_adzuna(tmp_path):
+    def offline(request):
+        raise AssertionError("offline mode must not call Adzuna")
+
+    online = AdzunaClient(
+        "id",
+        "key",
+        cache_dir=tmp_path,
+        transport=httpx.MockTransport(
+            lambda request: httpx.Response(200, json={"count": 1, "results": [RAW]})
+        ),
+    )
+    online.search(country="in", what="Data Analyst", where="Bangalore")
+    replay = AdzunaClient(
+        "id", "key", cache_dir=tmp_path, offline=True, transport=httpx.MockTransport(offline)
+    )
+
+    assert replay.search(country="in", what="data analyst", where="Bangalore").total == 1
+    with pytest.raises(AdzunaError, match="offline mode"):
+        replay.search(country="in", what="Sommelier", where="Bangalore")
+
+
 def test_tool_returns_errors_instead_of_raising(monkeypatch):
     client, calls = client_with(lambda n: httpx.Response(503))
     monkeypatch.setattr(adzuna, "get_client", lambda: client)

@@ -1,0 +1,1884 @@
+{
+  "role": "Registered Nurse",
+  "location": "Ohio, United States",
+  "market": "us",
+  "generated_at": "2026-12-12T06:08:08.135515Z",
+  "summary": "Demand for Registered Nurses in Ohio is active, with 184 relevant postings in the last 30 days and 95 (52%) posted in the last 7 days. Employer-disclosed pay is available on 40% of postings, with a median of USD 111,000 and a middle 50% of USD 98,000 to USD 127,000. Employers most often list Emergency nursing (12%), while Dialysis, Critical Care Nursing, and Medical-surgical nursing each appear in 7% of postings.",
+  "outlook": {
+    "rating": "Competitive",
+    "reason": "184 postings from 24 distinct employers, with 95 (52%) posted in the last 7 days and a median posting age of 4.8 days, point to a competitive hiring market."
+  },
+  "insights": [
+    {
+      "statement": "Demand is fresh and current: 184 relevant postings were captured in the last 30 days, with a median posting age of 4.8 days and 95 postings (52%) appearing in the last 7 days.",
+      "basis": "recency",
+      "postings": 184,
+      "confidence": "High"
+    },
+    {
+      "statement": "Hiring is spread across 24 distinct employers; the largest are OhioHealth with 46 postings (25%), TotalMed RN with 34 (18%), Skyline Med Staff Nursing with 27 (15%), MetroHealth with 16 (9%), and DAVITA with 13 (7%).",
+      "basis": "employers",
+      "postings": 184,
+      "confidence": "High"
+    },
+    {
+      "statement": "Pay visibility is limited: only 74 of 184 postings (40%) disclose employer pay, while 110 postings carried only an Adzuna salary estimate.",
+      "basis": "pay_disclosure",
+      "postings": 184,
+      "confidence": "High"
+    },
+    {
+      "statement": "Among employer-disclosed salaries, pay is competitive but wide: median USD 111,000, middle 50% USD 98,000 to USD 127,000, and range USD 62,000 to USD 201,000.",
+      "basis": "salary",
+      "postings": 74,
+      "confidence": "High"
+    },
+    {
+      "statement": "Emergency nursing is the most-listed skill, appearing in 23 postings (12%); Dialysis, Critical Care Nursing, and Medical-surgical nursing each appear in 13 postings (7%).",
+      "basis": "skills",
+      "postings": 184,
+      "confidence": "High"
+    },
+    {
+      "statement": "Renal-care skills form a visible cluster: End-Stage Renal Disease appears in 12 postings (6%), Chronic Kidney Disease in 11 (6%), and Hemodialysis in 6 (3%).",
+      "basis": "skills",
+      "postings": 184,
+      "confidence": "High"
+    },
+    {
+      "statement": "Seniority is rarely specified: only junior (16 postings, 9%) and mid (5 postings, 3%) are stated, so most postings do not signal seniority.",
+      "basis": "seniority",
+      "postings": 184,
+      "confidence": "High"
+    }
+  ],
+  "recommendations": {
+    "job_title": "Registered Nurse",
+    "salary_band": {
+      "currency": "USD",
+      "period": "year",
+      "low": 97851.0,
+      "median": 111046.0,
+      "high": 126945.0,
+      "postings": 74,
+      "confidence": "High"
+    },
+    "lead_skills": [
+      "Emergency nursing",
+      "Dialysis",
+      "Critical Care Nursing",
+      "Medical-surgical nursing",
+      "End-Stage Renal Disease",
+      "Chronic Kidney Disease"
+    ]
+  },
+  "stats": {
+    "market": "us",
+    "fetched": 188,
+    "relevant": 184,
+    "analysed": 184,
+    "median_age_days": 4.8,
+    "posted_last_7_days": 95,
+    "posted_last_30_days": 184,
+    "distinct_employers": 24,
+    "top_employers": [
+      {
+        "name": "OhioHealth",
+        "count": 46,
+        "share": 0.25
+      },
+      {
+        "name": "TotalMed RN",
+        "count": 34,
+        "share": 0.185
+      },
+      {
+        "name": "Skyline Med Staff Nursing",
+        "count": 27,
+        "share": 0.147
+      },
+      {
+        "name": "MetroHealth",
+        "count": 16,
+        "share": 0.087
+      },
+      {
+        "name": "DAVITA",
+        "count": 13,
+        "share": 0.071
+      },
+      {
+        "name": "Otterbein SeniorLife",
+        "count": 9,
+        "share": 0.049
+      },
+      {
+        "name": "Aultman Health Foundation",
+        "count": 7,
+        "share": 0.038
+      },
+      {
+        "name": "University of Toledo",
+        "count": 7,
+        "share": 0.038
+      },
+      {
+        "name": "Fisher-Titus Health",
+        "count": 4,
+        "share": 0.022
+      },
+      {
+        "name": "Holzer Health System",
+        "count": 3,
+        "share": 0.016
+      }
+    ],
+    "top_titles": [
+      {
+        "name": "Registered Nurse",
+        "count": 13,
+        "share": 0.071
+      },
+      {
+        "name": "Registered Nurse-Parma IP",
+        "count": 6,
+        "share": 0.033
+      },
+      {
+        "name": "Registered Nurse - Medical Surgical",
+        "count": 6,
+        "share": 0.033
+      },
+      {
+        "name": "Registered Nurse (RN) - Med",
+        "count": 4,
+        "share": 0.022
+      },
+      {
+        "name": "Registered Nurses RN",
+        "count": 2,
+        "share": 0.011
+      },
+      {
+        "name": "Registered Nurse (RN)",
+        "count": 2,
+        "share": 0.011
+      },
+      {
+        "name": "Registered Nurse RN",
+        "count": 2,
+        "share": 0.011
+      },
+      {
+        "name": "Registered Nurse RN - Universal Hospice",
+        "count": 2,
+        "share": 0.011
+      },
+      {
+        "name": "Staff RN",
+        "count": 2,
+        "share": 0.011
+      },
+      {
+        "name": "OR Staff RN",
+        "count": 2,
+        "share": 0.011
+      }
+    ],
+    "salary": {
+      "currency": "USD",
+      "period": "year",
+      "disclosed": 74,
+      "disclosure_share": 0.402,
+      "predicted_excluded": 110,
+      "converted_hourly": 0,
+      "converted_monthly": 0,
+      "p25": 97851.0,
+      "median": 111046.0,
+      "p75": 126945.0,
+      "minimum": 62400.0,
+      "maximum": 200512.0,
+      "evidence_ids": [
+        "5984275142",
+        "5984730464",
+        "5986068039",
+        "5992477434",
+        "5992137724",
+        "5997015230",
+        "5990796045",
+        "5974990535",
+        "5993274984",
+        "5986401101",
+        "5997552127",
+        "5997529994",
+        "5997467971",
+        "5997467920",
+        "5997529836",
+        "5998645684",
+        "5976839800",
+        "5997388290",
+        "5997388487",
+        "5997422111",
+        "5997272924",
+        "5997273128",
+        "5997838451",
+        "5997617935",
+        "5997618261",
+        "5997552399",
+        "5997575232",
+        "5997467572",
+        "5997595283",
+        "5997529767",
+        "5997325092",
+        "5997389314",
+        "5997443527",
+        "5977638808",
+        "5996793802",
+        "5997838374",
+        "5997617969",
+        "5973326937",
+        "5993734340",
+        "5996647510",
+        "5997640233",
+        "5989269107",
+        "5993800315",
+        "5989194799",
+        "5996579782",
+        "5990057989",
+        "5997443708",
+        "5993737152",
+        "5998545230",
+        "5995190638",
+        "5990058013",
+        "5998297156",
+        "5998289151",
+        "5998837422",
+        "5985075511",
+        "5985317338",
+        "6000489215",
+        "6000488555",
+        "5990005670",
+        "5998564787",
+        "5983813862",
+        "5998424303",
+        "5987273501",
+        "5985354053",
+        "5990678880",
+        "5973322609",
+        "5990664564",
+        "5968592671",
+        "5972439363",
+        "5986916447",
+        "5994331498",
+        "5986859480",
+        "5969427993",
+        "5990350431"
+      ],
+      "converted_from": null,
+      "fx_rate": null,
+      "fx_date": null
+    },
+    "skills": [
+      {
+        "name": "Emergency nursing",
+        "count": 23,
+        "share": 0.125
+      },
+      {
+        "name": "Dialysis",
+        "count": 13,
+        "share": 0.071
+      },
+      {
+        "name": "Critical Care Nursing",
+        "count": 13,
+        "share": 0.071
+      },
+      {
+        "name": "Medical-surgical nursing",
+        "count": 13,
+        "share": 0.071
+      },
+      {
+        "name": "End-Stage Renal Disease",
+        "count": 12,
+        "share": 0.065
+      },
+      {
+        "name": "Chronic Kidney Disease",
+        "count": 11,
+        "share": 0.06
+      },
+      {
+        "name": "Emergency Department",
+        "count": 11,
+        "share": 0.06
+      },
+      {
+        "name": "Acute care nursing",
+        "count": 8,
+        "share": 0.043
+      },
+      {
+        "name": "Labor and Delivery",
+        "count": 7,
+        "share": 0.038
+      },
+      {
+        "name": "Hospice Care",
+        "count": 6,
+        "share": 0.033
+      },
+      {
+        "name": "Hemodialysis",
+        "count": 6,
+        "share": 0.033
+      },
+      {
+        "name": "Operating Room nursing",
+        "count": 6,
+        "share": 0.033
+      },
+      {
+        "name": "Obstetric Nursing",
+        "count": 6,
+        "share": 0.033
+      },
+      {
+        "name": "Care coordination",
+        "count": 6,
+        "share": 0.033
+      },
+      {
+        "name": "Telemetry monitoring",
+        "count": 6,
+        "share": 0.033
+      }
+    ],
+    "seniority_mix": [
+      {
+        "name": "junior",
+        "count": 16,
+        "share": 0.087
+      },
+      {
+        "name": "mid",
+        "count": 5,
+        "share": 0.027
+      }
+    ],
+    "work_mode_mix": [],
+    "contract_mix": [
+      {
+        "name": "full_time",
+        "count": 30,
+        "share": 0.163
+      },
+      {
+        "name": "part_time",
+        "count": 1,
+        "share": 0.005
+      }
+    ]
+  },
+  "run_notes": {
+    "questions_and_answers": [
+      {
+        "question": "Should I research the whole state of Ohio or a specific metro area?",
+        "answer": "Whole state"
+      }
+    ],
+    "assumptions": [
+      "Research covers the whole state of Ohio, not a specific metro area."
+    ],
+    "searches": [
+      "'Registered Nurse' in Ohio (us), page 1: 50 returned, 46 new",
+      "'RN' in Ohio (us), page 1: 50 returned, 45 new",
+      "'Staff Nurse' in Ohio (us), page 1: 50 returned, 50 new",
+      "'Staff Nurse' in Ohio (us), page 2: 50 returned, 47 new"
+    ],
+    "broadened_searches": 0,
+    "postings_fetched": 188,
+    "postings_relevant": 184,
+    "postings_analysed": 184,
+    "notes": [
+      "110 postings had only an Adzuna salary estimate and were left out of pay figures.",
+      "Skills are read from short posting snippets (about 500 characters), so skill shares are lower bounds.",
+      "Job postings measure employer demand only; without candidate-supply data the hiring outlook is a demand-side estimate."
+    ]
+  },
+  "sources": [
+    {
+      "id": "6000627712",
+      "title": "STAFF NURSE - Massillon Emergency Department",
+      "company": "Aultman Health Foundation",
+      "location": "Massillon, Stark County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/details/6000627712"
+    },
+    {
+      "id": "6000489215",
+      "title": "Travel Nurse RN - Med Surg / Telemetry - $2,777 per week",
+      "company": "TotalMed RN",
+      "location": "Oakwood, Montgomery County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/6000489215?se=fD7sSvL18RGj6o5JssM-ew&v=6DD77E62664ECC0D264E6EE9CC228BD4A2DAF974"
+    },
+    {
+      "id": "6000488555",
+      "title": "Travel Nurse RN - Med Surg / Telemetry - $3,301 per week",
+      "company": "TotalMed RN",
+      "location": "Mayfield Heights, Cuyahoga County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/6000488555?se=fD7sSvL18RGj6o5JssM-ew&v=FF1BC7801934CF60B973053B7E0494A30E10F4B7"
+    },
+    {
+      "id": "5999938186",
+      "title": "Registered Nurse RN / Hospice",
+      "company": "Transitions Care Hospice",
+      "location": "Mount Air, Franklin County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999938186?se=9Gg0QvL18RGj6o5JssM-ew&v=FD595B6B15FD8F2FE07B892E468D7071925FE99F"
+    },
+    {
+      "id": "5999238487",
+      "title": "Staff Nurse - 4 West (Days)",
+      "company": "LMHS Careers",
+      "location": "Newark, Licking County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/details/5999238487"
+    },
+    {
+      "id": "5999025717",
+      "title": "Registered Nurse (RN) - Med",
+      "company": "MetroHealth",
+      "location": "Bratenahl, Cuyahoga County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999025717?se=9Gg0QvL18RGj6o5JssM-ew&v=0D66A110A330B33066D3FCA26175C7FE00E83645"
+    },
+    {
+      "id": "5999025411",
+      "title": "Registered Nurse - Medical Surgical",
+      "company": "MetroHealth",
+      "location": "Cuyahoga Heights, Cuyahoga County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999025411?se=9Gg0QvL18RGj6o5JssM-ew&v=BCAF2C4793F4E00679EF9312CE3BC83E6B154655"
+    },
+    {
+      "id": "5999025414",
+      "title": "Registered Nurse (RN) - Med",
+      "company": "MetroHealth",
+      "location": "Plain City, Madison County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999025414?se=9Gg0QvL18RGj6o5JssM-ew&v=C491BEBDA07B2F2048CCFCDC542192ABB45D7BF4"
+    },
+    {
+      "id": "5999024959",
+      "title": "Registered Nurse - Medical Surgical",
+      "company": "MetroHealth",
+      "location": "Newburgh Heights, Cuyahoga County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999024959?se=9Gg0QvL18RGj6o5JssM-ew&v=BFA1A3F57412797CE9F1FCEEA8005CDF612A909C"
+    },
+    {
+      "id": "5999023921",
+      "title": "Registered Nurse (RN) - Med",
+      "company": "MetroHealth",
+      "location": "Maple Heights, Cuyahoga County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999023921?se=9Gg0QvL18RGj6o5JssM-ew&v=56FD78FF3E3A44B76D1FF0A70D6A912533020AFA"
+    },
+    {
+      "id": "5999023923",
+      "title": "Registered Nurse - Medical Surgical",
+      "company": "MetroHealth",
+      "location": "Parma Heights, Cuyahoga County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999023923?se=9Gg0QvL18RGj6o5JssM-ew&v=47638E204E926EE92F6DB3EA88C37217B5E1B19D"
+    },
+    {
+      "id": "5999023778",
+      "title": "Registered Nurse (RN) - Med",
+      "company": "MetroHealth",
+      "location": "Lakewood, Cuyahoga County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999023778?se=9Gg0QvL18RGj6o5JssM-ew&v=1708F1968C80B1163D1B6F135331499C61D42C03"
+    },
+    {
+      "id": "5999022559",
+      "title": "Registered Nurse - Medical Surgical",
+      "company": "MetroHealth",
+      "location": "Plain City, Madison County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999022559?se=9Gg0QvL18RGj6o5JssM-ew&v=8835FCB7F5957AD5949BF808BB7233FD0C6791DD"
+    },
+    {
+      "id": "5999022511",
+      "title": "Registered Nurse - Medical Surgical",
+      "company": "MetroHealth",
+      "location": "Linndale, Cuyahoga County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999022511?se=9Gg0QvL18RGj6o5JssM-ew&v=6F30A6D3601A3EDDF3FCA4A10FD16B91C6E5FC12"
+    },
+    {
+      "id": "5999021862",
+      "title": "Registered Nurse - Medical Surgical",
+      "company": "MetroHealth",
+      "location": "Independence, Cuyahoga County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999021862?se=9Gg0QvL18RGj6o5JssM-ew&v=62D427E2238824AB15A65BE5550C4F1B7669BAC0"
+    },
+    {
+      "id": "5999018796",
+      "title": "Registered Nurse-Parma IP",
+      "company": "MetroHealth",
+      "location": "Fairview Park, Cuyahoga County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999018796?se=9Gg0QvL18RGj6o5JssM-ew&v=7DE249C7928A67E8435A2F749E15D74A658CA2C9"
+    },
+    {
+      "id": "5999015415",
+      "title": "Registered Nurse-Parma IP",
+      "company": "MetroHealth",
+      "location": "Plain City, Madison County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999015415?se=9Gg0QvL18RGj6o5JssM-ew&v=DBB70CCCA46508E59D1D6DF428B614C0C1B605B2"
+    },
+    {
+      "id": "5999013981",
+      "title": "Registered Nurse-Parma IP",
+      "company": "MetroHealth",
+      "location": "Independence, Cuyahoga County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999013981?se=9Gg0QvL18RGj6o5JssM-ew&v=2297D20288A74EE5956F7D9C5610948B34E27590"
+    },
+    {
+      "id": "5999010555",
+      "title": "Registered Nurse-Parma IP",
+      "company": "MetroHealth",
+      "location": "Brooklyn Heights, Cuyahoga County",
+      "posted": "2026-12-11",
+      "url": "https://www.adzuna.com/land/ad/5999010555?se=9Gg0QvL18RGj6o5JssM-ew&v=4EC812BFCD266F2EA30AC0C80A704DECFF1168F0"
+    },
+    {
+      "id": "5999003654",
+      "title": "Registered Nurse-Parma IP",
+      "company": "MetroHealth",
+      "location": "Maple Heights, Cuyahoga County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5999003654?se=9Gg0QvL18RGj6o5JssM-ew&v=BFAC667E347032642EB7DB4ACBAAF2BEC8B9C28D"
+    },
+    {
+      "id": "5999002168",
+      "title": "Registered Nurse-Parma IP",
+      "company": "MetroHealth",
+      "location": "Lakewood, Cuyahoga County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5999002168?se=9Gg0QvL18RGj6o5JssM-ew&v=718D55EC4C3FE1DD89343EBDBBBF9FE50CB0C7D7"
+    },
+    {
+      "id": "5998975945",
+      "title": "STAFF NURSE UNION, RN - SENIOR CARE UNIT",
+      "company": "Aultman Health Foundation",
+      "location": "Alliance, Stark County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/details/5998975945"
+    },
+    {
+      "id": "5998837422",
+      "title": "Travel RN Invasive Cardiology - $3,669 per week",
+      "company": "TotalMed RN",
+      "location": "Newburgh Heights, Cuyahoga County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998837422?se=fD7sSvL18RGj6o5JssM-ew&v=E0FC2A36675F7259A0179BCBAB52E6704C758C0D"
+    },
+    {
+      "id": "5998823615",
+      "title": "OR Staff RN w/call",
+      "company": "OhioHealth",
+      "location": "Marion, Marion County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998823615?se=KrJJRPL18RGJ94TsUReB4g&v=C0A7DFAB7E5DEDB019EC7EC85B78054824C461F7"
+    },
+    {
+      "id": "5998645684",
+      "title": "Travel CVICU RN - $2,062 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Newburgh Heights, Cuyahoga County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998645684?se=xI56R_L18RGtX7yeciEipw&v=C43110613667968D64608F7DC60CB66337865F01"
+    },
+    {
+      "id": "5998564787",
+      "title": "Travel Med Surg Telemetry RN - $2,389 per week",
+      "company": "TotalMed RN",
+      "location": "Newburgh Heights, Cuyahoga County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998564787?se=fD7sSvL18RGj6o5JssM-ew&v=B424B0CE23D2B7F647501709F48061E753EED46C"
+    },
+    {
+      "id": "5998545230",
+      "title": "Travel ED RN - $2,122 per week",
+      "company": "TotalMed RN",
+      "location": "Minerva Park, Franklin County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998545230?se=fD7sSvL18RGj6o5JssM-ew&v=FD86AC312A1CF6C9537E815559B32FA6F78C5CC9"
+    },
+    {
+      "id": "5998424303",
+      "title": "Travel Nurse RN - NICU - Neonatal Intensive Care - $3,502 per week",
+      "company": "TotalMed RN",
+      "location": "Minerva Park, Franklin County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998424303?se=fD7sSvL18RGj6o5JssM-ew&v=089F3B74644DF2EF8090DB150F2DAFDDC9F4544A"
+    },
+    {
+      "id": "5998297156",
+      "title": "Travel Nurse RN - PCU - Progressive Care Unit - $2,087 per week",
+      "company": "TotalMed RN",
+      "location": "Barb, Summit County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998297156?se=fD7sSvL18RGj6o5JssM-ew&v=3D8F8180BC3920DA457F595D98514920E0D51C22"
+    },
+    {
+      "id": "5998289151",
+      "title": "Travel Nurse RN - Med Surg / Telemetry - $2,307 per week",
+      "company": "TotalMed RN",
+      "location": "Lindenwald, Butler County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998289151?se=fD7sSvL18RGj6o5JssM-ew&v=535B2E9BE0D85A5E993F8B43C086F7C27BC09418"
+    },
+    {
+      "id": "5998232676",
+      "title": "Staff RN - Med Surg",
+      "company": "OhioHealth",
+      "location": "Delaware, Delaware County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998232676?se=KrJJRPL18RGJ94TsUReB4g&v=80B059DC9772FB142F110699D1A74A771AD83DF7"
+    },
+    {
+      "id": "5998037866",
+      "title": "Staff RN, Emergency Department",
+      "company": "OhioHealth",
+      "location": "Cambridge, Guernsey County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998037866?se=KrJJRPL18RGJ94TsUReB4g&v=C35DE6D1D7A03F125217498387C01AF8F1AA9169"
+    },
+    {
+      "id": "5998037864",
+      "title": "Staff RN, part-time",
+      "company": "OhioHealth",
+      "location": "New Rome, Franklin County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5998037864?se=KrJJRPL18RGJ94TsUReB4g&v=331D0F5C99024642FE4A2BB5F346E843701203B2"
+    },
+    {
+      "id": "5997838451",
+      "title": "Travel ICU Registered Nurse - $2,027 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Franklin, Warren County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997838451?se=xI56R_L18RGtX7yeciEipw&v=233EEB339E9D6E70BFD69158190EA244FB3AD838"
+    },
+    {
+      "id": "5997838374",
+      "title": "Travel RN Invasive Cardiology - $3,409 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Newburgh Heights, Cuyahoga County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997838374?se=fD7sSvL18RGj6o5JssM-ew&v=63A362E6B2EE51CAF883F6802B641BD2EE82DF05"
+    },
+    {
+      "id": "5997640233",
+      "title": "Travel Labor and Delivery RN - $2,145 per week",
+      "company": "TotalMed RN",
+      "location": "Elida, Allen County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997640233?se=fD7sSvL18RGj6o5JssM-ew&v=829082A8F40233B2779F09423277E904BD93A9E4"
+    },
+    {
+      "id": "5997618261",
+      "title": "Travel Emergency Department RN - $2,005 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Zanesville, Muskingum County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997618261?se=xI56R_L18RGtX7yeciEipw&v=0A0FF88C3591EFE7A33BD2AD1EBECFC2238F099A"
+    },
+    {
+      "id": "5997617935",
+      "title": "Travel PCU Float RN - $2,204 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Oakwood, Montgomery County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997617935?se=xI56R_L18RGtX7yeciEipw&v=BA4981274D6D270BDD4D9E0700A558216CE5ABF3"
+    },
+    {
+      "id": "5997617969",
+      "title": "Travel Cardiac Cath Lab RN - $2,427 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Osnaburg, Stark County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997617969?se=fD7sSvL18RGj6o5JssM-ew&v=18300AFDB7BB09FB69ACB458E6C0B3D5E9F719ED"
+    },
+    {
+      "id": "5997595283",
+      "title": "Travel Labor and Delivery RN - $1,654 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Mayfield Heights, Cuyahoga County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997595283?se=xI56R_L18RGtX7yeciEipw&v=2A626116A66A058714BBD34BB9F3D1BA7297588E"
+    },
+    {
+      "id": "5997575232",
+      "title": "Travel ER RN - $1,915 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Sylvania, Lucas County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997575232?se=xI56R_L18RGtX7yeciEipw&v=560795D7F7B3D022F9119C8003BAD453A3D2F122"
+    },
+    {
+      "id": "5997552399",
+      "title": "Travel OR RN - $2,427 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Chesapeake, Lawrence County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997552399?se=xI56R_L18RGtX7yeciEipw&v=DD2112084D229A7FC591B229C6BC7B29B8BC55CB"
+    },
+    {
+      "id": "5997552127",
+      "title": "Travel OR Circulate RN - $1,873 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Zanesville, Muskingum County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997552127?se=xI56R_L18RGtX7yeciEipw&v=3404BC6250BFBFC4D3CC7F98564EF72997BA6D5B"
+    },
+    {
+      "id": "5997529994",
+      "title": "Travel Neuro ICU RN - $2,024 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Oakwood, Montgomery County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997529994?se=xI56R_L18RGtX7yeciEipw&v=3780DC5DA1A17138415D83D20AFD3389AD1C5887"
+    },
+    {
+      "id": "5997529836",
+      "title": "Travel Labor and Delivery RN - $1,670 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Akron, Summit County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997529836?se=xI56R_L18RGtX7yeciEipw&v=F4F6CC3BD113B7779CF3016DE3541BEFF271E6DA"
+    },
+    {
+      "id": "5997529767",
+      "title": "Travel ER RN - $1,880 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Oakwood, Montgomery County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997529767?se=fD7sSvL18RGj6o5JssM-ew&v=1B01AD8A538B7DB4DB8E68FC474593018580FA5E"
+    },
+    {
+      "id": "5997467971",
+      "title": "Travel CVICU RN - $2,024 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Oakwood, Montgomery County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997467971?se=xI56R_L18RGtX7yeciEipw&v=B6F98B6D4F61D0BAEFE44FA99C472700A7BA44DD"
+    },
+    {
+      "id": "5997467920",
+      "title": "Travel CVICU Registered Nurse - $2,062 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Newburgh Heights, Cuyahoga County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997467920?se=xI56R_L18RGtX7yeciEipw&v=A6D65CEDBB77831DCE0503AAFC5A9CF74A63BA0C"
+    },
+    {
+      "id": "5997467572",
+      "title": "Travel ED RN - $2,149 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Pickerington, Fairfield County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997467572?se=xI56R_L18RGtX7yeciEipw&v=97C8D9CEB0647034412A33A1091CAF3037B4BC18"
+    },
+    {
+      "id": "5997443708",
+      "title": "Travel Nurse RN - Labor and Delivery - $1,880 per week",
+      "company": "TotalMed RN",
+      "location": "Tiffin, Seneca County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997443708?se=fD7sSvL18RGj6o5JssM-ew&v=2AD7BD93B7ABEE73FC46990550491C869061AB20"
+    },
+    {
+      "id": "5997443527",
+      "title": "Travel ER RN - $1,800 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Newburgh Heights, Cuyahoga County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997443527?se=fD7sSvL18RGj6o5JssM-ew&v=35EA2A9D7A7394510B233AF1BC119E7FCED492CE"
+    },
+    {
+      "id": "5997422111",
+      "title": "Travel ICU RN - $2,185 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Galion, Crawford County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997422111?se=xI56R_L18RGtX7yeciEipw&v=EC415D45EB4755E646740A3055D51019E35F0B8F"
+    },
+    {
+      "id": "5997389314",
+      "title": "Travel ICU RN - $2,067 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Norwalk, Huron County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997389314?se=fD7sSvL18RGj6o5JssM-ew&v=6D50D33619A6EC42B9F6CFD607121E569BACD0F7"
+    },
+    {
+      "id": "5997388487",
+      "title": "Travel ICU RN - $1,654 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Garfield Heights, Cuyahoga County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997388487?se=xI56R_L18RGtX7yeciEipw&v=892E25161C201231E027FF840E665420B2CC4442"
+    },
+    {
+      "id": "5997388290",
+      "title": "Travel Med Surg Telemetry RN - $2,174 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Minerva Park, Franklin County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997388290?se=xI56R_L18RGtX7yeciEipw&v=C12AD0461A25B4EF28E9CEAED9E841E5EB637A13"
+    },
+    {
+      "id": "5997325092",
+      "title": "Travel ICU RN - $2,185 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Ontario, Richland County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997325092?se=fD7sSvL18RGj6o5JssM-ew&v=078089F20DBEA0D150CBFF750263CA3AE6FE2F22"
+    },
+    {
+      "id": "5997273128",
+      "title": "Travel OR RN - $2,486 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Minerva Park, Franklin County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997273128?se=xI56R_L18RGtX7yeciEipw&v=666A4D24645F793A44430F01D985873082FFEA55"
+    },
+    {
+      "id": "5997272924",
+      "title": "Travel ED RN - $1,887 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Perrysburg, Wood County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997272924?se=xI56R_L18RGtX7yeciEipw&v=0729D0A735EBC48DDA323CE39AF9A0D592AC9214"
+    },
+    {
+      "id": "5997015230",
+      "title": "Staff Nurse - Emergency Dept. (ED) - 501769",
+      "company": "University of Toledo",
+      "location": "Toledo, Lucas County",
+      "posted": "2026-12-10",
+      "url": "https://www.adzuna.com/land/ad/5997015230?se=xI56R_L18RGtX7yeciEipw&v=282DE195A69D6BA03498EFF5FE6E3751CF79B468"
+    },
+    {
+      "id": "5996934001",
+      "title": "STAFF NURSE - CHEMOTHERAPY",
+      "company": "Aultman Health Foundation",
+      "location": "Reedurban, Stark County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/details/5996934001"
+    },
+    {
+      "id": "5996793802",
+      "title": "Travel EP Lab RN - $2,446 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Pleasant Corners, Pickaway County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5996793802?se=fD7sSvL18RGj6o5JssM-ew&v=9138A339BD791C3496E60A7EC13D34F7E2A178BA"
+    },
+    {
+      "id": "5996776360",
+      "title": "Staff RN - Inpatient Dialysis",
+      "company": "OhioHealth",
+      "location": "Grandview Heights, Franklin County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5996776360?se=KrJJRPL18RGJ94TsUReB4g&v=4C656BEAB633560BB02DB0F70E44237FD496AF8A"
+    },
+    {
+      "id": "5996647510",
+      "title": "Travel Nurse RN - PICU - Pediatric Intensive Care - $2,654 per week",
+      "company": "TotalMed RN",
+      "location": "Akron, Summit County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5996647510?se=fD7sSvL18RGj6o5JssM-ew&v=6A26A5C804EEA6C07C8F6F09128A30A15662E33D"
+    },
+    {
+      "id": "5996579782",
+      "title": "Travel Nurse RN - Med Surg - $2,087 per week",
+      "company": "TotalMed RN",
+      "location": "Akron, Summit County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5996579782?se=fD7sSvL18RGj6o5JssM-ew&v=248E326A47F4ABF98558E08DEF5E97BD6A873A9A"
+    },
+    {
+      "id": "5995999928",
+      "title": "Staff Nurse - 2 North",
+      "company": "Fisher-Titus Health",
+      "location": "Norwalk, Huron County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/details/5995999928"
+    },
+    {
+      "id": "5995879181",
+      "title": "Staff Nurse, RN",
+      "company": "United Church Homes",
+      "location": "Fairborn, Greene County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/details/5995879181"
+    },
+    {
+      "id": "5995865714",
+      "title": "Registered Nurse (RN)",
+      "company": "Otterbein SeniorLife",
+      "location": "Toledo, Lucas County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5995865714?se=9Gg0QvL18RGj6o5JssM-ew&v=DDD2AB5092FECF9B65FD9A99B08C70B9D2BF118B"
+    },
+    {
+      "id": "5995863649",
+      "title": "Registered Nurse - RN",
+      "company": "Otterbein SeniorLife",
+      "location": "Sylvania, Lucas County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/land/ad/5995863649?se=9Gg0QvL18RGj6o5JssM-ew&v=D711233194D34204620B517C708439E88701D30C"
+    },
+    {
+      "id": "5995544737",
+      "title": "Staff Nurse - Operating Room PRN",
+      "company": "Fisher-Titus Health",
+      "location": "Norwalk, Huron County",
+      "posted": "2026-12-09",
+      "url": "https://www.adzuna.com/details/5995544737"
+    },
+    {
+      "id": "5995333755",
+      "title": "Registered Nurse RN",
+      "company": "Otterbein SeniorLife",
+      "location": "West Liberty, Logan County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5995333755?se=9Gg0QvL18RGj6o5JssM-ew&v=DA832EB21EB51E9FE2463E997DF03B91A704CCF4"
+    },
+    {
+      "id": "5995325743",
+      "title": "Hospice Registered Nurse RN - Case Manager",
+      "company": "Otterbein SeniorLife",
+      "location": "Lebanon, Warren County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5995325743?se=9Gg0QvL18RGj6o5JssM-ew&v=B2268D377A91E9399C11F63F34F1187BC6177A3F"
+    },
+    {
+      "id": "5995323393",
+      "title": "Registered Nurse RN - Ashanti Hospice",
+      "company": "Otterbein SeniorLife",
+      "location": "Toledo, Lucas County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5995323393?se=9Gg0QvL18RGj6o5JssM-ew&v=D6B8B04DCB821DE17D5C1480E4846A7C14932209"
+    },
+    {
+      "id": "5995190638",
+      "title": "Travel Pediatric Critical Care Float RN - $3,856 per week",
+      "company": "TotalMed RN",
+      "location": "Hyde Park, Hamilton County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5995190638?se=fD7sSvL18RGj6o5JssM-ew&v=E2ABF22ADC9257BF5F497E14B164A686DAA565B9"
+    },
+    {
+      "id": "5995013186",
+      "title": "Staff RN - NICU",
+      "company": "OhioHealth",
+      "location": "Grandview Heights, Franklin County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5995013186?se=KrJJRPL18RGJ94TsUReB4g&v=9D7D8329A525D30283E3E3A5CBA1D35959BCB499"
+    },
+    {
+      "id": "5994920088",
+      "title": "Registered Nurse",
+      "company": "DAVITA",
+      "location": "Wooster, Wayne County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994920088?se=9Gg0QvL18RGj6o5JssM-ew&v=A0DF8C3066C26AC604F76679EB107DD87E030B8D"
+    },
+    {
+      "id": "5994920086",
+      "title": "Registered Nurse RN",
+      "company": "DAVITA",
+      "location": "Sandusky, Erie County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994920086?se=9Gg0QvL18RGj6o5JssM-ew&v=C3FA6F08A2B266017632E6D8A9EE6A5A281B37C3"
+    },
+    {
+      "id": "5994920083",
+      "title": "Registered Nurse",
+      "company": "DAVITA",
+      "location": "Country Fair, Stark County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994920083?se=9Gg0QvL18RGj6o5JssM-ew&v=0D21BED7023AB37DEE4D17EFCEED2C077105A656"
+    },
+    {
+      "id": "5994920073",
+      "title": "Registered Nurse",
+      "company": "DAVITA",
+      "location": "Ontario, Richland County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994920073?se=9Gg0QvL18RGj6o5JssM-ew&v=0ED9A0030D191ED39C870D30F5C17331E05CAC19"
+    },
+    {
+      "id": "5994920062",
+      "title": "Registered Nurse",
+      "company": "DAVITA",
+      "location": "Marion, Marion County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994920062?se=9Gg0QvL18RGj6o5JssM-ew&v=8F3F4447176C2DAC9BC0DC7748184C6398C67940"
+    },
+    {
+      "id": "5994920079",
+      "title": "Registered Nurse",
+      "company": "DAVITA",
+      "location": "Kenton, Hardin County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994920079?se=9Gg0QvL18RGj6o5JssM-ew&v=FBB4F0CA1D2B01DC387C04BFD1C09966345A3E12"
+    },
+    {
+      "id": "5994920074",
+      "title": "Registered Nurse",
+      "company": "DAVITA",
+      "location": "Ashtabula, Ashtabula County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994920074?se=9Gg0QvL18RGj6o5JssM-ew&v=62731FFDF7D089B4F051104DCB31F580407B7273"
+    },
+    {
+      "id": "5994920068",
+      "title": "Registered Nurse",
+      "company": "DAVITA",
+      "location": "New Rome, Franklin County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994920068?se=9Gg0QvL18RGj6o5JssM-ew&v=FB938720BD1D2A7269F54332C3F27796509084CC"
+    },
+    {
+      "id": "5994920066",
+      "title": "Registered Nurse",
+      "company": "DAVITA",
+      "location": "Riverlea, Franklin County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994920066?se=9Gg0QvL18RGj6o5JssM-ew&v=F8B15A6D72F35BF8E1C656C6C4E76A3F76C2B525"
+    },
+    {
+      "id": "5994920082",
+      "title": "Registered Nurse",
+      "company": "DAVITA",
+      "location": "Westerville, Franklin County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994920082?se=9Gg0QvL18RGj6o5JssM-ew&v=7964B08D9E43FA4307516E3E2E8C969525949DA4"
+    },
+    {
+      "id": "5994920078",
+      "title": "Registered Nurse",
+      "company": "DAVITA",
+      "location": "Northwood, Wood County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994920078?se=9Gg0QvL18RGj6o5JssM-ew&v=B535A71E4BB2BB3F3D0C93D9684BA685226D29B0"
+    },
+    {
+      "id": "5994920070",
+      "title": "Registered Nurse",
+      "company": "DAVITA",
+      "location": "Sandusky, Erie County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994920070?se=9Gg0QvL18RGj6o5JssM-ew&v=5E3E9332F03A93B8CD350C8EDB199B93EC2707A7"
+    },
+    {
+      "id": "5994920071",
+      "title": "Registered Nurse PD",
+      "company": "DAVITA",
+      "location": "Perrysburg, Wood County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994920071?se=9Gg0QvL18RGj6o5JssM-ew&v=0A562E2F99B78EF82EDE5F12A085A0FB3CD36BDC"
+    },
+    {
+      "id": "5994331498",
+      "title": "Travel Critical Care Float RN - $1,779 per week",
+      "company": "TotalMed RN",
+      "location": "Beachwood, Cuyahoga County",
+      "posted": "2026-12-08",
+      "url": "https://www.adzuna.com/land/ad/5994331498?se=fD7sSvL18RGj6o5JssM-ew&v=F3D7948296E6F8BC2F349C34C6A0D2168C5FBE94"
+    },
+    {
+      "id": "5993800315",
+      "title": "Travel Nurse RN - PCU - Progressive Care Unit - $2,244 per week",
+      "company": "TotalMed RN",
+      "location": "Newburgh Heights, Cuyahoga County",
+      "posted": "2026-12-07",
+      "url": "https://www.adzuna.com/land/ad/5993800315?se=fD7sSvL18RGj6o5JssM-ew&v=67841912A3FE50E6528F760186943AA752F5BDDF"
+    },
+    {
+      "id": "5993737152",
+      "title": "Travel Nurse RN - PCU - Progressive Care Unit - $2,501 per week",
+      "company": "TotalMed RN",
+      "location": "Osnaburg, Stark County",
+      "posted": "2026-12-07",
+      "url": "https://www.adzuna.com/land/ad/5993737152?se=fD7sSvL18RGj6o5JssM-ew&v=A6C918EFBE795F9B187FC73A610C312D6D4F60FF"
+    },
+    {
+      "id": "5993734340",
+      "title": "Travel PCU RN - $2,470 per week",
+      "company": "TotalMed RN",
+      "location": "Minerva Park, Franklin County",
+      "posted": "2026-12-07",
+      "url": "https://www.adzuna.com/land/ad/5993734340?se=fD7sSvL18RGj6o5JssM-ew&v=2AD2497E32253E1BEC0D1AD017343E93EDCF2E10"
+    },
+    {
+      "id": "5993716881",
+      "title": "RN, Emergency, Van Wert",
+      "company": "OhioHealth",
+      "location": "Van Wert, Van Wert County",
+      "posted": "2026-12-07",
+      "url": "https://www.adzuna.com/land/ad/5993716881?se=KrJJRPL18RGJ94TsUReB4g&v=04867808399AC4CDAA598FB70B2B8A54F8F40565"
+    },
+    {
+      "id": "5993274984",
+      "title": "Staff Nurse - Intermediate Care Unit (5ABCD) - 501813",
+      "company": "University of Toledo",
+      "location": "Toledo, Lucas County",
+      "posted": "2026-12-07",
+      "url": "https://www.adzuna.com/land/ad/5993274984?se=xI56R_L18RGtX7yeciEipw&v=9C53BD791F163A0A03E9E2547DEAA4F34E473F81"
+    },
+    {
+      "id": "5992477434",
+      "title": "Staff Nurse- Vascular Lab - 501805",
+      "company": "University of Toledo",
+      "location": "Toledo, Lucas County",
+      "posted": "2026-12-06",
+      "url": "https://www.adzuna.com/land/ad/5992477434?se=xI56R_L18RGtX7yeciEipw&v=71D10DF2412FE8CC3758C73EEF954212D4DF48DA"
+    },
+    {
+      "id": "5992137724",
+      "title": "Staff Nurse - Orthopedic Clinic - 501867",
+      "company": "University of Toledo",
+      "location": "Toledo, Lucas County",
+      "posted": "2026-12-06",
+      "url": "https://www.adzuna.com/land/ad/5992137724?se=xI56R_L18RGtX7yeciEipw&v=88118BB3C6AA49F02FD897D65CE7B788BDCB6361"
+    },
+    {
+      "id": "5990796045",
+      "title": "Staff Nurse- Psychiatry Float Pool (PFP) - 501857",
+      "company": "University of Toledo",
+      "location": "Toledo, Lucas County",
+      "posted": "2026-12-05",
+      "url": "https://www.adzuna.com/land/ad/5990796045?se=xI56R_L18RGtX7yeciEipw&v=633B31A13E90C0E823C9C8CC53F881977609EF9A"
+    },
+    {
+      "id": "5990678880",
+      "title": "Travel Nurse RN - Interventional Radiology - $3,668 per week",
+      "company": "TotalMed RN",
+      "location": "Newburgh Heights, Cuyahoga County",
+      "posted": "2026-12-05",
+      "url": "https://www.adzuna.com/land/ad/5990678880?se=fD7sSvL18RGj6o5JssM-ew&v=F3545C061585E5CA375E9F90B43B1FEF3EF70CD3"
+    },
+    {
+      "id": "5990664564",
+      "title": "Travel Nurse RN - PCU - Progressive Care Unit - $3,247 per week",
+      "company": "TotalMed RN",
+      "location": "Osnaburg, Stark County",
+      "posted": "2026-12-05",
+      "url": "https://www.adzuna.com/land/ad/5990664564?se=fD7sSvL18RGj6o5JssM-ew&v=E9E07500D4476C6AB021596D6EE313023A5AAB37"
+    },
+    {
+      "id": "5990465894",
+      "title": "Staff Nurse - Specialty",
+      "company": "Holzer Health System",
+      "location": "Pomeroy, Meigs County",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/details/5990465894"
+    },
+    {
+      "id": "5990350431",
+      "title": "Travel Med Surg Oncology RN - $2,470 per week",
+      "company": "TotalMed RN",
+      "location": "Minerva Park, Franklin County",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/land/ad/5990350431?se=fD7sSvL18RGj6o5JssM-ew&v=31CB82314E89B3841DBCBBB053798BF2B46816A1"
+    },
+    {
+      "id": "5990058013",
+      "title": "Travel Med Surg Telemetry RN - $2,307 per week",
+      "company": "TotalMed RN",
+      "location": "Mayfield Heights, Cuyahoga County",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/land/ad/5990058013?se=fD7sSvL18RGj6o5JssM-ew&v=F0433538F5028CA12CE6370AB2D9EF8644780C69"
+    },
+    {
+      "id": "5990057989",
+      "title": "Travel Med Surg Telemetry RN - $2,307 per week",
+      "company": "TotalMed RN",
+      "location": "Warrensville Heights, Cuyahoga County",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/land/ad/5990057989?se=fD7sSvL18RGj6o5JssM-ew&v=C81785D477DE8CCEE54E0007FA4273B98A4546E2"
+    },
+    {
+      "id": "5990005670",
+      "title": "Travel PCU RN - $3,065 per week",
+      "company": "TotalMed RN",
+      "location": "Oakwood, Montgomery County",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/land/ad/5990005670?se=fD7sSvL18RGj6o5JssM-ew&v=5FCFABE75C7060C4A0EB59B8FACE0AD456259AD6"
+    },
+    {
+      "id": "5989269107",
+      "title": "Travel Nurse RN - ED - Emergency Department - $2,109 per week",
+      "company": "TotalMed RN",
+      "location": "Pickerington, Fairfield County",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/land/ad/5989269107?se=fD7sSvL18RGj6o5JssM-ew&v=BD9F60944C126C074AA7B45191153B782EC96A7D"
+    },
+    {
+      "id": "5989194799",
+      "title": "Travel Nurse RN - ED - Emergency Department - $2,126 per week",
+      "company": "TotalMed RN",
+      "location": "Youngstown, Mahoning County",
+      "posted": "2026-12-04",
+      "url": "https://www.adzuna.com/land/ad/5989194799?se=fD7sSvL18RGj6o5JssM-ew&v=163458ACB024A3D5F71F4945E59DAB26A81F8762"
+    },
+    {
+      "id": "5989030297",
+      "title": "STAFF NURSE - OPERATING ROOM",
+      "company": "Aultman Health Foundation",
+      "location": "Reedurban, Stark County",
+      "posted": "2026-12-03",
+      "url": "https://www.adzuna.com/details/5989030297"
+    },
+    {
+      "id": "5987273501",
+      "title": "Travel CVOR RN - $2,990 per week",
+      "company": "TotalMed RN",
+      "location": "Minerva Park, Franklin County",
+      "posted": "2026-12-02",
+      "url": "https://www.adzuna.com/land/ad/5987273501?se=fD7sSvL18RGj6o5JssM-ew&v=9BA7F4FD39941F77135C856D61B8CD211DA15758"
+    },
+    {
+      "id": "5986916447",
+      "title": "Travel Med Surg Telemetry RN - $2,214 per week",
+      "company": "TotalMed RN",
+      "location": "Osnaburg, Stark County",
+      "posted": "2026-12-02",
+      "url": "https://www.adzuna.com/land/ad/5986916447?se=fD7sSvL18RGj6o5JssM-ew&v=D6A7639FDD1A03F78249C85CDEDA224E725E8F8D"
+    },
+    {
+      "id": "5986859480",
+      "title": "Travel PCU Oncology RN - $2,152 per week",
+      "company": "TotalMed RN",
+      "location": "Minerva Park, Franklin County",
+      "posted": "2026-12-02",
+      "url": "https://www.adzuna.com/land/ad/5986859480?se=fD7sSvL18RGj6o5JssM-ew&v=A0DDF7A3FD90B25500BDCE6189556C74273FA504"
+    },
+    {
+      "id": "5986401101",
+      "title": "Staff Nurse - Surgical Intensive Care Unit (SICU) - 501557",
+      "company": "University of Toledo",
+      "location": "Toledo, Lucas County",
+      "posted": "2026-12-02",
+      "url": "https://www.adzuna.com/land/ad/5986401101?se=xI56R_L18RGtX7yeciEipw&v=EEC2DCC5F1F2AE4CE57F62797782E7D2DF624BFC"
+    },
+    {
+      "id": "5986098311",
+      "title": "Staff Nurse - Emergency - FT 10a-10p",
+      "company": "Fisher-Titus Health",
+      "location": "Norwalk, Huron County",
+      "posted": "2026-12-02",
+      "url": "https://www.adzuna.com/details/5986098311"
+    },
+    {
+      "id": "5986068039",
+      "title": "Staff Nurse - PRN",
+      "company": "ABHS",
+      "location": "Lancaster, Fairfield County",
+      "posted": "2026-12-02",
+      "url": "https://www.adzuna.com/details/5986068039"
+    },
+    {
+      "id": "5985427750",
+      "title": "Registered Nurse (RN)",
+      "company": "Brickyard Healthcare",
+      "location": "Waterford, Washington County",
+      "posted": "2026-12-01",
+      "url": "https://www.adzuna.com/land/ad/5985427750?se=9Gg0QvL18RGj6o5JssM-ew&v=DF9DA6095CF56F92FCCC881E6AD0A1FFAFC3339E"
+    },
+    {
+      "id": "5985416921",
+      "title": "Weekend Registered Nurse (RN)",
+      "company": "Brickyard Healthcare",
+      "location": "Waterford, Washington County",
+      "posted": "2026-12-01",
+      "url": "https://www.adzuna.com/land/ad/5985416921?se=9Gg0QvL18RGj6o5JssM-ew&v=30460B18CCC86A0D55F0D3D64C69980117CE5194"
+    },
+    {
+      "id": "5985354053",
+      "title": "Travel CVOR RN - $2,451 per week",
+      "company": "TotalMed RN",
+      "location": "Perrysburg, Wood County",
+      "posted": "2026-12-01",
+      "url": "https://www.adzuna.com/land/ad/5985354053?se=fD7sSvL18RGj6o5JssM-ew&v=613EFD1BC474F031EE2272C2EF3B0ECD08CE6072"
+    },
+    {
+      "id": "5985317338",
+      "title": "Travel Nurse RN - Cardiac Cath Lab - $3,668 per week",
+      "company": "TotalMed RN",
+      "location": "Newburgh Heights, Cuyahoga County",
+      "posted": "2026-12-01",
+      "url": "https://www.adzuna.com/land/ad/5985317338?se=fD7sSvL18RGj6o5JssM-ew&v=EB3F828D7069E2606E66BEB6F8EC865C0A77A699"
+    },
+    {
+      "id": "5985075511",
+      "title": "Travel Nurse RN - CVICU - $2,245 per week",
+      "company": "TotalMed RN",
+      "location": "Minerva Park, Franklin County",
+      "posted": "2026-12-01",
+      "url": "https://www.adzuna.com/land/ad/5985075511?se=fD7sSvL18RGj6o5JssM-ew&v=F458622FD295710A03BD80D5255C5B1B330B60C3"
+    },
+    {
+      "id": "5984730464",
+      "title": "Registered Nurse",
+      "company": "Shiftkey",
+      "location": "Lucasville, Scioto County",
+      "posted": "2026-12-01",
+      "url": "https://www.adzuna.com/land/ad/5984730464?se=9Gg0QvL18RGj6o5JssM-ew&v=1B47241302A33FD2A70629939753D8A2F756281C"
+    },
+    {
+      "id": "5984275142",
+      "title": "Registered Nurses (RN) - up to $39/hr",
+      "company": "Shiftkey, LLC",
+      "location": "Greenfield, Highland County",
+      "posted": "2026-12-01",
+      "url": "https://www.adzuna.com/land/ad/5984275142?se=9Gg0QvL18RGj6o5JssM-ew&v=C0CB1BCFC3F8422ACCEAF2623DD0F00670621A53"
+    },
+    {
+      "id": "5984271548",
+      "title": "Registered Nurse, RN",
+      "company": "Miracle City Hospice – an Addus family company",
+      "location": "Ashtabula, Ashtabula County",
+      "posted": "2026-12-01",
+      "url": "https://www.adzuna.com/land/ad/5984271548?se=9Gg0QvL18RGj6o5JssM-ew&v=6A9C5517E1CD1BEC0470B21792E84F959D4888A7"
+    },
+    {
+      "id": "5983813862",
+      "title": "Travel Nurse RN - PCU - Progressive Care Unit - $3,400 per week",
+      "company": "TotalMed RN",
+      "location": "Osnaburg, Stark County",
+      "posted": "2026-11-30",
+      "url": "https://www.adzuna.com/land/ad/5983813862?se=fD7sSvL18RGj6o5JssM-ew&v=2BA142BB8FFA8BC43F02E60FFAAC00B63518C652"
+    },
+    {
+      "id": "5983724021",
+      "title": "Staff RN-Freestanding ED",
+      "company": "OhioHealth",
+      "location": "Bexley, Franklin County",
+      "posted": "2026-11-30",
+      "url": "https://www.adzuna.com/land/ad/5983724021?se=KrJJRPL18RGJ94TsUReB4g&v=C52A7EC9066DD82CB013FBD929F7BF3F990A5E15"
+    },
+    {
+      "id": "5983556239",
+      "title": "Staff RN-Emergency Department",
+      "company": "OhioHealth",
+      "location": "Pickerington, Fairfield County",
+      "posted": "2026-11-30",
+      "url": "https://www.adzuna.com/land/ad/5983556239?se=KrJJRPL18RGJ94TsUReB4g&v=5A2CB98985C05903DA612A4BCA8ABE6DA3EC4149"
+    },
+    {
+      "id": "5981835593",
+      "title": "Staff Nurse - CCU (Nights)",
+      "company": "LMHS Careers",
+      "location": "Newark, Licking County",
+      "posted": "2026-11-28",
+      "url": "https://www.adzuna.com/details/5981835593"
+    },
+    {
+      "id": "5980345080",
+      "title": "Staff Nurse - Wound Management (Part-Time)",
+      "company": "LMHS Careers",
+      "location": "Newark, Licking County",
+      "posted": "2026-11-27",
+      "url": "https://www.adzuna.com/details/5980345080"
+    },
+    {
+      "id": "5979063813",
+      "title": "STAFF NURSE - Discharge Services",
+      "company": "Aultman Health Foundation",
+      "location": "Reedurban, Stark County",
+      "posted": "2026-11-25",
+      "url": "https://www.adzuna.com/details/5979063813"
+    },
+    {
+      "id": "5979063481",
+      "title": "STAFF NURSE - OB",
+      "company": "Aultman Health Foundation",
+      "location": "Orrville, Wayne County",
+      "posted": "2026-11-25",
+      "url": "https://www.adzuna.com/details/5979063481"
+    },
+    {
+      "id": "5979063516",
+      "title": "STAFF NURSE - MICU",
+      "company": "Aultman Health Foundation",
+      "location": "Reedurban, Stark County",
+      "posted": "2026-11-25",
+      "url": "https://www.adzuna.com/details/5979063516"
+    },
+    {
+      "id": "5979063409",
+      "title": "Staff Nurse - Specialty",
+      "company": "Holzer Health System",
+      "location": "Gallipolis, Gallia County",
+      "posted": "2026-11-25",
+      "url": "https://www.adzuna.com/details/5979063409"
+    },
+    {
+      "id": "5978745187",
+      "title": "RN - Surgical Unit",
+      "company": "OhioHealth",
+      "location": "Marion, Marion County",
+      "posted": "2026-11-25",
+      "url": "https://www.adzuna.com/land/ad/5978745187?se=KrJJRPL18RGJ94TsUReB4g&v=17879F58EE54C0AA702567BCFA7B9E13FAE2F918"
+    },
+    {
+      "id": "5978639180",
+      "title": "RN - Observation Unit",
+      "company": "OhioHealth",
+      "location": "Marion, Marion County",
+      "posted": "2026-11-25",
+      "url": "https://www.adzuna.com/land/ad/5978639180?se=KrJJRPL18RGJ94TsUReB4g&v=AFBEC53E61DF9E7E7C8405976BA878F1F77436F8"
+    },
+    {
+      "id": "5977638808",
+      "title": "Travel Emergency Room RN - $1,933 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Elida, Allen County",
+      "posted": "2026-11-24",
+      "url": "https://www.adzuna.com/land/ad/5977638808?se=fD7sSvL18RGj6o5JssM-ew&v=18987C684ED0492B8E8C3E93190FBBAE3678DCFA"
+    },
+    {
+      "id": "5976839800",
+      "title": "Travel ER RN - $2,077 per week",
+      "company": "Skyline Med Staff Nursing",
+      "location": "Greenville, Darke County",
+      "posted": "2026-11-24",
+      "url": "https://www.adzuna.com/land/ad/5976839800?se=xI56R_L18RGtX7yeciEipw&v=6B3D801B167545987571435A0952C178337200B4"
+    },
+    {
+      "id": "5976758813",
+      "title": "Registered Nurse RN - Universal Hospice",
+      "company": "Otterbein SeniorLife",
+      "location": "West Liberty, Logan County",
+      "posted": "2026-11-24",
+      "url": "https://www.adzuna.com/land/ad/5976758813?se=9Gg0QvL18RGj6o5JssM-ew&v=4F26F7F21469C310755D7ECA25897F3A6A05B68C"
+    },
+    {
+      "id": "5976756651",
+      "title": "Registered Nurses RN",
+      "company": "Otterbein SeniorLife",
+      "location": "Batavia, Clermont County",
+      "posted": "2026-11-24",
+      "url": "https://www.adzuna.com/land/ad/5976756651?se=9Gg0QvL18RGj6o5JssM-ew&v=605CCDA540CE251B1DA0A034D589657C805E2C2E"
+    },
+    {
+      "id": "5976754198",
+      "title": "Registered Nurses RN",
+      "company": "Otterbein SeniorLife",
+      "location": "Gahanna, Franklin County",
+      "posted": "2026-11-24",
+      "url": "https://www.adzuna.com/land/ad/5976754198?se=9Gg0QvL18RGj6o5JssM-ew&v=48E9AE15C1F84BD5A7F316DD5A9A4F03598ED67D"
+    },
+    {
+      "id": "5976754034",
+      "title": "Registered Nurse RN - Universal Hospice",
+      "company": "Otterbein SeniorLife",
+      "location": "Wapakoneta, Auglaize County",
+      "posted": "2026-11-24",
+      "url": "https://www.adzuna.com/land/ad/5976754034?se=9Gg0QvL18RGj6o5JssM-ew&v=B2E94E3827218E83847771B72E9D6842EC1A613F"
+    },
+    {
+      "id": "5974990535",
+      "title": "Staff Nurse - Senior Behavioral Health (SBH) - 501681",
+      "company": "University of Toledo",
+      "location": "Toledo, Lucas County",
+      "posted": "2026-11-22",
+      "url": "https://www.adzuna.com/land/ad/5974990535?se=xI56R_L18RGtX7yeciEipw&v=8077BDB3A406E8551D7D4B08408F6FB248A7BB7B"
+    },
+    {
+      "id": "5974884352",
+      "title": "Registered Nurse",
+      "company": "Encompass Health Rehabilitation Hospital of Parkersburg",
+      "location": "Bremen, Fairfield County",
+      "posted": "2026-11-22",
+      "url": "https://www.adzuna.com/land/ad/5974884352?se=9Gg0QvL18RGj6o5JssM-ew&v=7E778F768CEEE30C1CA2053FF41531E0DFABC463"
+    },
+    {
+      "id": "5973524382",
+      "title": "Staff Nurse (Acute) - RN",
+      "company": "Holzer Health System",
+      "location": "Gallipolis, Gallia County",
+      "posted": "2026-11-20",
+      "url": "https://www.adzuna.com/details/5973524382"
+    },
+    {
+      "id": "5973326937",
+      "title": "Travel Operating Room Registered Nurse - $2,179 per week",
+      "company": "ARMStaffing",
+      "location": "Steubenville, Jefferson County",
+      "posted": "2026-11-20",
+      "url": "https://www.adzuna.com/land/ad/5973326937?se=fD7sSvL18RGj6o5JssM-ew&v=6A28166EA800766264C4A5B38CABD9796B56111B"
+    },
+    {
+      "id": "5973322609",
+      "title": "Travel Operating Room Registered Nurse - $2,060 per week",
+      "company": "Cross Country Nurses",
+      "location": "Steubenville, Jefferson County",
+      "posted": "2026-11-20",
+      "url": "https://www.adzuna.com/land/ad/5973322609?se=fD7sSvL18RGj6o5JssM-ew&v=DF1E30FA5F41F1E3DDFF41EC714CD935176E9490"
+    },
+    {
+      "id": "5973275567",
+      "title": "Staff RN - Med Surg, Nights",
+      "company": "OhioHealth",
+      "location": "Circleville, Pickaway County",
+      "posted": "2026-11-20",
+      "url": "https://www.adzuna.com/land/ad/5973275567?se=KrJJRPL18RGJ94TsUReB4g&v=2C522E7EADA32D2E39CDF554BD569DA7F2B0D34C"
+    },
+    {
+      "id": "5972798401",
+      "title": "Staff Nurse - Operating Room",
+      "company": "Fisher-Titus Health",
+      "location": "Norwalk, Huron County",
+      "posted": "2026-11-20",
+      "url": "https://www.adzuna.com/details/5972798401"
+    },
+    {
+      "id": "5972439363",
+      "title": "Travel Med Surg RN - $1,752 per week",
+      "company": "TotalMed RN",
+      "location": "Springfield, Clark County",
+      "posted": "2026-11-19",
+      "url": "https://www.adzuna.com/land/ad/5972439363?se=fD7sSvL18RGj6o5JssM-ew&v=CBFC2903B409A2F1F6A8A10D7F7A181FC3BAA9E0"
+    },
+    {
+      "id": "5970860953",
+      "title": "Staff RN",
+      "company": "OhioHealth",
+      "location": "Marion, Marion County",
+      "posted": "2026-11-18",
+      "url": "https://www.adzuna.com/land/ad/5970860953?se=KrJJRPL18RGJ94TsUReB4g&v=DCD503339C420021F2F2FFFBAA96B23BBAC02DC9"
+    },
+    {
+      "id": "5970808107",
+      "title": "Staff RN- Medical Unit 3",
+      "company": "OhioHealth",
+      "location": "Pickerington, Fairfield County",
+      "posted": "2026-11-18",
+      "url": "https://www.adzuna.com/land/ad/5970808107?se=KrJJRPL18RGJ94TsUReB4g&v=EE3B38C44E407216A01398D500099213789A3651"
+    },
+    {
+      "id": "5970793530",
+      "title": "LPNs & RNs",
+      "company": "MANIFEST-STAFF MEDICAL LLC",
+      "location": "Mount Air, Franklin County",
+      "posted": "2026-11-18",
+      "url": "https://www.adzuna.com/land/ad/5970793530?se=fD7sSvL18RGj6o5JssM-ew&v=D0B26CC93B04EDA0EAA36155EBF7F8217098AC6C"
+    },
+    {
+      "id": "5969429733",
+      "title": "Staff RN - NICU",
+      "company": "OhioHealth",
+      "location": "New Rome, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969429733?se=KrJJRPL18RGJ94TsUReB4g&v=252BB41FED96CAB0F1CA91EC2809EC7828286C2B"
+    },
+    {
+      "id": "5969427993",
+      "title": "Travel Outpatient Clinic RN - $1,876 per week",
+      "company": "TotalMed RN",
+      "location": "Minerva Park, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969427993?se=fD7sSvL18RGj6o5JssM-ew&v=D5FB28FDDAD6E7358495C2FFE0051D0051010C5C"
+    },
+    {
+      "id": "5969293355",
+      "title": "RN, Behavioral Health",
+      "company": "OhioHealth",
+      "location": "Marion, Marion County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293355?se=KrJJRPL18RGJ94TsUReB4g&v=F0785044298E5F735BCEADE5C77E3E5A54435C73"
+    },
+    {
+      "id": "5969293313",
+      "title": "Staff RN - ICU/Intermediate",
+      "company": "OhioHealth",
+      "location": "Cambridge, Guernsey County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293313?se=KrJJRPL18RGJ94TsUReB4g&v=5219A35BA248E7D39DCA825CF89315737B6B3CE4"
+    },
+    {
+      "id": "5969293322",
+      "title": "Staff RN - Trauma Unit",
+      "company": "OhioHealth",
+      "location": "Grandview Heights, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293322?se=KrJJRPL18RGJ94TsUReB4g&v=36EAB2DA0DE8461DFA61C75CD5FF94ED54986011"
+    },
+    {
+      "id": "5969293304",
+      "title": "Endoscopy Staff RN",
+      "company": "OhioHealth",
+      "location": "Marion, Marion County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293304?se=KrJJRPL18RGJ94TsUReB4g&v=B0CC4D4EC7962ACF992CFA2BF3DED9376D8EB3B2"
+    },
+    {
+      "id": "5969293307",
+      "title": "OR Staff RN",
+      "company": "OhioHealth",
+      "location": "Grandview Heights, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293307?se=KrJJRPL18RGJ94TsUReB4g&v=AAD0DAAC2E134159587B258C82149911B341E552"
+    },
+    {
+      "id": "5969293312",
+      "title": "Staff RN - PACU",
+      "company": "OhioHealth",
+      "location": "Grandview Heights, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293312?se=KrJJRPL18RGJ94TsUReB4g&v=A22BE2358B79BAD05D7DFC5BC9B5540F09C031E0"
+    },
+    {
+      "id": "5969293296",
+      "title": "Staff RN- Stress Lab",
+      "company": "OhioHealth",
+      "location": "New Rome, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293296?se=KrJJRPL18RGJ94TsUReB4g&v=AECA6FA5B7A317C1E49CFCA7CEA7A50360019331"
+    },
+    {
+      "id": "5969293252",
+      "title": "RN, Emergency",
+      "company": "OhioHealth",
+      "location": "Van Wert, Van Wert County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293252?se=KrJJRPL18RGJ94TsUReB4g&v=DED38EE6F4827740C00CE2DA0EB3AA271E28CAED"
+    },
+    {
+      "id": "5969293276",
+      "title": "Staff RN - Labor and Delivery",
+      "company": "OhioHealth",
+      "location": "Dublin, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293276?se=KrJJRPL18RGJ94TsUReB4g&v=F2BF7D4C26BD268F03782A6964FD5C612ABC8A61"
+    },
+    {
+      "id": "5969293257",
+      "title": "Staff RN - Labor and Delivery",
+      "company": "OhioHealth",
+      "location": "Grandview Heights, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293257?se=KrJJRPL18RGJ94TsUReB4g&v=D7009CE87E0861B11D6995B3CAF968FB8855D772"
+    },
+    {
+      "id": "5969293273",
+      "title": "RN- Emergency Department (Marion)",
+      "company": "OhioHealth",
+      "location": "Marion, Marion County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293273?se=KrJJRPL18RGJ94TsUReB4g&v=9547A8E6462F6BFBF4C2B2AE4F880BC4A2DA9AD5"
+    },
+    {
+      "id": "5969293250",
+      "title": "RN - Observation Unit (Marion)",
+      "company": "OhioHealth",
+      "location": "Marion, Marion County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293250?se=KrJJRPL18RGJ94TsUReB4g&v=E66927B7D7D76CA156D622541F0ADE67CD9A95EB"
+    },
+    {
+      "id": "5969293269",
+      "title": "Staff RN - Emergency Department",
+      "company": "OhioHealth",
+      "location": "Mansfield, Richland County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293269?se=KrJJRPL18RGJ94TsUReB4g&v=1685D1DA55DB08F63E0893E17CF6E8C20105F95E"
+    },
+    {
+      "id": "5969293263",
+      "title": "Staff RN - Surgical Pre-Op",
+      "company": "OhioHealth",
+      "location": "Grandview Heights, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293263?se=KrJJRPL18RGJ94TsUReB4g&v=3FDD99DA06A949D4BB67AB7DB435D0519FF6735D"
+    },
+    {
+      "id": "5969293234",
+      "title": "Registered Nurse- MedSurg Ortho",
+      "company": "OhioHealth",
+      "location": "Marion, Marion County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293234?se=9Gg0QvL18RGj6o5JssM-ew&v=91D446B00E02833ACC77DD48A0B920C487BBD5FF"
+    },
+    {
+      "id": "5969293243",
+      "title": "Staff RN",
+      "company": "OhioHealth",
+      "location": "Van Wert, Van Wert County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293243?se=KrJJRPL18RGJ94TsUReB4g&v=ED6C65363E19260D8A36054B1F3356455362E253"
+    },
+    {
+      "id": "5969293222",
+      "title": "Staff RN - Pre Op",
+      "company": "OhioHealth",
+      "location": "Grandview Heights, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293222?se=KrJJRPL18RGJ94TsUReB4g&v=C588CB7B5176A41BB751DA8D06BFF5B2CC9D6D49"
+    },
+    {
+      "id": "5969293233",
+      "title": "Staff RN - Labor & Delivery",
+      "company": "OhioHealth",
+      "location": "Grandview Heights, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293233?se=KrJJRPL18RGJ94TsUReB4g&v=96A15884EA61DC263DB6FAAFECA624ADBBCF5478"
+    },
+    {
+      "id": "5969293232",
+      "title": "RN, Stress Lab- Casual",
+      "company": "OhioHealth",
+      "location": "New Rome, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293232?se=KrJJRPL18RGJ94TsUReB4g&v=147D7E72FB7A4E8CCF3B3A115305DD6461E8AE57"
+    },
+    {
+      "id": "5969293235",
+      "title": "Staff RN - Pickerington, Intermediate",
+      "company": "OhioHealth",
+      "location": "Pickerington, Fairfield County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293235?se=KrJJRPL18RGJ94TsUReB4g&v=6AA8F3211F1A88F8AEEB76091DE0C944A8526F6A"
+    },
+    {
+      "id": "5969293223",
+      "title": "Staff RN - NICU (30hr/wk)",
+      "company": "OhioHealth",
+      "location": "Dublin, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293223?se=KrJJRPL18RGJ94TsUReB4g&v=0D8F49AFDAAD2EF7389BC7752F433D4C4761E57F"
+    },
+    {
+      "id": "5969293241",
+      "title": "OR Staff RN - Bone & Joint",
+      "company": "OhioHealth",
+      "location": "Grandview Heights, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293241?se=KrJJRPL18RGJ94TsUReB4g&v=A80D355CEDC4E4A9EE28CD10B9AE91AD1005A7C9"
+    },
+    {
+      "id": "5969293249",
+      "title": "Staff RN - Perinatal Support Unit",
+      "company": "OhioHealth",
+      "location": "Riverlea, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293249?se=KrJJRPL18RGJ94TsUReB4g&v=2AA48DAA9410D00463FBFE4E9581E77559F644F6"
+    },
+    {
+      "id": "5969293246",
+      "title": "Staff RN - Labor & Delivery (night)",
+      "company": "OhioHealth",
+      "location": "Dublin, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293246?se=KrJJRPL18RGJ94TsUReB4g&v=FAFA2CA7D5052770F78F46F65B2AFEF2F3F10247"
+    },
+    {
+      "id": "5969293237",
+      "title": "RN - Med Surg Renal (Casual)",
+      "company": "OhioHealth",
+      "location": "Marion, Marion County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293237?se=KrJJRPL18RGJ94TsUReB4g&v=57FD0DA03C1889375E3CBD98FDBF3444B83CBE26"
+    },
+    {
+      "id": "5969293202",
+      "title": "Staff RN - Endoscopy",
+      "company": "OhioHealth",
+      "location": "Grandview Heights, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293202?se=KrJJRPL18RGJ94TsUReB4g&v=76A3884921EB0D6CF3348A0B27D0D443F77FBD3F"
+    },
+    {
+      "id": "5969293213",
+      "title": "Staff RN- Endoscopy with Call",
+      "company": "OhioHealth",
+      "location": "Grandview Heights, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293213?se=KrJJRPL18RGJ94TsUReB4g&v=AAFC4110F3CE8770AA03AEC8EDCCD1AB1810858E"
+    },
+    {
+      "id": "5969293212",
+      "title": "RN (Van Wert, Nights)",
+      "company": "OhioHealth",
+      "location": "Van Wert, Van Wert County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293212?se=KrJJRPL18RGJ94TsUReB4g&v=B89C52027CBB01AA6670F73A2D8E033D157B6DFA"
+    },
+    {
+      "id": "5969293196",
+      "title": "Staff RN - Med Surg, Nights",
+      "company": "OhioHealth",
+      "location": "Dublin, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293196?se=KrJJRPL18RGJ94TsUReB4g&v=3846D3C889E25F11421108ED4D95B7689514C483"
+    },
+    {
+      "id": "5969293178",
+      "title": "OR Staff RN",
+      "company": "OhioHealth",
+      "location": "New Rome, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293178?se=KrJJRPL18RGJ94TsUReB4g&v=A482439BCCA43869F7486D2965C9DB4952AA406A"
+    },
+    {
+      "id": "5969293185",
+      "title": "Staff RN - Med Surg",
+      "company": "OhioHealth",
+      "location": "New Rome, Franklin County",
+      "posted": "2026-11-17",
+      "url": "https://www.adzuna.com/land/ad/5969293185?se=KrJJRPL18RGJ94TsUReB4g&v=86C28A133E6C094BD2BFCFC5032757723462FE3F"
+    },
+    {
+      "id": "5968592671",
+      "title": "Travel NICU RN - $2,181 per week",
+      "company": "American Traveler",
+      "location": "Mayfield Heights, Cuyahoga County",
+      "posted": "2026-11-16",
+      "url": "https://www.adzuna.com/land/ad/5968592671?se=fD7sSvL18RGj6o5JssM-ew&v=E6E482539C1C90BE1340C36EEF5A0D8A415B6CCB"
+    },
+    {
+      "id": "5965268972",
+      "title": "Hospice Case Manager - Staff Nurse",
+      "company": "Southwest General",
+      "location": "Middleburg Heights, Cuyahoga County",
+      "posted": "2026-11-14",
+      "url": "https://www.adzuna.com/details/5965268972"
+    },
+    {
+      "id": "5964019819",
+      "title": "HOSPICE CASE MANAGER - STAFF NURSE",
+      "company": "Southwest General",
+      "location": "Brook Park, Cuyahoga County",
+      "posted": "2026-11-12",
+      "url": "https://www.adzuna.com/details/5964019819"
+    }
+  ]
+}
