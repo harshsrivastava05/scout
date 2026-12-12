@@ -63,6 +63,10 @@ def test_brief_keeps_verified_findings_and_fills_numbers_from_stats():
             InsightDraft(statement="SQL appears in 100% of postings.", basis="skills"),
             InsightDraft(statement="Python demand doubled to 777 roles.", basis="skills"),
             InsightDraft(statement="Half of postings disclose pay.", basis="salary"),
+            InsightDraft(
+                statement="50% of postings disclose pay, at a median of INR 790,000.",
+                basis="pay_disclosure",
+            ),
         ],
         recommended_title="Data Analyst",
         lead_skills=["sql", "COBOL"],
@@ -75,10 +79,12 @@ def test_brief_keeps_verified_findings_and_fills_numbers_from_stats():
     assert [i.statement for i in brief.insights] == [
         "SQL appears in 100% of postings.",
         "Half of postings disclose pay.",
+        "50% of postings disclose pay, at a median of INR 790,000.",
     ]
-    skills, salary = brief.insights
+    skills, salary, mixed = brief.insights
     assert (skills.postings, skills.confidence) == (40, "High")
     assert (salary.postings, salary.confidence) == (20, "Medium")  # 20 postings disclose pay
+    assert (mixed.postings, mixed.confidence) == (20, "Medium")  # rated on its pay figure
     assert brief.summary == "Demand is broad."  # sentence with a made-up figure removed
     assert brief.recommendations.lead_skills == ["SQL", "Python"]  # COBOL is in no posting
     band = brief.recommendations.salary_band
@@ -108,6 +114,12 @@ def test_facts_state_how_concentrated_hiring_is():
     # 7 employers (Co0..Co6) with 2 postings each: the top 3 hold 6 of 14.
     assert "7 distinct employers; the top 3 hold 6 postings (43%)" in facts
     assert "only covered the last 30 days" in facts and "last 30 days (" not in facts
+
+
+def test_facts_give_the_unstated_rest_of_each_breakdown():
+    facts = facts_block(make_state(14)["stats"], REQUEST, NOW.date(), 30)
+    assert "14 of them name any specific skill" in facts
+    assert "SENIORITY (share of analysed): none stated; not stated: 14 (100%)." in facts
 
 
 def test_markdown_has_every_section_for_a_normal_brief():

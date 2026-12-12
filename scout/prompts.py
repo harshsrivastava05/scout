@@ -159,8 +159,9 @@ knowledge the posting asks of the candidate, most important first, at most 12. U
 canonical names ("PostgreSQL" not "postgres", "Excel" not "MS Excel"). Do not list the \
 role's own function or a restatement of the title ("Data Analysis" for a Data Analyst, \
 "Software Development" for a Software Engineer), the employer's industry, or generic \
-soft skills. Only list skills the text mentions; never infer them from the title \
-alone. Return [] if none are mentioned.
+soft skills. The employer's own products, services or mission ("we build AI \
+solutions") are not skills. Only list skills the text asks of the candidate; never infer \
+them from the title alone. Return [] if none are mentioned.
 - seniority: only when the title or text makes it clear. intern; junior (0-2 years); \
 mid (2-5 years); senior (5+ years or "Senior"); lead (lead, staff, principal, or \
 managing a team); executive (director and above).
@@ -218,7 +219,9 @@ and location.
 - insights: 4-7 specific findings a client can act on, most useful first. Each states \
 one finding and names its basis: volume, recency, employers, salary, pay_disclosure, \
 skills, seniority, work_mode or contract. Prefer concrete comparisons ("SQL appears in \
-69% of postings, Python in 50%") over generic statements.
+69% of postings, Python in 50%") over generic statements. When a breakdown has a large \
+"not stated" share, or few postings name any skill, say so instead of implying the \
+stated shares are the whole picture.
 - recommended_title: the title to advertise, taken from the common TITLES (add a \
 seniority word only if the request specifies one).
 - lead_skills: 3-6 skills from SKILLS to lead the job description with.

@@ -1,0 +1,67 @@
+import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
+import { useEffect, useState } from "react";
+import { RequestForm } from "./components/RequestForm";
+import { RunView } from "./components/RunView";
+import { startRun } from "./lib/api";
+import type { HiringRequest } from "./lib/types";
+
+type View = { name: "form" } | { name: "run"; threadId: string; request: HiringRequest | null };
+
+/** The run id lives in the URL (#/run/<id>), so a refresh brings the same run back. */
+function fromUrl(): View {
+  const match = location.hash.match(/^#\/run\/([\w-]+)$/);
+  return match ? { name: "run", threadId: match[1], request: null } : { name: "form" };
+}
+
+export default function App() {
+  const [view, setView] = useState<View>(fromUrl);
+
+  useEffect(() => {
+    const onHash = () =>
+      setView((current) => {
+        const next = fromUrl();
+        const same = next.name === "run" && current.name === "run" && next.threadId === current.threadId;
+        return same || (next.name === "form" && current.name === "form") ? current : next;
+      });
+    addEventListener("hashchange", onHash);
+    return () => removeEventListener("hashchange", onHash);
+  }, []);
+
+  async function start(request: HiringRequest, reviewPlan: boolean) {
+    const { thread_id } = await startRun(request, reviewPlan);
+    setView({ name: "run", threadId: thread_id, request });
+    history.pushState(null, "", `#/run/${thread_id}`);
+  }
+
+  function newSearch() {
+    setView({ name: "form" });
+    history.pushState(null, "", location.pathname);
+    scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 pt-6">
+        <button type="button" onClick={newSearch} className="cursor-pointer font-hand text-4xl leading-none text-accent">
+          Scout
+        </button>
+        <span className="hidden text-xs text-muted sm:block">Talent market briefs from live job postings</span>
+      </header>
+      <main>
+        <LayoutGroup>
+          <AnimatePresence mode="popLayout" initial={false}>
+            {view.name === "form" ? (
+              <motion.div key="form">
+                <RequestForm onStart={start} />
+              </motion.div>
+            ) : (
+              <motion.div key={view.threadId}>
+                <RunView threadId={view.threadId} request={view.request} onNewSearch={newSearch} />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </LayoutGroup>
+      </main>
+    </MotionConfig>
+  );
+}

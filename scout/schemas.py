@@ -280,6 +280,7 @@ class MarketStats(BaseModel):
     top_titles: list[Count] = Field(default_factory=list)  # share of relevant
     salary: SalaryStats
     skills: list[Count] = Field(default_factory=list)  # share of analysed
+    skills_named: int = 0  # analysed postings naming at least one specific skill
     seniority_mix: list[Count] = Field(default_factory=list)  # share of analysed
     work_mode_mix: list[Count] = Field(default_factory=list)  # share of analysed
     contract_mix: list[Count] = Field(default_factory=list)  # share of relevant

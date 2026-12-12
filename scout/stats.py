@@ -189,6 +189,19 @@ def count_skills(features: Sequence[PostingFeatures], top: int = TOP_SKILLS) -> 
     return _tally(mentions, len(features), top, key=skill_key)
 
 
+# --- Employers -------------------------------------------------------------------------
+
+LEGAL_SUFFIX = re.compile(
+    r"\b(inc|incorporated|llc|llp|ltd|limited|plc|corp|corporation|co|company|pvt|private|gmbh)\b"
+)
+
+
+def employer_key(name: str) -> str:
+    """Comparison form: "Johnson & Johnson" and "Johnson and Johnson, Inc." are one employer."""
+    text = re.sub(r"[^\w\s]", " ", name.lower().replace("&", " and "))
+    return " ".join(LEGAL_SUFFIX.sub(" ", text).split()) or name.lower()
+
+
 # --- Demand ----------------------------------------------------------------------------
 
 
@@ -219,7 +232,7 @@ def market_stats(
     ids = {p.id for p in relevant}
     features = [f for f in features if f.posting_id in ids]
     median_age, last_7, last_30 = recency(relevant, now)
-    employers = _tally((p.company for p in relevant), len(relevant))
+    employers = _tally((p.company for p in relevant), len(relevant), key=employer_key)
     return MarketStats(
         market=market,
         fetched=fetched,
@@ -233,6 +246,7 @@ def market_stats(
         top_titles=_tally((p.title for p in relevant), len(relevant), TOP_EMPLOYERS),
         salary=salary_stats(relevant, currency),
         skills=count_skills(features),
+        skills_named=sum(any(map(skill_key, f.skills)) for f in features),
         seniority_mix=_tally((f.seniority for f in features), len(features)),
         work_mode_mix=_tally((f.work_mode for f in features), len(features)),
         contract_mix=_tally((p.contract_time for p in relevant), len(relevant)),

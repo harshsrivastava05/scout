@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import httpx
 from langchain_core.tools import tool
@@ -135,6 +136,15 @@ def _clean_text(text: str | None) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", text or "")).split())
 
 
+def _public_url(url: str | None) -> str | None:
+    """Drop Adzuna's utm tags: utm_source is our app id, which has no place in shared briefs."""
+    if not url:
+        return None
+    parts = urlsplit(url)
+    kept = [(k, v) for k, v in parse_qsl(parts.query) if not k.startswith("utm_")]
+    return urlunsplit(parts._replace(query=urlencode(kept)))
+
+
 def parse_posting(raw: dict[str, Any]) -> Posting | None:
     """Map one Adzuna result to a Posting; None if the record is unusable."""
     try:
@@ -152,7 +162,7 @@ def parse_posting(raw: dict[str, Any]) -> Posting | None:
             salary_is_predicted=str(raw.get("salary_is_predicted", "0")) == "1",
             contract_time=raw.get("contract_time"),
             contract_type=raw.get("contract_type"),
-            url=raw.get("redirect_url"),
+            url=_public_url(raw.get("redirect_url")),
             description=_clean_text(raw.get("description")),
         )
     except (KeyError, TypeError, AttributeError, ValidationError):

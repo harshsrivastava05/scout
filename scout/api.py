@@ -206,10 +206,12 @@ def resume(
 
 
 @app.get("/api/runs/{thread_id}/events")
-def events(thread_id: str, request: Request) -> StreamingResponse:
+def events(thread_id: str, request: Request, after: int = -1) -> StreamingResponse:
+    """Events after id `after` (-1: from the start). A browser reconnecting on its own
+    sends Last-Event-ID instead, which wins."""
     run = get_run(thread_id)
     last = request.headers.get("last-event-id", "")
-    first = int(last) + 1 if last.isdigit() else 0
+    first = max(0, int(last) + 1 if last.isdigit() else after + 1)
     return StreamingResponse(
         follow(run, first),
         media_type="text/event-stream",

@@ -63,18 +63,25 @@ def test_market_stats_on_mixed_postings():
         posting(1, company="Acme", created=NOW - timedelta(days=2), contract_time="full_time"),
         posting(2, company="ACME", created=NOW - timedelta(days=20)),
         posting(3, company="Globex", created=NOW - timedelta(days=40)),
+        posting(4, company="Acme, Inc."),  # one employer, however it is spelled
+        posting(5, company="Johnson & Johnson"),
+        posting(6, company="Johnson and Johnson"),
     ]
     features = [
         PostingFeatures(posting_id="1", skills=["Python"], seniority="senior"),
+        PostingFeatures(posting_id="2", skills=[]),
         PostingFeatures(posting_id="99", skills=["Ignored"]),  # not a relevant posting
     ]
 
     s = market_stats(relevant, features, market="us", currency="USD", fetched=10, now=NOW)
 
-    assert (s.fetched, s.relevant, s.analysed) == (10, 3, 1)
+    assert (s.fetched, s.relevant, s.analysed, s.skills_named) == (10, 6, 2, 1)
     assert (s.median_age_days, s.posted_last_7_days, s.posted_last_30_days) == (20.0, 1, 2)
-    assert s.distinct_employers == 2
-    assert s.top_employers[0].name == "Acme" and s.top_employers[0].count == 2
+    assert s.distinct_employers == 3
+    assert [(c.name, c.count) for c in s.top_employers[:2]] == [
+        ("Acme", 3),
+        ("Johnson & Johnson", 2),
+    ]
     assert [c.name for c in s.skills] == ["Python"]
     assert s.salary.disclosed == 0 and s.salary.median is None
 

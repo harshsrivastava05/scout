@@ -1,0 +1,12 @@
+.env
+*.pdf
+.git
+.venv
+.cache
+.pytest_cache
+.ruff_cache
+**/__pycache__
+web/node_modules
+web/dist
+samples
+tests

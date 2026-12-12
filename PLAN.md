@@ -9,11 +9,11 @@ Goal: build a LangGraph agent that turns a hiring request ("Engineer, Texas") in
 | 1. Foundation and data access | Done |
 | 2. Graph core and both pauses | Done |
 | 3. Analysis engine | Done |
-| 4. Brief, memory and hardening | Nearly done: the brief, memory, FX and both sample runs are done and committed. Left: the §8 edge-case runs (they need Adzuna quota) and a hand check of a few brief figures |
-| 5. API and UI | Not started; next. Visual design decided (§6) |
-| 6. Ship | Not started. Waiting on the GitHub repo link from the user |
+| 4. Brief, memory and hardening | Done: edge cases run live, figures hand-checked against raw postings, offline replay mode, fallback tests |
+| 5. API and UI | Done and tested in real Chrome (desktop, mobile, reduced motion, refresh mid-pause, lost run). shadcn was dropped: a handful of hand-written primitives in `web/src/components/ui.tsx` plus the vendored starc007 loader cover it with less code |
+| 6. Ship | Dockerfile, render.yaml, CI, README and WRITEUP written. Left: push to the user's repo, deploy on Render (needs the paid Adzuna plan), record the demo |
 
-Adzuna quota: 11 of the 25 test calls are used. Tests: 27 passing (run in Docker; see Phase 1 notes in the git log).
+Adzuna quota: the 25 test calls are used up (it still answered at 26); upgrade before deploying or the interview. Tests: run in Docker (see the README).
 
 ---
 
@@ -311,26 +311,27 @@ Each phase ends in a working state that gets its own commit. Phases 1–2 are Da
 - [x] `write_brief`: format the stats as display strings → LLM → number check (retry once, then drop any insight that still fails) → Python fills in confidence, counts, salary band, run notes and sources
 - [x] Long-term memory: a Store with a preferences namespace per `user_id`; intake reads the saved currency and saves it when the user gives one; `fx.py` converts and the rate goes in the run notes
 - [x] Live runs against Adzuna and DeepSeek; both samples saved in `samples/` (fixed on the way: plan approval looped, skill extraction was too generic, recency was reported as a finding)
-- [ ] Run the cases in §8 and fix what breaks. Each live case costs about 4 Adzuna calls and about 14 are left, so upgrade the Adzuna plan first or run only the 3 most telling cases (Sommelier, Bangalore; Analyst, Reykjavik; Registered Nurse, Ohio)
-- [ ] Hand-check a few figures in the Bangalore brief against the raw postings in `.cache/adzuna`
+- [x] Run the cases in §8 and fix what breaks. Each live case costs about 4 Adzuna calls and about 14 are left, so upgrade the Adzuna plan first or run only the 3 most telling cases (Sommelier, Bangalore; Analyst, Reykjavik; Registered Nurse, Ohio)
+- [x] Hand-check a few figures in the Bangalore brief against the raw postings in `.cache/adzuna`
 - [x] `cli.py --save` writes `samples/<run>/brief.json`, `brief.md` and `transcript.md`
 - **Done when:** both sample folders exist and read well; every number in `brief.md` can be found in the stats; a second run remembers the currency; no case in §8 crashes.
 
 ### Phase 5: API and UI
-- [ ] `api.py`: start, resume and state endpoints, a health check, SSE events (`node`, `progress`, `interrupt`, `brief`, `error`), static file serving, Pydantic input checks, optional `ACCESS_CODE`. Plan approval must resume with `{"plan": null}`, never `{}`: LangGraph reads `{}` as an empty map of interrupt ids and the run stays paused
-- [ ] `get_stream_writer()` progress events in `fetch` and `analyse_batch`
-- [ ] `web/` set up with Vite, TypeScript, Tailwind, shadcn and motion; `lib/api.ts` (SSE parsing) and `lib/types.ts`
-- [ ] Visual design from §6: palette tokens in the Tailwind theme, the three fonts through Fontsource, palette badges, the starc007 loader
-- [ ] Screens: `RequestForm` → `RunTimeline` with `ClarifyCard` and `PlanReviewCard` → `BriefView`; `AnimatePresence` and a shared `layoutId`; reduced motion respected
-- [ ] Up to 4 more components from 21st.dev or Magic UI (stepper, shimmer text, number ticker, …), restyled to the palette
+- [x] `api.py`: start, resume and state endpoints, a health check, SSE events (`node`, `progress`, `interrupt`, `brief`, `error`), static file serving, Pydantic input checks, optional `ACCESS_CODE`. Plan approval must resume with `{"plan": null}`, never `{}`: LangGraph reads `{}` as an empty map of interrupt ids and the run stays paused
+- [x] `get_stream_writer()` progress events in `fetch` and `analyse_batch`
+- [x] `web/` set up with Vite, TypeScript, Tailwind, shadcn and motion; `lib/api.ts` (SSE parsing) and `lib/types.ts`
+- [x] Visual design from §6: palette tokens in the Tailwind theme, the three fonts through Fontsource, palette badges, the starc007 loader
+- [x] Screens: `RequestForm` → `RunTimeline` with `ClarifyCard` and `PlanReviewCard` → `BriefView`; `AnimatePresence` and a shared `layoutId`; reduced motion respected
+- [x] ~~Up to 4 more components from 21st.dev or Magic UI~~ Not needed: the timeline, ticker, trace border and badges are small hand-written components in `ui.tsx`
 - **Done when:** both sample flows work end to end in the browser; refreshing during a pause brings the pause card back; an API error shows a toast message, not a blank screen.
 
 ### Phase 6: Ship
-- [ ] Multi-stage `Dockerfile`, `.dockerignore`, Render service with environment variables and health check
+- [x] Multi-stage `Dockerfile`, `.dockerignore`, Render service with environment variables and health check
 - [ ] Add the user's GitHub repo as `origin` and push every local commit
-- [ ] `.github/workflows/ci.yml` running ruff and pytest
-- [ ] `README.md`: what it does, the graph diagram from `draw_mermaid()`, setup, how to run the CLI and web app, design decisions, confidence thresholds, limitations, why DeepSeek
-- [ ] `WRITEUP.md` (one page) and the 2–3 minute demo recording
+- [x] `.github/workflows/ci.yml` running ruff and pytest
+- [x] `README.md`: what it does, the graph diagram from `draw_mermaid()`, setup, how to run the CLI and web app, design decisions, confidence thresholds, limitations, why DeepSeek
+- [x] `WRITEUP.md` (one page)
+- [ ] The 2–3 minute demo recording (the user records it)
 - [ ] Final checks: a fresh clone builds by following the README; `git log` has no secrets; the PDF is not tracked
 - **Done when:** the deployed link opens on a phone, a fresh clone runs, and the submission links are ready.
 

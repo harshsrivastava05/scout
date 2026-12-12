@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/caveat";
+@import "@fontsource-variable/inter";
+
+/* Three colours: off-cream paper, red accent, yellow outlines. Yellow is decoration only:
+   on cream it is 1.7:1, so anything that must be read or clicked uses red or ink. */
+@theme {
+  --color-paper: #faf6ee;
+  --color-card: #fffdf8;
+  --color-ink: #1f1a17;
+  --color-muted: #6b625c; /* 5.5:1 on paper */
+  --color-accent: #b3261e; /* 6.1:1 on paper */
+  --color-accent-soft: #f7e3df;
+  --color-line: #e8b931;
+  --color-line-soft: #f4e6b8;
+  --color-mustard: #8a6a00; /* yellow that can carry text: 4.7:1 */
+  --color-field: #8f857e; /* input borders: 3.5:1, enough to see the control */
+
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif; /* headings, big numbers */
+  --font-hand: "Caveat Variable", "Caveat", cursive; /* short human asides only */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif; /* body, forms, data */
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(1200px 500px at 50% -10%, rgb(232 185 49 / 0.14), transparent 70%),
+    var(--color-paper);
+}
+
+::selection {
+  background: var(--color-line-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Shimmer on the active timeline step. */
+.shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--color-ink) 0%,
+    var(--color-ink) 40%,
+    var(--color-accent) 50%,
+    var(--color-ink) 60%,
+    var(--color-ink) 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 2.2s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -150% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer { animation: none; color: var(--color-ink); background: none; }
+}
+
+.tabular { font-variant-numeric: tabular-nums; }

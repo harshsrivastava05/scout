@@ -48,6 +48,12 @@ def tally(items: list[Count], limit: int = 8) -> str:
     return "; ".join(shown) or "none stated"
 
 
+def unstated(mix: list[Count], stats: MarketStats) -> str:
+    """The rest of a breakdown, so stated shares are never read as the whole picture."""
+    rest = stats.analysed - sum(c.count for c in mix)
+    return f"; not stated: {rest} ({pct(rest, stats.analysed)})" if rest else ""
+
+
 def facts_block(stats: MarketStats, request: HiringRequest, today: date, window_days: int) -> str:
     """Every figure the brief writer may quote, in the exact form it must quote it."""
     s, pay = stats, stats.salary
@@ -98,9 +104,10 @@ def facts_block(stats: MarketStats, request: HiringRequest, today: date, window_
             "Adzuna salary estimate."
         )
     lines += [
-        f"SKILLS (share of {s.analysed} analysed postings): {tally(s.skills, 15)}.",
-        f"SENIORITY (where stated; share of analysed): {tally(s.seniority_mix)}.",
-        f"WORK MODE (where stated; share of analysed): {tally(s.work_mode_mix)}.",
+        f"SKILLS (share of {s.analysed} analysed postings; {s.skills_named} of them name "
+        f"any specific skill): {tally(s.skills, 15)}.",
+        f"SENIORITY (share of analysed): {tally(s.seniority_mix)}{unstated(s.seniority_mix, s)}.",
+        f"WORK MODE (share of analysed): {tally(s.work_mode_mix)}{unstated(s.work_mode_mix, s)}.",
         f"CONTRACT (share of relevant): {tally(s.contract_mix)}.",
     ]
     return "\n".join(lines)
@@ -140,9 +147,15 @@ def evidence(stats: MarketStats, basis: Basis) -> tuple[int, bool]:
     """How many postings a finding rests on, and whether that evidence is mixed."""
     if basis == "salary":
         return stats.salary.disclosed, salary_spread_is_wide(stats.salary)
-    if basis in ("skills", "seniority", "work_mode"):
+    if basis == "skills":  # a share is only as good as the postings that name skills
+        return stats.skills_named, False
+    if basis in ("seniority", "work_mode"):
         return stats.analysed, False
     return stats.relevant, False
+
+
+def quotes_pay(statement: str, stats: MarketStats) -> bool:
+    return bool(re.search(rf"\b{stats.salary.currency} \d", statement))
 
 
 def build_brief(
@@ -166,6 +179,9 @@ def build_brief(
             notes.append(f"Dropped a finding with figures not in the data ({', '.join(bad)}).")
             continue
         postings, mixed = evidence(stats, item.basis)
+        if item.basis != "salary" and quotes_pay(item.statement, stats):
+            # A finding is only as strong as its weakest figure: pay rests on fewer postings.
+            postings, mixed = evidence(stats, "salary")
         insights.append(
             Insight(
                 statement=item.statement,
@@ -259,8 +275,9 @@ def standard_notes(stats: MarketStats, broadens: int) -> list[str]:
             f"(ECB reference rate, {pay.fx_date})."
         )
     notes.append(
-        "Skills are read from short posting snippets (about 500 characters), so skill "
-        "shares are lower bounds."
+        "Skills are read from short posting snippets (about 500 characters); "
+        f"{stats.skills_named} of {stats.analysed} analysed postings name a specific skill, "
+        "so skill shares are lower bounds."
     )
     notes.append(
         "Job postings measure employer demand only; without candidate-supply data the "
@@ -428,7 +445,12 @@ def render_markdown(brief: MarketBrief) -> str:
     ]
 
     if s.skills:
-        out += ["", "## Most requested skills", "", "| Skill | Postings | Share |", "|---|---|---|"]
+        out += ["", "## Most requested skills", ""]
+        out += [
+            f"Share of {s.analysed} analysed postings; {s.skills_named} name a specific skill.",
+            "",
+        ]
+        out += ["| Skill | Postings | Share |", "|---|---|---|"]
         out += [f"| {_cell(c.name)} | {c.count} | {pct(c.share)} |" for c in s.skills]
     if s.top_employers:
         out += ["", "## Top hiring employers", "", "| Employer | Postings |", "|---|---|"]

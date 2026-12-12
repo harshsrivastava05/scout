@@ -1,0 +1,16 @@
+# Render Blueprint: New > Blueprint, pick this repo, then fill in the secret values.
+services:
+  - type: web
+    name: talent-market-scout
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADZUNA_APP_ID
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: ACCESS_CODE # optional: visitors must type it before a run spends API quota
+        sync: false

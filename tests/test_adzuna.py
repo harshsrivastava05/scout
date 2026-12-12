@@ -127,3 +127,9 @@ def test_posting_fingerprint_ignores_case_and_punctuation():
         {**RAW, "id": 202, "title": "DATA ANALYST", "company": {"display_name": "acme."}}
     )
     assert a and b and a.id != b.id and a.fingerprint == b.fingerprint
+
+
+def test_posting_links_drop_the_app_id_tracking_tags():
+    url = "https://www.adzuna.in/details/101?utm_medium=api&utm_source=app123&se=x"
+    posting = adzuna.parse_posting({**RAW, "redirect_url": url})
+    assert posting and posting.url == "https://www.adzuna.in/details/101?se=x"
