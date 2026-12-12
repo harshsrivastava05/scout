@@ -1,0 +1,46 @@
+# Scout on any Docker host, with no open ports: Tailscale Funnel gives it a public
+# https://scout.<your-tailnet>.ts.net address over an outbound-only connection.
+#
+#   1. Put the keys in ../.env (see .env.example; leave ADZUNA_CACHE_DIR unset on a server).
+#   2. docker compose -f deploy/compose.yaml up -d --build
+#   3. docker compose -f deploy/compose.yaml logs tailscale
+#      Open the login link it prints, once. If Tailscale asks, turn on HTTPS and Funnel.
+#
+# Its own project, network and volume, with memory, CPU and log limits, so it can share
+# a small box with other apps without starving them.
+name: scout
+
+x-logs: &logs
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+
+services:
+  app:
+    build: ..
+    image: scout:latest
+    env_file: ../.env
+    network_mode: service:tailscale # reachable only through the tunnel
+    restart: unless-stopped
+    mem_limit: 768m
+    cpus: 0.75
+    <<: *logs
+
+  tailscale:
+    image: tailscale/tailscale:stable
+    hostname: scout
+    environment:
+      TS_HOSTNAME: scout
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_SERVE_CONFIG: /config/serve.json
+      TS_USERSPACE: "true" # no TUN device or host network changes
+    volumes:
+      - tailscale:/var/lib/tailscale
+      - ./serve.json:/config/serve.json:ro
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.25
+    <<: *logs
+
+volumes:
+  tailscale:

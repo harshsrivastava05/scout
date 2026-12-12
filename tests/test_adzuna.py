@@ -65,6 +65,20 @@ def test_identical_searches_hit_the_cache():
     assert len(calls) == 1
 
 
+def test_a_cached_search_is_fetched_again_once_it_is_stale(monkeypatch):
+    clock = [0.0]
+    monkeypatch.setattr(adzuna, "_now", lambda: clock[0])
+    client, calls = client_with(lambda n: httpx.Response(200, json={"count": 0, "results": []}))
+
+    client.search(country="in", what="nurse")
+    clock[0] = adzuna.CACHE_TTL - 1
+    client.search(country="in", what="nurse")
+    assert len(calls) == 1
+    clock[0] = adzuna.CACHE_TTL + 1
+    client.search(country="in", what="nurse")
+    assert len(calls) == 2
+
+
 def test_disk_cache_survives_a_new_client(tmp_path):
     def offline(request):
         raise AssertionError("should have been served from disk")

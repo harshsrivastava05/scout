@@ -1,7 +1,8 @@
-# One image serves the API and the web UI (Render, or `docker run` locally).
+# One image serves the API and the web UI (Render, deploy/compose.yaml, or `docker run`).
 
-# 1. Build the React app.
-FROM node:22-slim AS web
+# 1. Build the React app. The output is plain files, so this stage runs natively even
+#    when building for another CPU (docker buildx build --platform linux/arm64).
+FROM --platform=$BUILDPLATFORM node:22-slim AS web
 WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --no-audit --no-fund

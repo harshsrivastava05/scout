@@ -29,6 +29,8 @@ logger = logging.getLogger(__name__)
 BASE_URL = "https://api.adzuna.com/v1/api/jobs"
 PAGE_SIZE = 50
 RETRYABLE = {429, 500, 502, 503, 504}
+CACHE_TTL = 6 * 3600  # seconds a repeat search reuses the last answer
+_now = time.monotonic  # patched in tests
 
 
 class AdzunaError(Exception):
@@ -58,9 +60,10 @@ class AdzunaClient:
         self._http = httpx.Client(base_url=BASE_URL, timeout=timeout, transport=transport)
         self._attempts = attempts
         self._backoff = backoff
-        # ponytail: unbounded per-process cache that saves free-tier quota on reruns;
-        # swap for a TTL cache if the server runs for days.
-        self._cache: dict[tuple, SearchResult] = {}
+        # A repeat search within CACHE_TTL costs no quota; after that it is fetched again,
+        # since a deployed server runs for days. ponytail: entries are replaced, never
+        # evicted; add an LRU bound if it ever serves thousands of distinct searches.
+        self._cache: dict[tuple, tuple[float, SearchResult]] = {}
         # ponytail: optional disk copy of raw responses that never expires, so local
         # reruns cost no quota; delete the folder for fresh postings.
         self._cache_dir = cache_dir
@@ -70,8 +73,9 @@ class AdzunaClient:
         self, *, country: str, what: str, where: str = "", page: int = 1, max_days_old: int = 30
     ) -> SearchResult:
         key = (country, what.strip().lower(), where.strip().lower(), page, max_days_old)
-        if key in self._cache:
-            return self._cache[key]
+        cached = self._cache.get(key)
+        if cached and _now() - cached[0] < CACHE_TTL:
+            return cached[1]
 
         params: dict[str, Any] = {
             **self._auth,
@@ -101,7 +105,7 @@ class AdzunaClient:
         if len(postings) < len(raw):
             logger.warning("Skipped %d malformed Adzuna records", len(raw) - len(postings))
         result = SearchResult(postings, int(body.get("count") or 0))
-        self._cache[key] = result
+        self._cache[key] = (_now(), result)
         return result
 
     def _get(self, path: str, params: dict[str, Any]) -> dict[str, Any]:

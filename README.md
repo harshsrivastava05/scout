@@ -122,6 +122,17 @@ uv run uvicorn scout.api:app --port 8000   # API (and the built UI, if web/dist 
 cd web && npm install && npm run dev       # UI with hot reload on http://localhost:5173
 ```
 
+### Deploying it
+
+- **Render:** `render.yaml` is a Blueprint (New → Blueprint, pick the repo, fill in the keys).
+- **Any Docker host, with no open ports:** `deploy/compose.yaml` runs Scout behind
+  Tailscale Funnel, which gives it a public `https://scout.<tailnet>.ts.net` address over
+  an outbound-only connection. Put the keys in `.env`, run
+  `docker compose -f deploy/compose.yaml up -d --build`, and open the login link from
+  `docker compose -f deploy/compose.yaml logs tailscale` once.
+
+Set `ACCESS_CODE` on a public deployment so strangers cannot spend your API quota.
+
 ### The terminal version
 
 ```bash
@@ -270,4 +281,5 @@ scout/
 web/           React + Tailwind + motion UI
 tests/         pytest suite (no keys needed)
 samples/       saved runs
+deploy/        Docker Compose behind Tailscale Funnel (any host, no open ports)
 ```
