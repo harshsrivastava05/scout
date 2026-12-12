@@ -58,7 +58,12 @@ export function RunView({ threadId, request, onNewSearch }: Props) {
   );
 
   return (
-    <motion.section key="run" className="mx-auto w-full max-w-4xl px-5 pt-8 pb-16">
+    <motion.section
+      key="run"
+      // the shared request-card morph keeps this view mounted while it runs: fade it out at once
+      exit={{ opacity: 0, transition: { duration: 0.15 } }}
+      className="mx-auto w-full max-w-4xl px-5 pt-8 pb-16"
+    >
       <motion.div
         layoutId="request-card"
         transition={SPRING}

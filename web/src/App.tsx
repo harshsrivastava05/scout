@@ -51,7 +51,8 @@ export default function App() {
         <LayoutGroup>
           <AnimatePresence mode="popLayout" initial={false}>
             {view.name === "form" ? (
-              <motion.div key="form">
+              // coming back from a run: wait for the run view to fade out, then fade in
+              <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.12, duration: 0.25 } }}>
                 <RequestForm onStart={start} />
               </motion.div>
             ) : (
