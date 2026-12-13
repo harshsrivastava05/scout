@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { RequestForm } from "./components/RequestForm";
 import { RunView } from "./components/RunView";
 import { startRun } from "./lib/api";
+import { DEMO } from "./lib/demo";
 import type { HiringRequest } from "./lib/types";
 
 /** Switching page: the old one fades out, then the new one fades in, never both at once. */
@@ -42,7 +43,7 @@ export default function App() {
 
   function newSearch() {
     setView({ name: "form" });
-    history.pushState(null, "", location.pathname);
+    history.pushState(null, "", location.pathname + location.search); // keeps ?demo
     scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -52,7 +53,13 @@ export default function App() {
         <button type="button" onClick={newSearch} className="cursor-pointer font-hand text-4xl leading-none text-accent">
           Scout
         </button>
-        <span className="hidden text-xs text-muted sm:block">Talent market briefs from live job postings</span>
+        {DEMO ? (
+          <span className="rounded-full bg-accent-soft px-3 py-1 text-xs text-accent">
+            Demo: replays a recorded run (Engineer, Texas), no live calls
+          </span>
+        ) : (
+          <span className="hidden text-xs text-muted sm:block">Talent market briefs from live job postings</span>
+        )}
       </header>
       <main>
         <AnimatePresence mode="popLayout" initial={false}>

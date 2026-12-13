@@ -1,3 +1,4 @@
+import { DEMO, replay } from "./demo";
 import type { HiringRequest, RunEvent } from "./types";
 
 export class ApiError extends Error {
@@ -41,11 +42,13 @@ async function post<T>(url: string, body: unknown): Promise<T> {
 }
 
 export async function health(): Promise<{ access_code_required: boolean }> {
+  if (DEMO) return { access_code_required: false };
   const response = await fetch("/api/health");
   return response.json();
 }
 
 export function startRun(request: HiringRequest, reviewPlan: boolean) {
+  if (DEMO) return Promise.resolve({ thread_id: "demo" });
   return post<{ thread_id: string }>("/api/runs", {
     request,
     review_plan: reviewPlan,
@@ -54,11 +57,13 @@ export function startRun(request: HiringRequest, reviewPlan: boolean) {
 }
 
 export function resumeRun(threadId: string, reply: Record<string, unknown>) {
+  if (DEMO) return Promise.resolve({ thread_id: threadId });
   return post<{ thread_id: string }>(`/api/runs/${threadId}/resume`, reply);
 }
 
 /** Re-run the step that failed; the server keeps every step that finished. */
 export function retryRun(threadId: string) {
+  if (DEMO) return Promise.resolve({ thread_id: threadId });
   return post<{ thread_id: string }>(`/api/runs/${threadId}/retry`, {});
 }
 
@@ -75,6 +80,7 @@ export function followRun(
   onEvent: (event: RunEvent) => void,
   onGone: () => void,
 ): () => void {
+  if (DEMO) return replay(threadId, afterId, onEvent);
   const source = new EventSource(`/api/runs/${threadId}/events?after=${afterId}`);
   for (const name of EVENTS) {
     source.addEventListener(name, (message: MessageEvent<string>) => {

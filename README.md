@@ -9,6 +9,10 @@ Every figure in the brief is computed from the postings, never by the language m
 
 **Live demo: https://scout.tail5a98d2.ts.net** (it asks for an access code, so the API
 quota is not open to everyone; ask me for it). A brief takes about two minutes.
+No code? [`/?demo`](https://scout.tail5a98d2.ts.net/?demo) replays a recorded real run
+(Engineer, Texas: both questions, the plan review, the brief) in your browser with no API
+calls, and [`/?demo#/run/demo-brief`](https://scout.tail5a98d2.ts.net/?demo#/run/demo-brief)
+opens its finished brief.
 
 | Asks when the request is ambiguous | Lets you edit the search plan | Writes the brief |
 |---|---|---|
